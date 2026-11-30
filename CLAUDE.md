@@ -2,7 +2,7 @@
 
 Website met tools voor **Fantasy Pro League** (fantasy-spel van de Belgische Jupiler Pro League), gemaakt door @fpl_proleague. Live op https://fplproleague.vercel.app, GitHub: `fplproleague/jpl-fdr-tool` (openbaar).
 
-Tabs (6): FDR (Fixture Difficulty Rating), Verwachte XI's, Team Planner, Spelers, Set pieces, Klassement. De watchlist zit sinds de redesign als filter in Spelers; Bonuspunten en Kaarten zijn sinds feedbackronde 2 de kolomkeuzes "Bonus" en "Kaarten" in Spelers. Watchlist, Price Changes, Bonuspunten en Kaarten bestaan niet meer als tab (oude links sturen door). Plus een speler- en clubpagina per speler/club. De site bestaat in het Nederlands (`/fdr`), het Frans (`/fr/fdr`) en het Engels (`/en/fdr`); elke tekst staat in `src/i18n.js` in alle drie de talen.
+Tabs (7): FDR (Fixture Difficulty Rating), Verwachte XI's, Team Planner, Spelers, Set pieces, Klassement, Beschikbaarheid (blessures en schorsingen met bron, sinds december 2026). De watchlist zit sinds de redesign als filter in Spelers; Bonuspunten en Kaarten zijn sinds feedbackronde 2 de kolomkeuzes "Bonus" en "Kaarten" in Spelers. Watchlist, Price Changes, Bonuspunten en Kaarten bestaan niet meer als tab (oude links sturen door). Plus een speler- en clubpagina per speler/club. De site bestaat in het Nederlands (`/fdr`), het Frans (`/fr/fdr`) en het Engels (`/en/fdr`); elke tekst staat in `src/i18n.js` in alle drie de talen.
 
 ## Werken met de eigenaar
 
@@ -25,7 +25,7 @@ Tabs (6): FDR (Fixture Difficulty Rating), Verwachte XI's, Team Planner, Spelers
   - `api/kickoffs.js`: de aftraptijden per wedstrijd, uit de kalender van Fantasy Pro League (geen sleutel nodig; FDR-tooltip en wedstrijdstrip van de Verwachte XI's; browserkant in `src/data/kickoffs.js`).
   - `api/analyze-screenshot.js`: een screenshot van een team inlezen met Claude. Gebruikt `ANTHROPIC_API_KEY`.
   - `api/players.js`, `api/player/[id].js`, `api/rankings.js`: Spelers- en Klassement-tab, uit de publieke Fantasy Pro League-API (geen sleutel nodig). Gedeelde code in `api/_lib/proleague.js`. Zie `README.MD`.
-- **Geen database / geen Supabase.** Spelersdata (naam, club, prijs, stats, kaarten) komt uit `/api/players` (`src/data/playerDatabase.js`). Lukt dat niet, dan valt de site terug op de Google Sheet. Set pieces komen enkel uit de Google Sheet (CSV-links in `src/constants.js`). Gebruikersdata (team, watchlist) blijft in `localStorage` van de browser.
+- **Geen database / geen Supabase.** Spelersdata (naam, club, prijs, stats, kaarten) komt uit `/api/players` (`src/data/playerDatabase.js`). Lukt dat niet, dan valt de site terug op de Google Sheet. Set pieces komen enkel uit de Google Sheet (CSV-links in `src/constants.js`). Blessures en schorsingen staan in `data/availability.json` in de repo (zie hieronder). Gebruikersdata (team, watchlist) blijft in `localStorage` van de browser.
 
 ## Belangrijkste bestanden
 
@@ -38,7 +38,8 @@ Tabs (6): FDR (Fixture Difficulty Rating), Verwachte XI's, Team Planner, Spelers
 - Team Planner: `src/teamPlanner.js` (het rekenmodel: opslag `fpl_proleague_teamplanner_v2` met migratie uit v1, budget, gratis transfers, opstelling; puur en getest), `src/lineupScore.js` (score voor "Optimaliseer opstelling") en `src/useTeamPlanner.js` (de React-kant: state, meldingen, ongedaan maken). `src/tabs/TeamPlannerTab.jsx` toont enkel.
 - `src/myRankTeam.js`: "Mijn team volgen" in Klassement (opslag `fpl_proleague_my_rank_team_v1`, enkel team-ID + teamnaam, nooit managernamen).
 - Rondleiding voor nieuwe bezoekers: `src/tour.js` (de stappen per toestel, opslag `fpl_proleague_tour_seen_v1`; puur en getest) en `src/components/Tour.jsx` (welkomstkader met taalkeuze, de stappen over de echte pagina, het "?"-knopje in de topbalk). Een stap licht een onderdeel op via een CSS-selector: verandert de opmaak van een tab, kijk dan of de selector in `src/tour.js` nog klopt. Teksten: `tour.*` in `src/i18n.js`.
-- `src/availability.js`: één beschikbaarheidsstatus per speler (geschorst, twijfel/risico uit de Verwachte XI's, één kaart van een schorsing). Bewust geen blessures (beslissing eigenaar).
+- `src/availability.js`: één beschikbaarheidsstatus per speler (goedgekeurde blessure/schorsing met bron, automatische schorsing uit de kaarten, twijfel/risico uit de Verwachte XI's, één kaart van een schorsing).
+- Blessures en schorsingen (spec `docs/beschikbaarheid/BESCHIKBAARHEID_SPEC.md`): enkel meldingen met bron die de eigenaar goedkeurde, in `data/availability.json`. Bijwerken via de opdracht `/blessure-check` (`.claude/commands/blessure-check.md`): Claude zoekt en stelt voor, de eigenaar keurt per regel goed. Nooit blessuredata uit de Fantasy Pro League-API of API-Football. Regels in `src/availabilityReports.js` (puur, getest), pagina `src/tabs/BeschikbaarheidTab.jsx`. Scripts: `npm run validate:availability` en `npm run check:availability` (controle na de speeldag).
 - `scripts/build-routes.mjs`: maakt na de Vite-build een HTML-pagina per route/speler/club per taal, plus `sitemap.xml`, en een preview-afbeelding (og-card, 1200×630) per pagina in `dist/og/`. Wat er op een card staat: `src/ogCards.js`; het tekenen: `scripts/og/` (satori + resvg, enkel bij het bouwen; lettertypes en clublogo's als PNG staan daar ook). Een nieuwe club = ook zijn logo als PNG in `scripts/og/club-logos/`.
 - `src/predicted-xi/` + `predicted-xi.html`: aparte, niet-gelinkte privétool om opstellingen samen te stellen.
 
@@ -52,6 +53,7 @@ npm run dev     # dev-server op http://localhost:5173
 npm run build   # productiebuild naar dist/ (inclusief alle route-pagina's)
 npm run preview # de build lokaal bekijken
 npm test        # de tests (Vitest) van de pure functies: migraties, bonusregel, ...
+npm run validate:availability  # data/availability.json controleren (ook bij elke build, zonder speler-ID's)
 ```
 
 Let op:

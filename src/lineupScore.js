@@ -15,9 +15,11 @@
 //   startFactor   = geschorst 0 · risico 0.3 · twijfel 0.7 · starter/zeker 1 · onbekend 0.9
 //                   (enkel voor de speeldag waarvoor de Verwachte XI's gepubliceerd zijn; later 1,
 //                   behalve bij een schorsing voor die speeldag)
+//                   Een goedgekeurde melding met bron (data/availability.json) voor die speeldag telt
+//                   ook: out of geschorst 0 · schorsing dreigt 0.5 · twijfel 0.7. De laagste factor wint.
 //
 // Dit is GEEN voorspelmodel en heet nergens "verwachte punten". De getallen zelf toont de site niet.
-// Blessures tellen niet mee (beslissing eigenaar, 13 november 2026).
+// Blessures tellen enkel mee via de goedgekeurde meldingen, nooit uit de Fantasy Pro League-data.
 import { FIXTURES, POSTPONED, getFixtureLegs, getEffectiveRating } from './constants';
 
 export const FORM_WINDOW = 5;
@@ -71,13 +73,17 @@ export function fixtureFactorFor(teamCode, gw, ratings, homeAdvantage) {
 
 // suspension = { gw } uit de spelersdatabank; lineupGw = de speeldag van de gepubliceerde Verwachte
 // XI's (of null); lineupSafety = de stip van de speler daarin (of null als hij er niet in staat).
-export function startFactorFor({ gw, suspension = null, lineupGw = null, lineupSafety = null } = {}) {
+// reportKind = de zwaarste goedgekeurde melding voor die speeldag ('out', 'suspended', 'pending',
+// 'doubt' of null; zie reportKindAt in availabilityReports.js).
+export const REPORT_FACTOR = { out: 0, suspended: 0, pending: 0.5, doubt: 0.7 };
+
+export function startFactorFor({ gw, suspension = null, lineupGw = null, lineupSafety = null, reportKind = null } = {}) {
   if (suspension && suspension.gw === gw) return 0;
-  if (lineupGw && lineupGw === gw) return SAFETY_FACTOR[lineupSafety] ?? UNKNOWN_START_FACTOR;
-  return 1;
+  const lineup = lineupGw && lineupGw === gw ? (SAFETY_FACTOR[lineupSafety] ?? UNKNOWN_START_FACTOR) : 1;
+  return Math.min(lineup, REPORT_FACTOR[reportKind] ?? 1);
 }
 
-export function lineupScore({ player, gw, ratings, homeAdvantage, lineupGw = null, lineupSafety = null }) {
+export function lineupScore({ player, gw, ratings, homeAdvantage, lineupGw = null, lineupSafety = null, reportKind = null }) {
   if (!player?.teamCode) return 0;
   const basis = basisScore({
     weeklyPts: player.weekly?.pts ?? null,
@@ -89,5 +95,5 @@ export function lineupScore({ player, gw, ratings, homeAdvantage, lineupGw = nul
   return basis
     * fixtureFactorFor(player.teamCode, gw, ratings, homeAdvantage)
     * clubFactorFor(player.teamCode, ratings)
-    * startFactorFor({ gw, suspension: player.suspension, lineupGw, lineupSafety });
+    * startFactorFor({ gw, suspension: player.suspension, lineupGw, lineupSafety, reportKind });
 }

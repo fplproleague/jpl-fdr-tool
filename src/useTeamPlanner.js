@@ -11,7 +11,9 @@ import {
   TEAM_PLANNER_SLOT_POSITIONS, computeTeamPlannerTransferBudget, resolveForGw,
 } from './constants';
 import { PREDICTED_LINEUPS } from './predictedLineupsData';
-import { buildLineupSafetyLookup } from './availability';
+import { buildLineupSafetyLookup, buildReportIndex } from './availability';
+import { reportKindAt } from './availabilityReports';
+import { VISIBLE_REPORTS } from './data/availabilityData';
 import { findInDatabase } from './data/playerDatabase';
 import { lineupScore } from './lineupScore';
 import {
@@ -39,6 +41,14 @@ function getStorage() {
 // De Verwachte XI's tellen enkel voor de speeldag waarvoor ze gepubliceerd zijn (C6).
 const LINEUP_GW = PREDICTED_LINEUPS_GW >= CURRENT_GW ? PREDICTED_LINEUPS_GW : null;
 const safetyOf = buildLineupSafetyLookup(LINEUP_GW ? PREDICTED_LINEUPS : null);
+// Goedgekeurde blessures en schorsingen met bron (data/availability.json), per speler.
+const reportIndex = buildReportIndex(VISIBLE_REPORTS);
+const reportKindFor = (row, player, g) => reportKindAt(reportIndex.forPlayer(row ?? { name: player.name, teamCode: player.teamCode }), g);
+// Niet beschikbaar in speeldag g: out of geschorst volgens een melding, of de automatische schorsing.
+const isUnavailableAt = (row, player, g) => {
+  const kind = reportKindFor(row, player, g);
+  return kind === 'out' || kind === 'suspended' || (row?.suspension?.gw === g);
+};
 
 export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage, t }) {
   const [planner, setPlanner] = useState(() => loadTeamPlanner(getStorage(), CURRENT_GW));
@@ -69,6 +79,7 @@ export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage,
         gw: g, ratings, homeAdvantage,
         lineupGw: LINEUP_GW,
         lineupSafety: safetyOf(player.name, player.teamCode),
+        reportKind: reportKindFor(row, player, g),
       });
     };
   }, [playerDatabase, ratings, homeAdvantage]);
@@ -300,6 +311,18 @@ export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage,
     ins.forEach((s, i) => { if (outs[i] !== undefined) parts.push(`${name(outs[i])} ↔ ${name(s)}`); });
     if (captain !== lineup.captain) parts.push(t('teamPlanner.notice.captainPart', { name: name(captain) }));
     const benchOrderChanged = parts.length === 0 && best.bench.some((s, i) => s !== lineup.bench[i]);
+    // Staat er na het optimaliseren toch nog een niet-beschikbare speler in de basis (bv. omdat er op de
+    // bank niemand voor zijn positie is)? Dan zegt de melding dat (BESCHIKBAARHEID_SPEC §5).
+    const unavailable = best.starters
+      .filter(s => team[s]?.name && isUnavailableAt(findInDatabase(playerDatabase, team[s].name, team[s].teamCode), team[s], gw))
+      .map(name);
+    if (unavailable.length > 0) {
+      const warning = { key: 'lineupUnavailable', vars: { gw, names: unavailable.join(', ') } };
+      const changed = parts.length > 0 || benchOrderChanged || vice !== lineup.vice || lineup.lineupIsAuto;
+      if (changed) commit(next, warning);
+      else showNotice(warning);
+      return;
+    }
     if (parts.length === 0 && !benchOrderChanged && vice === lineup.vice && !lineup.lineupIsAuto) {
       showNotice({ key: 'lineupUnchanged', vars: { gw } });
       return;

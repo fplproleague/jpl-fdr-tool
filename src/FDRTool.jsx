@@ -26,6 +26,7 @@ import { I18nContext } from './i18nContext';
 import { AvailabilityContext } from './availabilityContext';
 import { KickoffContext, useKickoffs } from './data/kickoffs';
 import { buildAvailabilityLookup } from './availability';
+import { VISIBLE_REPORTS } from './data/availabilityData';
 import { loadPlayers } from './data/playersApi';
 import { playerDatabaseFromApi, findInDatabase } from './data/playerDatabase';
 import { LIVE_GW, buildOfficialIndex, useOfficialLineups } from './data/officialLineups';
@@ -62,6 +63,7 @@ const PredictedLineupsTab = lazy(() => import('./tabs/PredictedLineupsTab'));
 const SetPiecesTab = lazy(() => import('./tabs/SetPiecesTab'));
 const SpelersTab = lazy(() => import('./tabs/SpelersTab'));
 const KlassementTab = lazy(() => import('./tabs/KlassementTab'));
+const BeschikbaarheidTab = lazy(() => import('./tabs/BeschikbaarheidTab'));
 
 // Tab-navigatie bovenaan de pagina. De lijst zelf (labels, paden, per-tab titel/omschrijving) staat
 // in src/routes.js, zodat de URL-afhandeling en de zichtbare tabs nooit uit elkaar kunnen lopen.
@@ -890,11 +892,14 @@ export default function FDRTool() {
   // Beschikbaarheid per speler (spec B2/B3): schorsingen uit de API, twijfel/risico uit de Verwachte
   // XI's (enkel als die voor de komende speeldag gepubliceerd zijn) en één kaart van een schorsing.
   // Via AvailabilityContext beschikbaar voor PlayerCell, de kiezer, de planner en de spelerskaart.
+  // Plus de goedgekeurde blessures en schorsingen met bron (data/availability.json).
   const availabilityLookup = useMemo(() => {
     const published = PREDICTED_LINEUPS_GW >= CURRENT_GW;
     return buildAvailabilityLookup(playerDatabase, {
       lineups: published ? PREDICTED_LINEUPS : null,
       lineupGw: published ? PREDICTED_LINEUPS_GW : null,
+      reports: VISIBLE_REPORTS,
+      currentGw: CURRENT_GW,
     });
   }, [playerDatabase]);
 
@@ -1345,6 +1350,17 @@ export default function FDRTool() {
               minileagueCode={MINILEAGUE_CODE}
               onCopyMinileague={handleCopyMinileagueCode}
               minileagueCopied={minileagueCodeCopied}
+            />
+          </Suspense>
+        )}
+
+        {activeTab === 'beschikbaarheid' && (
+          <Suspense fallback={<TabLoading text={t('shared.loading')} />}>
+            <BeschikbaarheidTab
+              t={t}
+              playerDatabase={playerDatabase}
+              onOpenPlayer={openPlayerSheet}
+              onOpenClub={openClubSheet}
             />
           </Suspense>
         )}

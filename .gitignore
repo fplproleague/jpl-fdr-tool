@@ -10,3 +10,4 @@ dist/
 # Screenshots van de rework (before/after): niet in git, ze staan op de branch redesign-screenshots
 docs/redesign/before/
 docs/redesign/after/
+data/availability.proposed.json

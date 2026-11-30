@@ -229,3 +229,7 @@
   .pxl-pitches > .pxl-side:last-child { grid-column: 3; }
   .pxl-vs { grid-column: 2; grid-row: 1 / span 4; }
 }
+
+/* Beschikbaarheid onder de naam op het veld (BESCHIKBAARHEID_SPEC §5). */
+.pxi-field--site .pxi-card-badge { display: inline-flex; line-height: 1; }
+.pxi-field--site .pxi-card-badge:empty { display: none; }

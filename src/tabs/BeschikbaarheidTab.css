@@ -1,0 +1,33 @@
+/* Beschikbaarheid (BESCHIKBAARHEID_SPEC §5): per club de meldingen met bron. */
+.bh-callout {
+  margin: 0 0 var(--s-3); padding: var(--s-2) var(--s-3);
+  border-left: 3px solid var(--warning); background: var(--ink-1); border-radius: var(--r-1);
+  color: var(--text-1); font-size: var(--fs-meta); line-height: var(--lh-meta);
+}
+
+.bh-legend {
+  display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-4); padding: 0; list-style: none;
+  color: var(--text-2); font-size: var(--fs-meta); line-height: var(--lh-meta);
+}
+.bh-legend__item { display: inline-flex; align-items: center; gap: var(--s-2); }
+
+.bh-clubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s-3); }
+.bh-club { padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-1); background: var(--ink-1); min-width: 0; }
+.bh-club__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-2); }
+.bh-club__name { margin: 0; font: 600 var(--fs-ui)/var(--lh-ui) var(--font-ui); color: var(--text-1); display: inline-flex; align-items: center; gap: var(--s-2); }
+.bh-club__btn { display: inline-flex; align-items: center; gap: var(--s-2); border: 0; padding: 0; min-height: 32px; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.bh-club__btn:hover { text-decoration: underline; text-underline-offset: 2px; }
+.bh-club__check { color: var(--text-3); font-size: var(--fs-meta); }
+.bh-club__check.is-stale { color: var(--warning); }
+.bh-club__empty { margin: 0; color: var(--text-3); font-size: var(--fs-meta); }
+
+.bh-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.bh-item { display: flex; flex-direction: column; gap: 2px; }
+.bh-item__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.bh-item__name { border: 0; padding: 0; background: none; font: 600 var(--fs-ui)/var(--lh-ui) var(--font-ui); color: var(--text-1); cursor: pointer; text-align: left; }
+button.bh-item__name:hover { text-decoration: underline; text-underline-offset: 2px; }
+.bh-item__valid { color: var(--text-3); font-size: var(--fs-meta); margin-left: auto; }
+
+@media (max-width: 700px) {
+  .bh-clubs { grid-template-columns: 1fr; }
+}

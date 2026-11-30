@@ -46,6 +46,7 @@ button.ps-club:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ps-facts dt { color: var(--text-3); }
 .ps-facts dd { margin: 0; color: var(--text-1); }
 .ps-facts__status { display: inline-flex; align-items: center; gap: var(--s-2); }
+.ps-facts__report { display: flex; align-items: flex-start; gap: var(--s-2); }
 
 /* Punten per speeldag: vierkante staven, zelfde kleuren als de sparkline in Spelers. */
 .ps-chart { display: flex; align-items: flex-end; gap: 2px; padding-top: var(--s-4); }
