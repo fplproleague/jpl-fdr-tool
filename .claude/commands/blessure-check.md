@@ -16,6 +16,11 @@ Fase en clubs: $ARGUMENTS
 
 1. **Inlezen.** Lees `data/availability.json`, de huidige speeldag (`CURRENT_GW`, afgeleid uit `GW_DEADLINE_ISO` in `src/constants.js`) en de kalender (`FIXTURES`). Draai `npm run check:availability` (controle na de speeldag: speelde iemand die als out of geschorst stond?) en zet wat dat meldt **bovenaan** je antwoord. Pas zo'n melding nooit zelf aan; stel enkel voor.
 
+1b. **Siebe in Discord lezen (eerst, voor alle clubs).** Siebe (@5YSiebee) post in de server "JPL - Sorare - English" blessures en schorsingen voor alle clubs, op basis van de kranten. Nodig: Chrome open, ingelogd op Discord, Claude in Chrome verbonden. Lees met `scripts/availability/discord-team-news.js` (zet `SINCE` op ongeveer een week voor de vorige deadline) de kanalen **#injury-updates**, **#suspensions**, **#team-news** en de lijstjes "Injured / Doubtful / Suspended" onder de opstellingen in **#line-ups** (de kanaallinks staan in het snippet). Zo weet je per club waar je naar zoekt. Let op: het nieuwste bericht telt (een speler die eerst geblesseerd stond, kan twee dagen later fit gemeld zijn), en controleer schorsingen tegen het laatste nieuws over een beroep.
+   - **Siebe volstaat alleen en hoeft niet goedgekeurd te worden** (beslissing DSK, 30-11-2026). Als bron: `"outlet": "Siebe (Discord)"`, `"tier": 1`, met de link van het kanaal. Een melding die op Siebes nieuwste bericht steunt, krijgt meteen `approvedAt` en gaat zonder vraag mee in de commit. Voeg een openbaar artikel toe als je er een vindt (de Discord-link werkt enkel voor leden).
+   - **Wel per regel vragen:** meldingen die je enkel via andere bronnen vindt (Siebe zegt er niets over), en elke twijfel: bronnen die elkaar tegenspreken, Siebe tegen recenter nieuws in (bv. een beroep tegen een schorsing), of een bericht van Siebe dat over de vorige speeldag ging terwijl de speler die speeldag toch speelde.
+   - Schorsingen na de 5de/10de/15de gele kaart toont de site al vanzelf uit de kaartendata: daar is geen melding voor nodig. Vermeld ze wel kort.
+
 2. **Zoeken in groepjes van 4 à 5 clubs.** Werk per groepje, niet alle clubs tegelijk. Zoek per club naar nieuws van de laatste 7 dagen (persconferentie, blessure, schorsing, bondsparket, Disciplinair Comité; voor Waalse clubs ook in het Frans). **Open elk artikel** voor je het gebruikt; een zoeksnippet is geen bron. Controleer telkens of de melding over de juiste speler en de komende speeldag gaat.
 
 3. **Beoordelen.** Ken elke bron een niveau toe (1, 2 of 3 volgens de spec). Een melding is publiceerbaar met één niveau-1-bron of twee **onafhankelijke** niveau-2-bronnen: twee artikels die hetzelfde Belga-bericht of hetzelfde ene citaat overnemen, tellen als één bron. Niveau 3 alleen is nooit publiceerbaar. Schorsing na rood zonder definitieve beslissing = `suspension_pending`.
@@ -35,11 +40,11 @@ Fase en clubs: $ARGUMENTS
    Daaronder een aparte lijst **ONBEVESTIGD** met hints die niet publiceerbaar zijn, zodat DSK kan beslissen of hij verder zoekt. Die komen niet in het voorstelbestand.
    Vermeld per club of er gezocht is en niets gevonden werd ("geen meldingen gevonden").
 
-5. **Wachten op goedkeuring.** Vraag DSK per regelnummer: ja, nee of aanpassen. Wijzig niets aan `availability.json` voordat hij antwoordt.
+5. **Goedkeuring.** Meldingen die op Siebe steunen zijn al goedgekeurd: toon ze in de tabel met actie + "(Siebe)", zonder vraag. Vraag DSK enkel voor de andere regels per regelnummer: ja, nee of aanpassen. Wacht met die regels tot hij antwoordt; de Siebe-meldingen mag je al verwerken.
 
-6. **Verwerken.** Neem enkel de goedgekeurde regels over in `data/availability.json`, zet `approvedAt` op nu (met tijdzone, bv. `2026-12-11T14:00:00+01:00`), werk `clubsChecked` bij voor de clubs die volledig doorzocht zijn en `updatedAt`. Verwijder vervallen meldingen (VERWIJDEREN). Verwijder `availability.proposed.json`. Draai `npm run validate:availability`, `npm test` en `npm run build`. Maak een commit `Beschikbaarheid GW<nr> (<fase>)`.
+6. **Verwerken.** Neem de Siebe-meldingen en de door DSK goedgekeurde regels over in `data/availability.json`, zet `approvedAt` op nu (met tijdzone, bv. `2026-12-11T14:00:00+01:00`), werk `clubsChecked` bij voor de clubs die volledig doorzocht zijn en `updatedAt`. Verwijder vervallen meldingen (VERWIJDEREN). Verwijder `availability.proposed.json`. Draai `npm run validate:availability`, `npm test` en `npm run build`. Maak een commit `Beschikbaarheid GW<nr> (<fase>)`.
 
-7. **Niet pushen** tenzij DSK dat expliciet vraagt. Vraagt hij het, dan: pushen, PR naar `main`, en na zijn akkoord mergen; Vercel zet het dan online.
+7. **Online zetten.** Wat op Siebe steunt (en wat DSK per regel goedkeurde) mag zonder extra vraag online: pushen, PR naar `main` en mergen; Vercel zet het dan online. Verder niets pushen of mergen zonder dat DSK het vraagt.
 
 ## Nooit
 

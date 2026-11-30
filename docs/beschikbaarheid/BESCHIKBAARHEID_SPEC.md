@@ -133,6 +133,7 @@ Na onderzoek van de code (§0). Waar dit afwijkt van hierboven, geldt dit stuk.
 - **Weergave.** Spelers: icoon naast de naam + schakelaar "Verberg niet-beschikbare spelers" in Filters (`?avail=1`; verbergt out en geschorst, twijfel blijft staan). Spelerskaart: rij "Beschikbaarheid" met reden, terugkeer en bronnen als link. Planner: icoon op het shirt voor de bekeken speeldag, een rode regel "Niet beschikbaar in GWxx: ..." en een melding als "Optimaliseer opstelling" toch een niet-beschikbare speler moet opstellen. De opstellingsscore telt de meldingen mee (out/geschorst 0, schorsing dreigt 0.5, twijfel 0.7). XI's: icoon in het overzicht en onder de naam op het veld (zonder het "1 kaart"-icoon, om het veld rustig te houden).
 - **Scripts.** `npm run validate:availability` (volledig, met speler-ID's; `-- --offline`, `-- --proposed`), `npm run check:availability` (controle na de speeldag, §6).
 - **Opdracht.** `.claude/commands/blessure-check.md`, bijgewerkt met het bovenstaande.
+- **Siebe als bron (30-11-2026, op vraag van DSK).** Siebe (@5YSiebee) post in Discord blessures en schorsingen voor alle clubs (#injury-updates, #suspensions, #team-news en de lijstjes bij #line-ups). Die worden bij elke check eerst gelezen (`scripts/availability/discord-team-news.js`) en tellen als **niveau-1-bron**: Siebe alleen volstaat, en wat op Siebe steunt mag zonder aparte goedkeuring op de site (DSK: "een heel betrouwbare bron", ook voor langlopende blessures waar geen recent artikel over is). Meldingen die enkel uit andere bronnen komen, en elke twijfel (tegenstrijdige bronnen, verouderd bericht), keurt DSK nog per regel goed.
 
 ### Bestanden
 
@@ -146,4 +147,5 @@ Na onderzoek van de code (§0). Waar dit afwijkt van hierboven, geldt dit stuk.
 | `src/components/AvailabilityReport.jsx` | Reden, terugkeer en bronnen (spelerskaart en pagina) |
 | `scripts/availability/validate.mjs` | Validatiescript |
 | `scripts/availability/check-played.mjs` | Controle na de speeldag |
+| `scripts/availability/discord-team-news.js` | Browser-snippet: de berichten van Siebe uit Discord lezen |
 | `src/availabilityReports.test.js` | Tests, met een voorbeeldmelding van elke status |
