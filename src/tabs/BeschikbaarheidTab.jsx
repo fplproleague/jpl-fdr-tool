@@ -1,24 +1,27 @@
-// De pagina /beschikbaarheid (BESCHIKBAARHEID_SPEC §5): per club de goedgekeurde blessures en schorsingen
-// met bron, plus wanneer die club voor het laatst gecontroleerd werd. Drie regels uit de spec:
-//   - Geen melding is geen "fit": een club zonder meldingen toont "Geen meldingen bekend · gecontroleerd
-//     op ...", nooit "iedereen fit".
+// De pagina /beschikbaarheid (BESCHIKBAARHEID_SPEC §5): per club de goedgekeurde blessures en schorsingen,
+// plus de automatische schorsingen uit de kaarten. Bovenaan de spelers uit de eigen Team Planner die een
+// melding hebben, en een zoekveld (speler of club). Regels uit de spec:
+//   - Geen melding is geen "fit": een club zonder meldingen toont "Geen meldingen bekend", nooit
+//     "iedereen fit".
 //   - Een verouderde controle (van vóór de vorige speeldag) zegt "nog niet gecontroleerd voor GWxx".
-//   - Altijd bron en datum (met link) bij elke melding.
-// De meldingen zelf komen uit data/availability.json (src/data/availabilityData.js).
-import { useMemo } from 'react';
+//   - Een bron wordt getoond als er een krant of club is; de vertrouwde bron van de eigenaar nooit.
+// De rekenkant staat in src/availabilityPage.js, de meldingen in data/availability.json.
+import { useMemo, useState } from 'react';
 import PageHeader from '../ui/PageHeader';
 import Badge from '../ui/Badge';
+import SearchField from '../ui/SearchField';
 import { AvailabilityBadge } from '../ui/AvailabilityMark';
-import AvailabilityReport from '../components/AvailabilityReport';
+import { ReportSources } from '../components/AvailabilityReport';
 import { ClubLogo } from '../components/SpelersParts';
 import { useI18n } from '../i18nContext';
 import { CURRENT_GW, TEAMS_ALPHA } from '../constants';
-import { availabilityFor } from '../availability';
-import { bySeverity } from '../availabilityReports';
+import { localizedText } from '../availabilityReports';
+import { pageItems, readPlannerSquad, myTeamItems, filterItems } from '../availabilityPage';
 import { AVAILABILITY_DATA, VISIBLE_REPORTS, clubCheck } from '../data/availabilityData';
 import './BeschikbaarheidTab.css';
 
 const LOCALES = { nl: 'nl-BE', fr: 'fr-BE', en: 'en-GB' };
+const CLUB_NAME = Object.fromEntries(TEAMS_ALPHA.map(team => [team.code, team.name]));
 
 function formatCheckedAt(iso, language) {
   const date = iso ? new Date(iso) : null;
@@ -28,32 +31,68 @@ function formatCheckedAt(iso, language) {
   }).format(date);
 }
 
-// Tot wanneer de melding geldt, als korte tekst.
-function validityText(t, entry) {
-  if (entry.status === 'suspended') {
-    return t('availability.page.suspendedGws', { gws: entry.suspension.gws.map(g => t('availability.gwShort', { gw: g })).join(', ') });
-  }
-  return t('availability.page.validThrough', { gw: entry.validThroughGW });
-}
-
 const LEGEND = [
   { kind: 'out', tone: 'danger', labelKey: 'availability.out.injury', textKey: 'availability.legend.out' },
   { kind: 'suspended', tone: 'danger', labelKey: 'availability.legend.suspendedBadge', textKey: 'availability.legend.suspended' },
   { kind: 'doubt', tone: 'warning', labelKey: 'availability.doubt', textKey: 'availability.legend.doubt' },
-  { kind: 'pending', tone: 'warning', labelKey: 'availability.pending', textKey: 'availability.legend.pending' },
 ];
+
+const getStorage = () => {
+  try { return typeof window !== 'undefined' ? window.localStorage : null; } catch { return null; }
+};
+
+// Eén regel: naam, status en (bij out/geschorst over meer speeldagen) tot wanneer; daaronder kort de
+// reden, de verwachte terugkeer en de bron. withClub: het clublogo ervoor (in "jouw team").
+function Row({ item, withClub = false, onOpenPlayer }) {
+  const { t, language } = useI18n();
+  const { entry, status } = item;
+  const reason = entry ? localizedText(entry.reason, language) : t(status.titleKey, status.vars);
+  const ret = entry ? localizedText(entry.expectedReturn, language) : null;
+  const longer = entry && entry.status !== 'doubt' && entry.status !== 'suspension_pending';
+  const until = !longer ? null
+    : entry.status === 'suspended'
+      ? t('availability.page.suspendedGws', { gws: entry.suspension.gws.map(g => t('availability.gwShort', { gw: g })).join(', ') })
+      : entry.validThroughGW > CURRENT_GW ? t('availability.page.validThrough', { gw: entry.validThroughGW }) : null;
+  const hasSources = (entry?.sources ?? []).length > 0;
+  return (
+    <li className="bh-row">
+      <div className="bh-row__top">
+        {withClub && <ClubLogo code={item.club} size={16} />}
+        {onOpenPlayer ? (
+          <button type="button" className="bh-row__name" onClick={() => onOpenPlayer(item.dbName, item.club)}>{item.name}</button>
+        ) : <span className="bh-row__name">{item.name}</span>}
+        <AvailabilityBadge status={status} />
+        {until && <span className="bh-row__until num">{until}</span>}
+      </div>
+      <p className="bh-row__info">
+        <span>{reason}</span>
+        {ret && <span className="bh-row__ret">{t('availability.page.return', { text: ret })}</span>}
+        {hasSources && <ReportSources entry={entry} />}
+      </p>
+    </li>
+  );
+}
 
 export default function BeschikbaarheidTab({ t, playerDatabase = [], onOpenPlayer, onOpenClub }) {
   const { language } = useI18n();
+  const [query, setQuery] = useState('');
+
+  const items = useMemo(
+    () => pageItems({ reports: VISIBLE_REPORTS, playerDatabase, currentGw: CURRENT_GW }),
+    [playerDatabase],
+  );
+  const squad = useMemo(() => readPlannerSquad(getStorage(), CURRENT_GW), []);
+  const mine = useMemo(() => myTeamItems(items, squad, playerDatabase), [items, squad, playerDatabase]);
+  const shown = useMemo(() => filterItems(items, query, c => CLUB_NAME[c] ?? ''), [items, query]);
+  const searching = query.trim() !== '';
 
   const byClub = useMemo(() => {
     const map = new Map(TEAMS_ALPHA.map(team => [team.code, []]));
-    for (const entry of VISIBLE_REPORTS) map.get(entry.club)?.push(entry);
-    for (const list of map.values()) list.sort((a, b) => bySeverity(a, b) || a.player.localeCompare(b.player));
+    for (const item of shown) map.get(item.club)?.push(item);
     return map;
-  }, []);
+  }, [shown]);
+  const clubsToShow = searching ? TEAMS_ALPHA.filter(team => byClub.get(team.code)?.length) : TEAMS_ALPHA;
 
-  const dbNameFor = (entry) => playerDatabase.find(p => p.id != null && String(p.id) === String(entry.playerId))?.name ?? entry.player;
   const updated = formatCheckedAt(AVAILABILITY_DATA.updatedAt, language);
 
   return (
@@ -64,65 +103,78 @@ export default function BeschikbaarheidTab({ t, playerDatabase = [], onOpenPlaye
         intro={t('availability.page.intro', { gw: CURRENT_GW })}
       />
 
-      <p className="bh-callout" role="note">{t('availability.page.noGuarantee')}</p>
+      {squad.length > 0 && (
+        <section className="bh-mine" aria-labelledby="bh-mine-title">
+          <h2 id="bh-mine-title" className="bh-mine__title">
+            {t('availability.page.myTeam')}
+            {mine.length > 0 && <Badge tone="neutral" className="num">{mine.length}</Badge>}
+          </h2>
+          {mine.length > 0 ? (
+            <ul className="bh-rows bh-rows--mine">
+              {mine.map(item => <Row key={item.key} item={item} withClub onOpenPlayer={onOpenPlayer} />)}
+            </ul>
+          ) : <p className="bh-mine__none">{t('availability.page.myTeamNone')}</p>}
+        </section>
+      )}
 
-      <ul className="bh-legend" aria-label={t('availability.legend.aria')}>
-        {LEGEND.map(item => (
-          <li key={item.kind} className="bh-legend__item">
-            <Badge tone={item.tone} className={`ui-avail is-${item.kind}`}>{t(item.labelKey, { gw: CURRENT_GW })}</Badge>
-            <span>{t(item.textKey)}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="bh-clubs">
-        {TEAMS_ALPHA.map(team => {
-          const entries = byClub.get(team.code) ?? [];
-          const check = clubCheck(team.code);
-          const checkedText = check.checkedAt ? formatCheckedAt(check.checkedAt, language) : null;
-          return (
-            <section key={team.code} className="bh-club" aria-labelledby={`bh-club-${team.code}`}>
-              <header className="bh-club__head">
-                <h2 id={`bh-club-${team.code}`} className="bh-club__name">
-                  {onOpenClub ? (
-                    <button type="button" className="bh-club__btn" onClick={() => onOpenClub(team.code)} aria-label={t('clubSheet.openAria', { club: team.name })}>
-                      <ClubLogo code={team.code} size={20} /> {team.name}
-                    </button>
-                  ) : <><ClubLogo code={team.code} size={20} /> {team.name}</>}
-                </h2>
-                <span className={`bh-club__check${check.stale ? ' is-stale' : ''}`}>
-                  {check.stale
-                    ? t('availability.page.notChecked', { gw: CURRENT_GW })
-                    : t('availability.page.checkedOn', { date: checkedText })}
-                </span>
-              </header>
-
-              {entries.length === 0 ? (
-                !check.stale && <p className="bh-club__empty">{t('availability.page.none', { date: checkedText })}</p>
-              ) : (
-                <ul className="bh-list">
-                  {entries.map(entry => {
-                    const status = availabilityFor({ reports: [entry], currentGw: CURRENT_GW });
-                    const name = dbNameFor(entry);
-                    return (
-                      <li key={entry.id} className="bh-item">
-                        <div className="bh-item__head">
-                          {onOpenPlayer ? (
-                            <button type="button" className="bh-item__name" onClick={() => onOpenPlayer(name, entry.club)}>{entry.player}</button>
-                          ) : <span className="bh-item__name">{entry.player}</span>}
-                          <AvailabilityBadge status={status} />
-                          <span className="bh-item__valid num">{validityText(t, entry)}</span>
-                        </div>
-                        <AvailabilityReport entry={entry} />
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-          );
-        })}
+      <div className="bh-tools">
+        <SearchField
+          className="bh-search"
+          value={query}
+          onChange={setQuery}
+          placeholder={t('availability.page.searchPlaceholder')}
+          ariaLabel={t('availability.page.searchLabel')}
+          clearLabel={t('picker.clear')}
+        />
+        <ul className="bh-legend" aria-label={t('availability.legend.aria')}>
+          {LEGEND.map(item => (
+            <li key={item.kind} className="bh-legend__item">
+              <Badge tone={item.tone} className={`ui-avail is-${item.kind}`}>{t(item.labelKey, { gw: CURRENT_GW })}</Badge>
+              <span>{t(item.textKey)}</span>
+            </li>
+          ))}
+        </ul>
       </div>
+      <p className="bh-note" role="note">{t('availability.page.noGuarantee')}</p>
+
+      {searching && clubsToShow.length === 0 ? (
+        <p className="bh-empty">{t('availability.page.noResults', { q: query.trim() })}</p>
+      ) : (
+        <div className="bh-clubs">
+          {clubsToShow.map(team => {
+            const list = byClub.get(team.code) ?? [];
+            const check = clubCheck(team.code);
+            const checkedOther = check.checkedAt && check.checkedAt !== AVAILABILITY_DATA.updatedAt;
+            return (
+              <section key={team.code} className="bh-club" aria-labelledby={`bh-club-${team.code}`}>
+                <header className="bh-club__head">
+                  <h2 id={`bh-club-${team.code}`} className="bh-club__name">
+                    {onOpenClub ? (
+                      <button type="button" className="bh-club__btn" onClick={() => onOpenClub(team.code)} aria-label={t('clubSheet.openAria', { club: team.name })}>
+                        <ClubLogo code={team.code} size={20} /> {team.name}
+                      </button>
+                    ) : <><ClubLogo code={team.code} size={20} /> {team.name}</>}
+                  </h2>
+                  {check.stale ? (
+                    <span className="bh-club__check is-stale">{t('availability.page.notChecked', { gw: CURRENT_GW })}</span>
+                  ) : checkedOther ? (
+                    <span className="bh-club__check">{t('availability.page.checkedOn', { date: formatCheckedAt(check.checkedAt, language) })}</span>
+                  ) : list.length > 0 ? (
+                    <span className="bh-club__check num">{list.length}</span>
+                  ) : null}
+                </header>
+                {list.length === 0 ? (
+                  !check.stale && <p className="bh-club__empty">{t('availability.page.noneShort')}</p>
+                ) : (
+                  <ul className="bh-rows">
+                    {list.map(item => <Row key={item.key} item={item} onOpenPlayer={onOpenPlayer} />)}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

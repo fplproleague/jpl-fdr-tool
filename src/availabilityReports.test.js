@@ -37,6 +37,14 @@ describe('entryProblems: regels voor een melding', () => {
     expect(entryProblems({ ...OUT, sources: [src({ tier: 2, outlet: 'HLN' }), src({ tier: 2, outlet: 'Sporza' })] })).toEqual([]);
   });
 
+  it('vertrouwde bron (trustedSource): geen zichtbare bron nodig, één krant mag erbij', () => {
+    expect(entryProblems({ ...OUT, sources: [], trustedSource: true })).toEqual([]);
+    expect(entryProblems({ ...OUT, sources: [src({ tier: 2, outlet: 'HLN' })], trustedSource: true })).toEqual([]);
+    expect(entryProblems({ ...OUT, sources: [], trustedSource: 'ja' }).join()).toMatch(/trustedSource/);
+    // Ook met de vertrouwde bron blijft een opgeslagen bron volledig en nooit niveau 3.
+    expect(entryProblems({ ...OUT, sources: [src({ tier: 3 })], trustedSource: true }).join()).toMatch(/niveau 3/);
+  });
+
   it('zonder approvedAt nooit geldig (behalve in het voorstelbestand)', () => {
     const { approvedAt, ...unapproved } = OUT;
     expect(entryProblems(unapproved).join()).toMatch(/approvedAt/);

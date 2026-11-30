@@ -36,15 +36,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Camara staat bij de geblesseerden met een voetbreuk, terugkeer onzeker."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -83,15 +76,9 @@
           "tier": 2,
           "publishedAt": "2026-11-30",
           "summary": "Anderlecht vreest letsel aan de enkelbanden; een scan moet de duur tonen."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-29",
-          "summary": "Siebe: Bentayeb viel geblesseerd uit."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -113,15 +100,8 @@
         "en": "Early December"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Frey heeft een spierblessure, terugkeer begin december."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -139,15 +119,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Renders is out voor de match tegen Anderlecht."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -165,15 +138,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Somers blijft out met een voetbreuk."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -193,13 +159,6 @@
       "suspension": null,
       "sources": [
         {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Conde staat niet op het wedstrijdblad door een blessure."
-        },
-        {
           "url": "https://www.dhnet.be/sports/football/division-1a/charleroi/2026/11/28/un-jeune-a-la-place-dun-cadre-le-capitaine-absent-le-gardien-numero-1-garde-bien-sa-place-les-compos-probables-de-charleroi-waasland-7NA2ILUENBGLDMHFQAV2PZUH4Y/",
           "outlet": "DH",
           "tier": 2,
@@ -207,6 +166,7 @@
           "summary": "Voorbeschouwing Charleroi-Beveren: Conde staat bij de geblesseerden."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -224,15 +184,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Kuavita staat bij de geblesseerden met een spierblessure."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -254,15 +207,8 @@
         "en": "Mid-December"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Manneh zit in de laatste fase van zijn herstel, terugkeer midden december."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -280,15 +226,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Amani zit in de laatste fase van zijn herstel."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -310,15 +249,8 @@
         "en": "In 2027"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Ndala zet zijn revalidatie na een knieoperatie verder."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -336,15 +268,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Kouassi voelde iets op training en wordt onderzocht."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -362,15 +287,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Michal zit in de laatste fase van zijn herstel."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -388,15 +306,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Adaramola zit in de laatste fase van zijn herstel."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -414,15 +325,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Konate is een tijdje out met een dijblessure."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -446,13 +350,6 @@
       "suspension": null,
       "sources": [
         {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Bernier is geblesseerd aan de enkel en mikt op een terugkeer begin december."
-        },
-        {
           "url": "https://www.dhnet.be/sports/football/division-1a/charleroi/2026/11/28/un-jeune-a-la-place-dun-cadre-le-capitaine-absent-le-gardien-numero-1-garde-bien-sa-place-les-compos-probables-de-charleroi-waasland-7NA2ILUENBGLDMHFQAV2PZUH4Y/",
           "outlet": "DH",
           "tier": 2,
@@ -460,6 +357,7 @@
           "summary": "Voorbeschouwing Charleroi-Beveren: Bernier staat bij de geblesseerden."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -483,13 +381,6 @@
       "suspension": null,
       "sources": [
         {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Ordonez staat als geblesseerd op de selectielijst tegen Standard, terugkeer begin 2027."
-        },
-        {
           "url": "https://www.voetbalkrant.com/nieuws/2026-09-21/club-brugge-krijgt-bijzonder-slecht-nieuws-sterkhouder-komt-dit-jaar-niet-meer-in-actie",
           "outlet": "Voetbalkrant",
           "tier": 2,
@@ -497,6 +388,7 @@
           "summary": "Ordonez moest alsnog geopereerd worden aan de voet, terugkeer pas richting eind december."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -521,15 +413,9 @@
           "tier": 2,
           "publishedAt": "2026-11-29",
           "summary": "Heynen zegt zelf dat hij last heeft aan de knie na de derby."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-30",
-          "summary": "Siebe: de knieblessure van Heynen lijkt niet ernstig."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -547,15 +433,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-30",
-          "summary": "Siebe: de hamstringblessure van Kayembe lijkt niet ernstig."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -584,16 +463,10 @@
           "tier": 2,
           "publishedAt": "2026-08-18",
           "summary": "Haroun scheurde bij zijn debuut zijn kruisband."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Haroun staat bij de geblesseerden, terugkeer volgend seizoen."
         }
       ],
-      "validThroughGW": 16,
+      "trustedSource": true,
+      "validThroughGW": 34,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -610,15 +483,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-30",
-          "summary": "Siebe: de enkelblessure van Adedeji-Sternberg lijkt niet ernstig."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -638,13 +504,6 @@
       "suspension": null,
       "sources": [
         {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-20",
-          "summary": "Siebe: Ayinde liep een spierblessure op bij de nationale ploeg."
-        },
-        {
           "url": "https://www.dhnet.be/sports/football/division-1a/union-saint-gilloise/2026/11/29/a-quelle-place-jouera-patris-qui-sera-laisse-au-repos-qui-pour-remplacer-burgess-voici-les-compos-probables-de-union-gand-6M4D3PIUVBF6VDEUWRWWQX2VIQ/",
           "outlet": "DH",
           "tier": 2,
@@ -652,6 +511,7 @@
           "summary": "Voorbeschouwing Union-Gent: Ayinde staat bij de geblesseerden."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -687,16 +547,10 @@
           "tier": 2,
           "publishedAt": "2026-11-29",
           "summary": "Voorbeschouwing Union-Gent: Burgess staat bij de geblesseerden."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Burgess is out met een breuk aan het scheenbeen, terugkeer begin februari."
         }
       ],
-      "validThroughGW": 16,
+      "trustedSource": true,
+      "validThroughGW": 20,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -731,16 +585,10 @@
           "tier": 2,
           "publishedAt": "2026-11-29",
           "summary": "Voorbeschouwing Union-Gent: Ngom staat bij de geblesseerden."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Ngom is out met een gescheurde kruisband, terugkeer volgend seizoen."
         }
       ],
-      "validThroughGW": 16,
+      "trustedSource": true,
+      "validThroughGW": 34,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -759,13 +607,6 @@
       "suspension": null,
       "sources": [
         {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-20",
-          "summary": "Siebe: Balikwisha kreeg een terugval en blijft out."
-        },
-        {
           "url": "https://www.dhnet.be/sports/football/division-1a/union-saint-gilloise/2026/11/29/a-quelle-place-jouera-patris-qui-sera-laisse-au-repos-qui-pour-remplacer-burgess-voici-les-compos-probables-de-union-gand-6M4D3PIUVBF6VDEUWRWWQX2VIQ/",
           "outlet": "DH",
           "tier": 2,
@@ -773,6 +614,7 @@
           "summary": "Voorbeschouwing Union-Gent: Balikwisha staat bij de geblesseerden."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -796,13 +638,6 @@
       "suspension": null,
       "sources": [
         {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-19",
-          "summary": "Siebe: De Vlieger heeft een hamstringblessure en speelt niet meer voor de winterstop."
-        },
-        {
           "url": "https://www.dhnet.be/sports/football/division-1a/union-saint-gilloise/2026/11/29/a-quelle-place-jouera-patris-qui-sera-laisse-au-repos-qui-pour-remplacer-burgess-voici-les-compos-probables-de-union-gand-6M4D3PIUVBF6VDEUWRWWQX2VIQ/",
           "outlet": "DH",
           "tier": 2,
@@ -810,6 +645,7 @@
           "summary": "Voorbeschouwing Union-Gent: De Vlieger staat bij de geblesseerden."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -827,15 +663,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Vroninks is twijfelachtig."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -853,15 +682,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Ilic is twijfelachtig na een blessure op training."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -890,16 +712,10 @@
           "tier": 2,
           "publishedAt": "2026-09-11",
           "summary": "Onderzoek wees een gescheurde kruisband uit, Ayodele is ongeveer acht maanden out."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Ayodele staat bij de geblesseerden, terugkeer volgend seizoen."
         }
       ],
-      "validThroughGW": 16,
+      "trustedSource": true,
+      "validThroughGW": 34,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -916,15 +732,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Raman raakte geblesseerd in de opwarming."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -942,15 +751,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Boersma staat door een blessure niet op het wedstrijdblad."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -968,15 +770,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Struyf staat bij de geblesseerden met een hamstringblessure."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -994,15 +789,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Marsa staat door een blessure niet op het wedstrijdblad."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1031,15 +819,9 @@
           "tier": 1,
           "publishedAt": "2026-08-17",
           "summary": "KV Mechelen bevestigde via X een ruptuur van de kniepees; Hjelde wordt geopereerd."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Hjelde staat bij de geblesseerden, terugkeer in 2027."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1068,15 +850,9 @@
           "tier": 1,
           "publishedAt": "2026-11-20",
           "summary": "Trainer Fred Vanderbiest: Decherf is geopereerd aan de enkel en out tot Nieuwjaar."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-19",
-          "summary": "Siebe: Decherf is out tot de winterstop met een enkelblessure."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1098,15 +874,8 @@
         "en": "In 2027"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-19",
-          "summary": "Siebe: St. Jago maakt dit jaar zijn comeback niet meer."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1124,15 +893,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Ito staat bij de geblesseerden."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1150,15 +912,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Belkheir staat bij de geblesseerden met een kruisbandblessure."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1176,15 +931,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Gourville staat bij de geblesseerden."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1206,16 +954,9 @@
         "en": "In March"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Banguera is out met een knieblessure, terugkeer in maart."
-        }
-      ],
-      "validThroughGW": 16,
+      "sources": [],
+      "trustedSource": true,
+      "validThroughGW": 23,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -1236,16 +977,9 @@
         "en": "In February"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Lama is out met een scheur in de hamstring, terugkeer in februari."
-        }
-      ],
-      "validThroughGW": 16,
+      "sources": [],
+      "trustedSource": true,
+      "validThroughGW": 19,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -1266,15 +1000,8 @@
         "en": "In December"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-19",
-          "summary": "Siebe: Seuntjens liep een nieuwe blessure op en is enkele weken out."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1292,15 +1019,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: De Grand staat bij de geblesseerden met een hamstringblessure."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1318,15 +1038,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Traore is twijfelachtig."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1344,15 +1057,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Teklab is out."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1374,15 +1080,8 @@
         "en": "In 2027"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Verlinden is out met een knieblessure, terugkeer in 2027."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1400,15 +1099,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Damjanic is out."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1430,15 +1122,8 @@
         "en": "Early December"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Nielsen trainde de hele week, maar zijn plaats in de selectie is onzeker."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1460,16 +1145,9 @@
         "en": "End of 2026"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Homawoo is out met een gescheurde achillespees, terugkeer eind 2026."
-        }
-      ],
-      "validThroughGW": 16,
+      "sources": [],
+      "trustedSource": true,
+      "validThroughGW": 15,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -1497,16 +1175,10 @@
           "tier": 1,
           "publishedAt": "2026-11-05",
           "summary": "Standard bevestigde officieel een gescheurde kruisband: Fossey is negen maanden out."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Fossey blijft out."
         }
       ],
-      "validThroughGW": 16,
+      "trustedSource": true,
+      "validThroughGW": 34,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -1523,15 +1195,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: El Hankouri blijft out."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1549,15 +1214,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Soelle Soelle raakte geblesseerd op training en is twijfelachtig."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1593,15 +1251,9 @@
           "tier": 2,
           "publishedAt": "2026-11-29",
           "summary": "Voorbeschouwing Union-Gent: Mac Allister staat nog altijd bij de geblesseerden."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Mac Allister is out met een gescheurde kruisband, terugkeer in 2027."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1637,15 +1289,9 @@
           "tier": 2,
           "publishedAt": "2026-11-29",
           "summary": "Voorbeschouwing Union-Gent: Biondic staat bij de geblesseerden."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-26",
-          "summary": "Siebe: Biondic is out na een operatie aan de enkelbanden, terugkeer in 2027."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1681,15 +1327,9 @@
           "tier": 2,
           "publishedAt": "2026-11-29",
           "summary": "Voorbeschouwing Union-Gent: Havenaar staat bij de geblesseerden."
-        },
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1229535711930351736",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-21",
-          "summary": "Siebe: Havenaar is een paar weken out."
         }
       ],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1711,16 +1351,9 @@
         "en": "Early February"
       },
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1275021240431542333",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Siebe: Ourega is out na een operatie aan de dij, terugkeer begin februari."
-        }
-      ],
-      "validThroughGW": 16,
+      "sources": [],
+      "trustedSource": true,
+      "validThroughGW": 19,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
@@ -1737,15 +1370,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-28",
-          "summary": "Siebe: Lemoine is afwezig door een blessure."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1763,15 +1389,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Diakite is out."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
@@ -1789,15 +1408,8 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [
-        {
-          "url": "https://discord.com/channels/1229534375054409940/1237481547880468491",
-          "outlet": "Siebe (Discord)",
-          "tier": 1,
-          "publishedAt": "2026-11-27",
-          "summary": "Siebe: Panduro is out."
-        }
-      ],
+      "sources": [],
+      "trustedSource": true,
       "validThroughGW": 14,
       "approvedAt": "2026-11-30T23:30:00+01:00"
     }

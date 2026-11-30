@@ -81,8 +81,14 @@ export function entryProblems(entry, { playerIds = null, requireApproved = true 
   if (entry.expectedReturn != null) problems.push(...textProblems(entry.expectedReturn, 'expectedReturn'));
 
   // Bronnen: één niveau-1-bron, of twee niveau-2-bronnen van verschillende media. Niveau 3 nooit.
+  // trustedSource: true = bevestigd door de vertrouwde bron van de eigenaar (Siebe, zie de spec §9).
+  // Die wordt nooit getoond; zo'n melding mag zonder zichtbare bron, of met enkel de krantenartikels die
+  // er wel over gevonden werden.
+  if (entry.trustedSource != null && entry.trustedSource !== true) problems.push('trustedSource is enkel true of afwezig');
+  const trusted = entry.trustedSource === true;
   const sources = Array.isArray(entry.sources) ? entry.sources : [];
-  if (sources.length === 0) problems.push('geen bron');
+  if (entry.sources != null && !Array.isArray(entry.sources)) problems.push('sources moet een lijst zijn');
+  if (sources.length === 0 && !trusted) problems.push('geen bron');
   sources.forEach((src, i) => {
     const at = `sources[${i}]`;
     if (!isObject(src)) { problems.push(`${at} is geen object`); return; }
@@ -95,7 +101,7 @@ export function entryProblems(entry, { playerIds = null, requireApproved = true 
   });
   const tier1 = sources.filter(s => s?.tier === 1).length;
   const tier2Outlets = new Set(sources.filter(s => s?.tier === 2 && isText(s.outlet)).map(s => s.outlet.trim().toLowerCase()));
-  if (sources.length > 0 && tier1 === 0 && tier2Outlets.size < 2) {
+  if (!trusted && sources.length > 0 && tier1 === 0 && tier2Outlets.size < 2) {
     problems.push('te weinig bronnen: één niveau-1-bron of twee niveau-2-bronnen van verschillende media nodig');
   }
 
