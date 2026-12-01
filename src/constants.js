@@ -779,6 +779,11 @@ export const PLAYER_DATABASE_CSV_URL = 'https://docs.google.com/spreadsheets/d/e
 // (optioneel) Updated GW.
 export const SET_PIECES_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_PSoy3cpm-nckncN8C8lmxg0PfxYpANthYfLFccxft2UuBbmCvOa8SXrlwyJkBWUu0ek3QMBsIknU/pub?gid=1124774550&single=true&output=csv';
 
+// Beschikbaarheid: het tabblad waarin de eigenaar zelf meldingen aanpast (src/availabilityOverrides.js),
+// apart gepubliceerd als CSV ("Publiceren op het web", eigen gid). Leeg = nog niet gepubliceerd: de
+// site toont dan enkel data/availability.json.
+export const AVAILABILITY_SHEET_CSV_URL = '';
+
 // Eenvoudige RFC4180-achtige CSV-tokenizer (i.p.v. text.split(',')): velden tussen aanhalingstekens
 // kunnen komma's en regeleindes bevatten, en "" binnen zo'n veld is een ontsnapt aanhalingsteken.
 // Geeft een array van rijen terug, elke rij een array van ruwe (nog niet-getrimde) celwaarden.

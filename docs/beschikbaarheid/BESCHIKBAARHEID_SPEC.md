@@ -134,6 +134,8 @@ Na onderzoek van de code (§0). Waar dit afwijkt van hierboven, geldt dit stuk.
 - **Scripts.** `npm run validate:availability` (volledig, met speler-ID's; `-- --offline`, `-- --proposed`), `npm run check:availability` (controle na de speeldag, §6).
 - **Opdracht.** `.claude/commands/blessure-check.md`, bijgewerkt met het bovenstaande.
 - **Siebe als bron (30-11-2026, op vraag van DSK).** Siebe (@5YSiebee) post in Discord blessures en schorsingen voor alle clubs (#injury-updates, #suspensions, #team-news en de lijstjes bij #line-ups). Die worden bij elke check eerst gelezen (`scripts/availability/discord-team-news.js`) en volstaan alleen (veld `trustedSource: true`, zonder zichtbare bron): wat op Siebe steunt mag zonder aparte goedkeuring op de site. Siebe of Discord wordt **nooit** als bron getoond; enkel kranten en clubberichten, of geen bron (DSK: "een heel betrouwbare bron", ook voor langlopende blessures waar geen recent artikel over is). Meldingen die enkel uit andere bronnen komen, en elke twijfel (tegenstrijdige bronnen, verouderd bericht), keurt DSK nog per regel goed.
+- **Bronvoorkeur (01-12-2026, DSK).** Als zichtbare bron eerst officieel clubnieuws (clubwebsite, officieel X-account, persconferentie op het clubkanaal; veld `official: true` op de bron), dan een Nederlandstalig medium (de meeste volgers zijn Nederlandstalig), dan een Franstalig. De pagina toont per melding één bron (`preferredSource`), de spelerskaart alle bronnen in die volgorde. Rond wedstrijden zoekt /blessure-check ook de officiële wedstrijdselectie van de club.
+- **Zelf aanpassen via Google Sheets (01-12-2026, DSK).** Een apart gepubliceerd tabblad "Beschikbaarheid" (`AVAILABILITY_SHEET_CSV_URL`) met de kolommen Speler, Club, Status, Reden, Terug, T/M GW (optioneel Reden FR/EN, Terug FR/EN). De site leest het bij elk bezoek en past het toe bovenop `data/availability.json` (`src/availabilityOverrides.js`, puur en getest). "beschikbaar" verbergt elke melding van de speler, ook de automatische schorsing uit de kaarten (nooit een fit-melding); een andere status vervangt of maakt een melding, lege vakjes nemen over wat er stond. Een rij die niet klopt doet niets. /blessure-check leest de sheet eerst en past ze nooit zelf aan.
 
 ### Bestanden
 
@@ -146,6 +148,7 @@ Na onderzoek van de code (§0). Waar dit afwijkt van hierboven, geldt dit stuk.
 | `src/tabs/BeschikbaarheidTab.jsx` | De pagina `/beschikbaarheid`: jouw Team Planner bovenaan, zoeken op speler of club, per club compacte regels |
 | `src/availabilityPage.js` | Rekenkant van die pagina (puur, getest): regels, automatische schorsingen, jouw team, zoeken |
 | `src/components/AvailabilityReport.jsx` | Reden, terugkeer en bronnen (spelerskaart en pagina) |
+| `src/availabilityOverrides.js` | De aanpassingen van DSK uit de Google Sheet lezen en toepassen (puur, getest) |
 | `scripts/availability/validate.mjs` | Validatiescript |
 | `scripts/availability/check-played.mjs` | Controle na de speeldag |
 | `scripts/availability/discord-team-news.js` | Browser-snippet: de berichten van Siebe uit Discord lezen |

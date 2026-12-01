@@ -98,6 +98,7 @@ export function entryProblems(entry, { playerIds = null, requireApproved = true 
     if (!isText(src.outlet)) problems.push(`${at}: outlet ontbreekt`);
     if (!isDay(src.publishedAt)) problems.push(`${at}: publishedAt moet JJJJ-MM-DD zijn`);
     if (!isText(src.summary)) problems.push(`${at}: summary ontbreekt`);
+    if (src.official != null && src.official !== true) problems.push(`${at}: official is enkel true of afwezig`);
   });
   const tier1 = sources.filter(s => s?.tier === 1).length;
   const tier2Outlets = new Set(sources.filter(s => s?.tier === 2 && isText(s.outlet)).map(s => s.outlet.trim().toLowerCase()));
@@ -196,6 +197,42 @@ export function clubCheckState(data, club, previousDeadline) {
 export function localizedText(value, language) {
   if (!isObject(value)) return null;
   return value[language] || value.nl || null;
+}
+
+// --- Welke bron tonen we eerst? -----------------------------------------------------------------------
+// Voorkeur van de eigenaar (01-12-2026): eerst officieel clubnieuws (website, X, persconferentie op het
+// clubkanaal: veld official: true), dan een Nederlandstalig medium (de meeste volgers zijn
+// Nederlandstalig), dan een Franstalig, dan de rest. Bij gelijke soort: het nieuwste artikel eerst.
+const NL_OUTLETS = [
+  'sporza', 'vrt', 'hln', 'het laatste nieuws', 'nieuwsblad', 'het nieuwsblad', 'gazet van antwerpen', 'gva',
+  'het belang van limburg', 'hbvl', 'voetbalkrant', 'voetbal belgië', 'voetbalbelgie', 'sport/voetbalmagazine',
+  'voetbalmagazine', 'de standaard', 'de morgen', 'nieuws.be', 'vtm', 'vtm nieuws', 'play sports',
+];
+const FR_OUTLETS = [
+  'walfoot', 'dh', 'la dh', 'dh les sports+', 'la dernière heure', 'le soir', 'la libre', 'sudinfo', 'sudpresse',
+  'rtbf', 'la meuse', 'la capitale', 'la nouvelle gazette', "l'avenir", 'lavenir', '7sur7', 'foot magazine',
+  'sport/foot magazine', 'rtl', 'rtl sport',
+];
+const norm = (s) => String(s ?? '').trim().toLowerCase();
+
+// 0 = officieel clubnieuws, 1 = Nederlandstalig, 2 = Franstalig, 3 = ander.
+export function sourceRank(source) {
+  if (source?.official === true) return 0;
+  const outlet = norm(source?.outlet);
+  if (NL_OUTLETS.includes(outlet)) return 1;
+  if (FR_OUTLETS.includes(outlet)) return 2;
+  return 3;
+}
+
+// De bronnen in volgorde van voorkeur (een nieuwe lijst; het origineel blijft ongemoeid).
+export function sortedSources(sources) {
+  return [...(Array.isArray(sources) ? sources : [])].sort((a, b) =>
+    sourceRank(a) - sourceRank(b) || String(b?.publishedAt ?? '').localeCompare(String(a?.publishedAt ?? '')));
+}
+
+// De ene bron die we op de pagina tonen (of null).
+export function preferredSource(sources) {
+  return sortedSources(sources)[0] ?? null;
 }
 
 // De zwaarste melding die voor speeldag gw geldt, als korte soort: 'out', 'suspended', 'pending',

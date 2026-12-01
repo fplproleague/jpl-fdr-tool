@@ -2,15 +2,18 @@
 // bronnen met datum en een link. Gebruikt op de spelerskaart en op de pagina /beschikbaarheid.
 import { useI18n } from '../i18nContext';
 import { formatReportDate } from '../availability';
-import { localizedText } from '../availabilityReports';
+import { localizedText, sortedSources } from '../availabilityReports';
 import './AvailabilityReport.css';
 
-export function ReportSources({ entry }) {
+// De bronnen in volgorde van voorkeur (club, dan Nederlandstalig, dan Franstalig).
+// single: enkel de eerste (de pagina /beschikbaarheid houdt het zo compact).
+export function ReportSources({ entry, single = false, className = '' }) {
   const { t } = useI18n();
-  const sources = entry?.sources ?? [];
+  const all = sortedSources(entry?.sources);
+  const sources = single ? all.slice(0, 1) : all;
   if (sources.length === 0) return null;
   return (
-    <span className="avr-sources">
+    <span className={`avr-sources ${className}`}>
       {t('availability.report.sourceLabel')}{' '}
       {sources.map((s, i) => (
         <span key={`${s.url}-${i}`}>

@@ -7,7 +7,12 @@
 }
 .bh-mine__title { margin: 0 0 var(--s-2); display: flex; align-items: center; gap: var(--s-2); font: 600 var(--fs-ui)/var(--lh-ui) var(--font-ui); color: var(--text-1); }
 .bh-mine__none { margin: 0; color: var(--text-2); font-size: var(--fs-meta); }
-.bh-rows.bh-rows--mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-2) var(--s-4); }
+.bh-rows.bh-rows--mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-2) var(--s-5); }
+/* In "jouw team" (naast elkaar op pc) staat "t/m GWxx" vlak na de status, zodat het niet tegen de
+   volgende speler plakt. Op de gsm (onder elkaar) blijft het rechts, zoals in de clubkaarten. */
+@media (min-width: 701px) {
+  .bh-rows--mine .bh-row__until { margin-left: 0; }
+}
 
 /* Zoeken + legende op één rij (op de gsm onder elkaar). */
 .bh-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-2); }
@@ -20,33 +25,43 @@
 .bh-note { margin: 0 0 var(--s-3); color: var(--text-3); font-size: var(--fs-meta); line-height: var(--lh-meta); }
 .bh-empty { margin: var(--s-4) 0; color: var(--text-2); }
 
-/* Clubs */
-.bh-clubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--s-3); align-items: start; }
-.bh-club { padding: var(--s-2) var(--s-3) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-1); background: var(--ink-1); min-width: 0; }
-.bh-club__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-1); }
+/* Clubs: krantenkolommen (van boven naar onder, dan de volgende kolom). Een club met veel meldingen
+   laat zo geen gat naast een club met weinig, zoals bij een raster met vaste rijen. */
+.bh-clubs { columns: 320px 4; column-gap: var(--s-3); }
+.bh-club {
+  break-inside: avoid; display: block; width: 100%; margin: 0 0 var(--s-3);
+  padding: var(--s-2) var(--s-3) var(--s-2); border: 1px solid var(--line); border-radius: var(--r-1); background: var(--ink-1); min-width: 0;
+}
+.bh-club__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-1); }
 .bh-club__name { margin: 0; min-width: 0; font: 600 var(--fs-ui)/var(--lh-ui) var(--font-ui); color: var(--text-1); display: inline-flex; align-items: center; gap: var(--s-2); }
 .bh-club__btn { display: inline-flex; align-items: center; gap: var(--s-2); border: 0; padding: 0; min-height: 32px; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .bh-club__btn:hover { text-decoration: underline; text-underline-offset: 2px; }
-.bh-club__check { flex: none; color: var(--text-3); font-size: var(--fs-meta); }
+.bh-club__check { flex: none; margin-left: auto; text-align: right; color: var(--text-3); font-size: var(--fs-meta); }
 .bh-club__check.is-stale { color: var(--warning); }
 .bh-club__empty { margin: 0; color: var(--text-3); font-size: var(--fs-meta); }
 
 /* Eén speler: naam + status op de eerste regel, reden · terugkeer · bron klein eronder. */
 .bh-rows { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
 .bh-rows:not(.bh-rows--mine) > .bh-row + .bh-row { border-top: 1px solid var(--line); }
-.bh-row { padding: var(--s-1) 0; min-width: 0; }
+.bh-row { padding: 6px 0; min-width: 0; }
 .bh-row__top { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
 .bh-row__name {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   border: 0; padding: 0; background: none; font: 600 var(--fs-ui)/var(--lh-ui) var(--font-ui); color: var(--text-1); cursor: pointer; text-align: left;
 }
 button.bh-row__name:hover { text-decoration: underline; text-underline-offset: 2px; }
-.bh-row__until { margin-left: auto; flex: none; color: var(--text-3); font-size: var(--fs-meta); }
-.bh-row__info { margin: 0; display: flex; flex-wrap: wrap; column-gap: var(--s-2); color: var(--text-2); font-size: var(--fs-meta); line-height: var(--lh-meta); }
-.bh-row__info > * + *::before { content: "·"; margin-right: var(--s-2); color: var(--text-3); }
+.bh-row__until { margin-left: auto; flex: none; color: var(--text-2); font-size: var(--fs-meta); }
+.bh-row__info { margin: 2px 0 0; color: var(--text-2); font-size: var(--fs-meta); line-height: var(--lh-meta); }
 .bh-row__ret { color: var(--text-2); }
+.bh-row__src { display: block; margin-top: 1px; line-height: var(--lh-meta); }
+
+/* Laptop: twee clubkolommen, dus ook "jouw team" per twee (geen eenzame speler op een tweede rij). */
+@media (min-width: 701px) and (max-width: 1279px) {
+  .bh-rows.bh-rows--mine { grid-template-columns: 1fr 1fr; }
+}
 
 @media (max-width: 700px) {
-  .bh-clubs, .bh-rows.bh-rows--mine { grid-template-columns: 1fr; }
+  .bh-clubs { columns: 1; }
+  .bh-rows.bh-rows--mine { grid-template-columns: 1fr; }
   .bh-search { max-width: none; flex-basis: 100%; }
 }

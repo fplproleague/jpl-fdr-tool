@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   entryProblems, validateAvailabilityData, visibleReports, reportAppliesToGw, isReportActive,
-  clubCheckState, reportKindAt, localizedText,
+  clubCheckState, reportKindAt, localizedText, sourceRank, sortedSources, preferredSource,
 } from './availabilityReports';
 import { availabilityFor, availabilityTitle, buildAvailabilityLookup, isAvailable } from './availability';
 import { startFactorFor } from './lineupScore';
@@ -171,5 +171,29 @@ describe('Team Planner-score en controle na de speeldag', () => {
     const warnings = playedWhileOut(data, players, 14);
     expect(warnings.map(w => w.entry.id)).toEqual(['clu-a-2026-12-10']);
     expect(warnings[0].minutes).toBe(75);
+  });
+});
+
+describe('bronvoorkeur (club, dan Nederlandstalig, dan Franstalig)', () => {
+  const src = (outlet, publishedAt, extra = {}) => ({ outlet, publishedAt, tier: 2, url: 'https://x.be', summary: 's', ...extra });
+
+  it('officieel clubnieuws gaat voor, dan NL, dan FR, dan de rest', () => {
+    const list = [src('DH', '2026-11-30'), src('Transfer site', '2026-11-30'), src('Voetbalkrant', '2026-11-28'), src('KAA Gent', '2026-11-27', { official: true, tier: 1 })];
+    expect(sortedSources(list).map(s => s.outlet)).toEqual(['KAA Gent', 'Voetbalkrant', 'DH', 'Transfer site']);
+    expect(sourceRank(src('Walfoot'))).toBe(2);
+    expect(sourceRank(src('Het Nieuwsblad'))).toBe(1);
+  });
+
+  it('bij dezelfde soort het nieuwste eerst; de originele lijst blijft ongemoeid', () => {
+    const list = [src('Sporza', '2026-11-20'), src('HLN', '2026-11-29')];
+    expect(preferredSource(list).outlet).toBe('HLN');
+    expect(list[0].outlet).toBe('Sporza');
+    expect(preferredSource([])).toBeNull();
+    expect(preferredSource(undefined)).toBeNull();
+  });
+
+  it('official mag enkel true zijn', () => {
+    const entry = { ...OUT, sources: [{ ...OUT.sources[0], official: 'ja' }] };
+    expect(entryProblems(entry)).toContain('sources[0]: official is enkel true of afwezig');
   });
 });

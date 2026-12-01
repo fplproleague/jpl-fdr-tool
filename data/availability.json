@@ -1105,29 +1105,6 @@
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
-      "id": "sta-nielsen-2026-11-30",
-      "playerId": 76572,
-      "player": "Casper Nielsen",
-      "club": "STA",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Scheurtje in de kuit, daarna een tik aan de enkel",
-        "fr": "Déchirure au mollet, puis un coup à la cheville",
-        "en": "Calf tear, then a knock to the ankle"
-      },
-      "expectedReturn": {
-        "nl": "Begin december",
-        "fr": "Début décembre",
-        "en": "Early December"
-      },
-      "suspension": null,
-      "sources": [],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
-    },
-    {
       "id": "sta-homawoo-2026-11-30",
       "playerId": 79161,
       "player": "Josue Homawoo",

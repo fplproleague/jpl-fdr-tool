@@ -22,6 +22,8 @@ import './BeschikbaarheidTab.css';
 
 const LOCALES = { nl: 'nl-BE', fr: 'fr-BE', en: 'en-GB' };
 const CLUB_NAME = Object.fromEntries(TEAMS_ALPHA.map(team => [team.code, team.name]));
+// Alfabetisch op de naam die je ziet (de kolommen lees je van boven naar onder).
+const CLUBS = [...TEAMS_ALPHA].sort((a, b) => a.name.localeCompare(b.name, 'nl'));
 
 function formatCheckedAt(iso, language) {
   const date = iso ? new Date(iso) : null;
@@ -42,7 +44,9 @@ const getStorage = () => {
 };
 
 // Eén regel: naam, status en (bij out/geschorst over meer speeldagen) tot wanneer; daaronder kort de
-// reden, de verwachte terugkeer en de bron. withClub: het clublogo ervoor (in "jouw team").
+// reden en de verwachte terugkeer, en op een eigen regel de ene bron met de meeste voorkeur (club, dan
+// Nederlandstalig, dan Franstalig; de spelerskaart toont ze allemaal). withClub: het clublogo ervoor
+// (in "jouw team").
 function Row({ item, withClub = false, onOpenPlayer }) {
   const { t, language } = useI18n();
   const { entry, status } = item;
@@ -53,7 +57,6 @@ function Row({ item, withClub = false, onOpenPlayer }) {
     : entry.status === 'suspended'
       ? t('availability.page.suspendedGws', { gws: entry.suspension.gws.map(g => t('availability.gwShort', { gw: g })).join(', ') })
       : entry.validThroughGW > CURRENT_GW ? t('availability.page.validThrough', { gw: entry.validThroughGW }) : null;
-  const hasSources = (entry?.sources ?? []).length > 0;
   return (
     <li className="bh-row">
       <div className="bh-row__top">
@@ -64,22 +67,25 @@ function Row({ item, withClub = false, onOpenPlayer }) {
         <AvailabilityBadge status={status} />
         {until && <span className="bh-row__until num">{until}</span>}
       </div>
+      {/* Gewone tekst (geen flex): het puntje hangt met een harde spatie aan de reden, zodat een
+          afgebroken regel nooit met "·" begint. */}
       <p className="bh-row__info">
-        <span>{reason}</span>
-        {ret && <span className="bh-row__ret">{t('availability.page.return', { text: ret })}</span>}
-        {hasSources && <ReportSources entry={entry} />}
+        {reason}
+        {ret && <>{' · '}<span className="bh-row__ret">{t('availability.page.return', { text: ret })}</span></>}
       </p>
+      {entry && <ReportSources entry={entry} single className="bh-row__src" />}
     </li>
   );
 }
 
-export default function BeschikbaarheidTab({ t, playerDatabase = [], onOpenPlayer, onOpenClub }) {
+// reports: de zichtbare meldingen, met de aanpassingen uit de Google Sheet erbij (FDRTool).
+export default function BeschikbaarheidTab({ t, playerDatabase = [], reports = VISIBLE_REPORTS, onOpenPlayer, onOpenClub }) {
   const { language } = useI18n();
   const [query, setQuery] = useState('');
 
   const items = useMemo(
-    () => pageItems({ reports: VISIBLE_REPORTS, playerDatabase, currentGw: CURRENT_GW }),
-    [playerDatabase],
+    () => pageItems({ reports, playerDatabase, currentGw: CURRENT_GW }),
+    [reports, playerDatabase],
   );
   const squad = useMemo(() => readPlannerSquad(getStorage(), CURRENT_GW), []);
   const mine = useMemo(() => myTeamItems(items, squad, playerDatabase), [items, squad, playerDatabase]);
@@ -87,11 +93,11 @@ export default function BeschikbaarheidTab({ t, playerDatabase = [], onOpenPlaye
   const searching = query.trim() !== '';
 
   const byClub = useMemo(() => {
-    const map = new Map(TEAMS_ALPHA.map(team => [team.code, []]));
+    const map = new Map(CLUBS.map(team => [team.code, []]));
     for (const item of shown) map.get(item.club)?.push(item);
     return map;
   }, [shown]);
-  const clubsToShow = searching ? TEAMS_ALPHA.filter(team => byClub.get(team.code)?.length) : TEAMS_ALPHA;
+  const clubsToShow = searching ? CLUBS.filter(team => byClub.get(team.code)?.length) : CLUBS;
 
   const updated = formatCheckedAt(AVAILABILITY_DATA.updatedAt, language);
 

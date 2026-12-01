@@ -41,16 +41,17 @@ function getStorage() {
 // De Verwachte XI's tellen enkel voor de speeldag waarvoor ze gepubliceerd zijn (C6).
 const LINEUP_GW = PREDICTED_LINEUPS_GW >= CURRENT_GW ? PREDICTED_LINEUPS_GW : null;
 const safetyOf = buildLineupSafetyLookup(LINEUP_GW ? PREDICTED_LINEUPS : null);
-// Goedgekeurde blessures en schorsingen met bron (data/availability.json), per speler.
-const reportIndex = buildReportIndex(VISIBLE_REPORTS);
-const reportKindFor = (row, player, g) => reportKindAt(reportIndex.forPlayer(row ?? { name: player.name, teamCode: player.teamCode }), g);
+// Goedgekeurde blessures en schorsingen met bron (data/availability.json, plus de aanpassingen van de
+// eigenaar uit de Google Sheet), per speler.
+const reportKindFor = (reportIndex, row, player, g) => reportKindAt(reportIndex.forPlayer(row ?? { name: player.name, teamCode: player.teamCode }), g);
 // Niet beschikbaar in speeldag g: out of geschorst volgens een melding, of de automatische schorsing.
-const isUnavailableAt = (row, player, g) => {
-  const kind = reportKindFor(row, player, g);
+const isUnavailableAt = (reportIndex, row, player, g) => {
+  const kind = reportKindFor(reportIndex, row, player, g);
   return kind === 'out' || kind === 'suspended' || (row?.suspension?.gw === g);
 };
 
-export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage, t }) {
+export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage, t, reports = VISIBLE_REPORTS }) {
+  const reportIndex = useMemo(() => buildReportIndex(reports), [reports]);
   const [planner, setPlanner] = useState(() => loadTeamPlanner(getStorage(), CURRENT_GW));
   const [gwChoice, setGwChoice] = useState(CURRENT_GW);
   const [notice, setNotice] = useState(null);
@@ -79,10 +80,10 @@ export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage,
         gw: g, ratings, homeAdvantage,
         lineupGw: LINEUP_GW,
         lineupSafety: safetyOf(player.name, player.teamCode),
-        reportKind: reportKindFor(row, player, g),
+        reportKind: reportKindFor(reportIndex, row, player, g),
       });
     };
-  }, [playerDatabase, ratings, homeAdvantage]);
+  }, [playerDatabase, ratings, homeAdvantage, reportIndex]);
 
   // De opstelling zoals de planner ze toont: de eigen of overgeërfde keuze, anders automatisch.
   const lineupAt = useCallback((p, g) => {
@@ -314,7 +315,7 @@ export default function useTeamPlanner({ playerDatabase, ratings, homeAdvantage,
     // Staat er na het optimaliseren toch nog een niet-beschikbare speler in de basis (bv. omdat er op de
     // bank niemand voor zijn positie is)? Dan zegt de melding dat (BESCHIKBAARHEID_SPEC §5).
     const unavailable = best.starters
-      .filter(s => team[s]?.name && isUnavailableAt(findInDatabase(playerDatabase, team[s].name, team[s].teamCode), team[s], gw))
+      .filter(s => team[s]?.name && isUnavailableAt(reportIndex, findInDatabase(playerDatabase, team[s].name, team[s].teamCode), team[s], gw))
       .map(name);
     if (unavailable.length > 0) {
       const warning = { key: 'lineupUnavailable', vars: { gw, names: unavailable.join(', ') } };

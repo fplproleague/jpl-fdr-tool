@@ -13,7 +13,7 @@ import {
   PLAYER_DATABASE_CSV_URL, parsePlayerDatabaseCsv, getFixtureScores, average,
   getGwDeadlineDate, PREDICTED_LINEUPS_GW, AUTO_RECHARGE_GWS,
 } from './constants';
-import { SET_PIECES_CSV_URL } from './constants';
+import { SET_PIECES_CSV_URL, AVAILABILITY_SHEET_CSV_URL } from './constants';
 import { parseSetPiecesCsv } from './setPieces';
 import { COLORS } from './theme';
 import {
@@ -27,6 +27,7 @@ import { AvailabilityContext } from './availabilityContext';
 import { KickoffContext, useKickoffs } from './data/kickoffs';
 import { buildAvailabilityLookup } from './availability';
 import { VISIBLE_REPORTS } from './data/availabilityData';
+import { applyAvailabilityOverrides, parseOverridesCsv, withoutClearedSuspensions } from './availabilityOverrides';
 import { loadPlayers } from './data/playersApi';
 import { playerDatabaseFromApi, findInDatabase } from './data/playerDatabase';
 import { LIVE_GW, buildOfficialIndex, useOfficialLineups } from './data/officialLineups';
@@ -536,12 +537,48 @@ export default function FDRTool() {
   // — in Team Planner. Los van de selectie in de planner: dit is de externe, gedeelde spelerslijst
   // om UIT te kiezen, niet de 15-koppige selectie zelf. Niet in localStorage: elke sessie haalt de
   // meest actuele sheet-inhoud op (zie fetchPlayerDatabase hieronder).
-  const [playerDatabase, setPlayerDatabase] = useState([]);
+  const [rawPlayerDatabase, setPlayerDatabase] = useState([]);
   const [playerDatabaseLoading, setPlayerDatabaseLoading] = useState(true);
   const [playerDatabaseError, setPlayerDatabaseError] = useState(null);
 
+  // Blessures en schorsingen: de goedgekeurde meldingen (data/availability.json) plus de aanpassingen
+  // die de eigenaar zelf in de Google Sheet typt (src/availabilityOverrides.js). Zet hij een speler op
+  // "beschikbaar", dan verdwijnt ook diens automatische schorsing uit de kaarten; daarom werkt de hele
+  // site met `playerDatabase` hieronder, niet met de ruwe lijst.
+  const [availabilitySheetRows, setAvailabilitySheetRows] = useState([]);
+  const availability = useMemo(() => applyAvailabilityOverrides({
+    reports: VISIBLE_REPORTS, rows: availabilitySheetRows, playerDatabase: rawPlayerDatabase, currentGw: CURRENT_GW,
+  }), [availabilitySheetRows, rawPlayerDatabase]);
+  const availabilityReports = availability.reports;
+  const playerDatabase = useMemo(
+    () => withoutClearedSuspensions(rawPlayerDatabase, availability.clearedPlayerIds),
+    [rawPlayerDatabase, availability],
+  );
+  useEffect(() => {
+    if (rawPlayerDatabase.length > 0 && availability.problems.length > 0) {
+      console.warn('[beschikbaarheid] rijen in de Google Sheet die niets doen:', availability.problems);
+    }
+  }, [availability, rawPlayerDatabase.length]);
+  useEffect(() => {
+    if (!AVAILABILITY_SHEET_CSV_URL) return undefined;
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const response = await fetch(AVAILABILITY_SHEET_CSV_URL, { cache: 'no-store' });
+        if (!response.ok) return;
+        const text = await response.text();
+        if (/^\s*<(!doctype|html)/i.test(text)) return;
+        if (!cancelled) setAvailabilitySheetRows(parseOverridesCsv(text));
+      } catch {
+        // Geen sheet = enkel de goedgekeurde meldingen; nooit een foutmelding voor de bezoeker.
+      }
+    };
+    load();
+    return () => { cancelled = true; };
+  }, []);
+
   // --- Team Planner (fase C): alle state, opslag (v2) en meldingen zitten in useTeamPlanner.js. ---
-  const planner = useTeamPlanner({ playerDatabase, ratings, homeAdvantage, t });
+  const planner = useTeamPlanner({ playerDatabase, ratings, homeAdvantage, t, reports: availabilityReports });
 
   // Set-pieces-sheet, hier i.p.v. in SetPiecesTab: de speler-sheet toont de nemer-rol ook wanneer hij
   // vanuit een andere tab opent, en die data moet dan al binnen zijn (zie fetchSetPieces hieronder).
@@ -898,10 +935,10 @@ export default function FDRTool() {
     return buildAvailabilityLookup(playerDatabase, {
       lineups: published ? PREDICTED_LINEUPS : null,
       lineupGw: published ? PREDICTED_LINEUPS_GW : null,
-      reports: VISIBLE_REPORTS,
+      reports: availabilityReports,
       currentGw: CURRENT_GW,
     });
-  }, [playerDatabase]);
+  }, [playerDatabase, availabilityReports]);
 
   // Haalt de spelersdatabank eenmalig op bij het laden van de app. Nog steeds vooraf (los van de
   // actieve tab), zodat ze klaarstaat zodra iemand naar Team Planner of Bonuspunten navigeert — maar
@@ -1359,6 +1396,7 @@ export default function FDRTool() {
             <BeschikbaarheidTab
               t={t}
               playerDatabase={playerDatabase}
+              reports={availabilityReports}
               onOpenPlayer={openPlayerSheet}
               onOpenClub={openClubSheet}
             />
