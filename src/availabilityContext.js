@@ -7,9 +7,10 @@ const noLookup = () => null;
 
 export const AvailabilityContext = createContext(noLookup);
 
-// Status van één speler ({ kind, tone, labelKey, titleKey, vars } of null).
-export function useAvailability(name, clubCode) {
-  return useContext(AvailabilityContext)(name, clubCode);
+// Status van één speler ({ kind, tone, labelKey, titleKey, vars, report? } of null). gw: een andere
+// speeldag dan de huidige (Team Planner); weglaten = de huidige speeldag.
+export function useAvailability(name, clubCode, gw = null) {
+  return useContext(AvailabilityContext)(name, clubCode, gw);
 }
 
 // De opzoekfunctie zelf, voor lijsten die zelf moeten filteren.

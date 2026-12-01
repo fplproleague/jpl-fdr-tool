@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/build-routes.mjs",
+    "build": "node scripts/availability/validate.mjs --offline && vite build && node scripts/build-routes.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "lineups": "node scripts/lineups/build-predicted-lineups.mjs"
+    "lineups": "node scripts/lineups/build-predicted-lineups.mjs",
+    "validate:availability": "node scripts/availability/validate.mjs",
+    "check:availability": "node scripts/availability/check-played.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.3.1",

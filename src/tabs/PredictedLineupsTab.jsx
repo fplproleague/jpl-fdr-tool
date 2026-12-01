@@ -40,6 +40,9 @@ import '../ui/DataTable.css';
 import './PredictedLineupsTab.css';
 
 const noop = () => {};
+// Het beschikbaarheidsicoon onder de naam op het veld (BESCHIKBAARHEID_SPEC §5), zelfde als in het
+// overzicht, maar zonder "1 kaart van een schorsing": het veld moet rustig blijven (feedback eigenaar).
+const renderAvailability = (name, clubCode) => <CardStatus name={name} clubCode={clubCode} onPitch />;
 
 // Stijlwaarden voor het veld op de site (spec §5.13): vlak, geen gradient, geen strepen, radius 0.
 // Doorgegeven aan PitchField via siteTheme; src/predicted-xi/theme.js blijft onaangeroerd.
@@ -365,6 +368,7 @@ function Side({ t, language, code, oppCode, isHome, onOpenPlayer, onOpenClub, hi
         viewPlayerLabel={name => t('playerSheet.openAria', { name })}
         highlightPlayer={highlightPlayer}
         officialStatus={clubOfficial ? pitchStatus : null}
+        renderBadge={renderAvailability}
         slots={lineup.slots}
         activeSlotIndex={null}
         onSlotClick={noop}
@@ -496,11 +500,15 @@ function Overview({ t, onlyDoubts, onlyMine, isMine, onOpenPlayer, onOpenClub, o
   );
 }
 
-// Kaarten naast een naam in de lijst (spec B2): geschorst of nog 1 kaart van een schorsing. Twijfel en
-// risico staan hier al als stip, die tonen we niet dubbel.
-function CardStatus({ name, clubCode }) {
+// Beschikbaarheid naast een naam in de lijst (spec B2, BESCHIKBAARHEID_SPEC §5): out, geschorst, een
+// dreigende schorsing, nog 1 kaart van een schorsing, of een twijfel uit een goedgekeurde melding met
+// bron. De twijfel en het risico van de Verwachte XI zelf staan hier al als stip, die tonen we niet dubbel.
+const SHOWN_IN_LINEUP = new Set(['out', 'suspended', 'pending', 'suspendedLater', 'oneCard']);
+function CardStatus({ name, clubCode, onPitch = false }) {
   const status = useAvailability(name, clubCode);
-  return status && (status.kind === 'suspended' || status.kind === 'oneCard') ? <AvailabilityBadge status={status} /> : null;
+  if (!status || (onPitch && status.kind === 'oneCard')) return null;
+  const show = SHOWN_IN_LINEUP.has(status.kind) || (status.kind === 'doubt' && status.report);
+  return show ? <AvailabilityBadge status={status} /> : null;
 }
 
 // myTeam: [{ name, teamCode, key }] = het team van de bezoeker in deze speeldag (leeg = geen team);

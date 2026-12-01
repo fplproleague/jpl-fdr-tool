@@ -65,6 +65,15 @@ export const ROUTES = [
     title: 'Klassement: zoek je team | Fantasy Pro League Tools',
     description: 'Zoek je Fantasy Pro League-team op naam in het algemene of speeldagklassement.',
   },
+  // Blessures en schorsingen met bron (BESCHIKBAARHEID_SPEC §5). Enkel goedgekeurde meldingen.
+  {
+    key: 'beschikbaarheid',
+    path: '/beschikbaarheid',
+    group: 'secondary',
+    label: 'Beschikbaarheid',
+    title: 'Beschikbaarheid — blessures en schorsingen | Fantasy Pro League Tools',
+    description: 'Blessures en schorsingen per club van de Jupiler Pro League, telkens met bron en datum.',
+  },
 ];
 
 export const PRIMARY_ROUTES = ROUTES.filter(r => r.group === 'primary');

@@ -116,6 +116,9 @@ const PitchField = forwardRef(function PitchField({
   // Optioneel, enkel de publieke tab (spec F3): (naam, clubcode) -> { state: 'starts'|'bench'|'out',
   // label } of null, uit de officiële opstelling. Zonder deze prop verandert er niets.
   officialStatus = null,
+  // Optioneel, enkel de publieke tab (BESCHIKBAARHEID_SPEC §5): (naam, clubcode) -> een klein
+  // beschikbaarheidsicoon (React-element) of null, onder de naam. Zonder deze prop verandert er niets.
+  renderBadge = null,
 }, ref) {
   const site = variant === 'site' && siteTheme;
   const pitchSlots = slots.filter(s => s.positionId !== '_unassigned');
@@ -319,6 +322,7 @@ const PitchField = forwardRef(function PitchField({
                 viewPlayerLabel={viewPlayerLabel}
                 highlighted={highlightPlayer && slot.playerName ? highlightPlayer(slot.playerName, slot.playerTeamCode || club?.code) : undefined}
                 official={officialStatus && slot.playerName ? officialStatus(slot.playerName, slot.playerTeamCode || club?.code) : undefined}
+                badge={renderBadge && slot.playerName ? renderBadge(slot.playerName, slot.playerTeamCode || club?.code) : undefined}
                 teamCode={club?.code}
                 shirtWidthPx={shirtWidthPx}
               />

@@ -231,7 +231,7 @@ export function buildSheetNameResolver(playerDatabase) {
 
 // --- Filteren en sorteren ------------------------------------------------------------------------
 
-export function filterRows(rows, f, { matchesScope } = {}) {
+export function filterRows(rows, f, { matchesScope, isUnavailable } = {}) {
   const query = normalizeName(f.q);
   return rows.filter(r => {
     if (f.pos.length > 0 && !f.pos.includes(r.pos)) return false;
@@ -241,6 +241,8 @@ export function filterRows(rows, f, { matchesScope } = {}) {
     if (f.mins > 0 && r.min < f.mins) return false;
     if (query && !normalizeName(r.name).includes(query)) return false;
     if (matchesScope && !matchesScope(r)) return false;
+    // "Verberg niet-beschikbare spelers" (BESCHIKBAARHEID_SPEC §5): out of geschorst valt weg.
+    if (f.avail && isUnavailable?.(r)) return false;
     return true;
   });
 }
@@ -283,12 +285,13 @@ export function bestIndexes(values, { lowerIsBetter = false } = {}) {
 // gefilterde lijst of een vergelijking kan delen (bv. /spelers?compare=107,99). Enkel waarden die
 // afwijken van de standaard komen in de URL, zodat een gewone link kort blijft.
 export const SPELERS_QUERY_PARAMS = ['q', 'pos', 'club', 'pmin', 'pmax', 'mins', 'scope', 'per', 'mode', 'cols', 'sort', 'dir', 'compare', 'speler',
-  // 'avail' en 'diff' bestaan niet meer als filter, maar blijven hier zodat een oude link de parameter opruimt.
+  // 'avail' (avail=1) = "verberg niet-beschikbare spelers". 'diff' bestaat niet meer als filter, maar
+  // blijft hier zodat een oude link de parameter opruimt.
   'avail', 'diff'];
 
 export const DEFAULT_STATE = {
   q: '', pos: [], club: '', pmin: null, pmax: null, mins: 0, scope: 'all', per: 'season',
-  mode: 'total', cols: 'overview', sort: 'pts', dir: 'desc', compare: [], speler: null,
+  mode: 'total', cols: 'overview', sort: 'pts', dir: 'desc', compare: [], speler: null, avail: false,
 };
 
 // Standaardstaat per pagina op deze tabel (spec E3). Wat gelijk is aan de standaard van de pagina,
@@ -319,6 +322,7 @@ export function stateFromSearch(search, defaults = DEFAULT_STATE) {
     dir: ['asc', 'desc'].includes(p.get('dir')) ? p.get('dir') : defaults.dir,
     compare: (p.get('compare') ?? '').split(',').map(Number).filter(n => Number.isInteger(n) && n > 0).slice(0, MAX_COMPARE),
     speler: toNumberOrNull(p.get('speler')),
+    avail: p.get('avail') === '1',
   };
 }
 
@@ -342,6 +346,7 @@ export function searchFromState(state, currentSearch = '', defaults = DEFAULT_ST
   if (state.dir !== defaults.dir) set('dir', state.dir);
   if (state.compare.length) set('compare', state.compare.join(','));
   if (state.speler) set('speler', state.speler);
+  if (state.avail) set('avail', '1');
   const s = p.toString().replace(/%2C/g, ',');
   return s ? `?${s}` : '';
 }
