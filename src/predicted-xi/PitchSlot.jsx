@@ -78,6 +78,9 @@ export default function PitchSlot({
   // opstelling. Zet enkel data-official-haakjes (stijl in PredictedLineupsTab.css) en vult de aria-tekst
   // aan. Zonder deze prop (de privé-builder en de PNG-export) komt er niets bij.
   official,
+  // Enkel voor de publieke tab (BESCHIKBAARHEID_SPEC §5): een klein beschikbaarheidsicoon onder de naam.
+  // Zonder deze prop (de privé-builder en de PNG-export) komt er niets bij.
+  badge,
   // Fallback-teamcode voor het shirt-icoon (zie effectiveTeamCode hieronder) — de club waarvan dit veld
   // de opstelling toont, doorgegeven vanuit PitchField.jsx. Enkel nodig als slot.playerTeamCode leeg is
   // (bv. een handmatig ingevoerde speler die niet uit de spelersdatabank kwam, zie handleManualAdd in
@@ -270,6 +273,7 @@ export default function PitchSlot({
                   {slot.playerPrice.toFixed(1)}M
                 </span>
               )}
+              {badge && <span className="pxi-card-badge">{badge}</span>}
             </div>
           </>
         )}

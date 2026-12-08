@@ -42,6 +42,7 @@ import usePlayerIndex from '../data/usePlayerIndex';
 import { findInDatabase } from '../data/playerDatabase';
 import { AvailabilityMini } from '../ui/AvailabilityMark';
 import { useAvailabilityLookup } from '../availabilityContext';
+import { isAvailable } from '../availability';
 import { officialStatus, isOfficiallyNotStarting } from '../data/officialLineups';
 import { isEmptySlot } from '../teamPlanner';
 import './TeamPlannerTab.css';
@@ -288,8 +289,14 @@ export default function TeamPlannerTab({
     if (isNotFound(player)) return NOT_FOUND_STATUS;
     const state = officialOf(player);
     if (isOfficiallyNotStarting(state)) return officialOutStatus(state);
-    return availability(player.name, player.teamCode);
+    // De beschikbaarheid in de bekeken speeldag (een blessure tot GW14 telt niet meer in GW16).
+    return availability(player.name, player.teamCode, gw);
   };
+  // Spelers in je selectie die in de bekeken speeldag niet beschikbaar zijn (out of geschorst), voor de
+  // waarschuwing boven het veld (BESCHIKBAARHEID_SPEC §5).
+  const unavailableNames = displayTeam
+    .filter(player => player?.name && !isAvailable(availability(player.name, player.teamCode, gw)))
+    .map(player => shortLabel(player));
 
   const isBenchBoostActive = p.boosters.benchBoost === gw;
   const isTripleCaptainActive = p.boosters.tripleCaptain === gw;
@@ -723,6 +730,11 @@ export default function TeamPlannerTab({
       </div>
 
       {editStart && <p className="tp-note is-accent">{t('teamPlanner.editStartNote', { gw: planner.startGw })}</p>}
+      {unavailableNames.length > 0 && (
+        <p className="tp-note is-danger" role="status">
+          {t('teamPlanner.unavailableWarning', { gw, names: unavailableNames.join(', ') })}
+        </p>
+      )}
 
       {calibGw !== null && !baseMode && (
         <CalibrationPanel

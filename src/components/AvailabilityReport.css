@@ -1,0 +1,7 @@
+/* Details van een melding: reden, terugkeer, bronnen (BESCHIKBAARHEID_SPEC §2.4). */
+.avr { display: flex; flex-direction: column; gap: 2px; }
+.avr-reason { color: var(--text-1); }
+.avr-return { color: var(--text-2); font-size: var(--fs-meta); }
+.avr-sources { color: var(--text-3); font-size: var(--fs-meta); }
+.avr-sources a { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; }
+.avr-sources a:hover { color: var(--accent); }

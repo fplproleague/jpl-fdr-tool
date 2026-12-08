@@ -26,7 +26,9 @@ import { PREDICTED_LINEUPS } from '../predictedLineupsData';
 import { languageFromPath, pathForSheet } from '../routes';
 import usePlayerIndex from '../data/usePlayerIndex';
 import { findInDatabase } from '../data/playerDatabase';
-import AvailabilityMark from '../ui/AvailabilityMark';
+import AvailabilityMark, { AvailabilityBadge } from '../ui/AvailabilityMark';
+import AvailabilityReport from './AvailabilityReport';
+import { useAvailability } from '../availabilityContext';
 import { PlayerFace, PlayerFaceByName } from '../ui/PlayerFace';
 import StarButton from '../ui/StarButton';
 import StatusDot from '../ui/StatusDot';
@@ -286,6 +288,8 @@ export default function PlayerSheet({
   const bonusEntry = findPlayerBonusEntry(buildBonuspuntenEntries(playerDatabase), { name: dbName, teamCode });
   const cardsEntry = buildKaartenEntries(playerDatabase).find(e => e.player === dbName && e.clubCode === teamCode) ?? null;
   const suspension = dbEntry?.suspension ?? null;
+  // Goedgekeurde blessure of schorsing met bron (BESCHIKBAARHEID_SPEC), met de details in de feiten.
+  const availabilityStatus = useAvailability(dbName, teamCode);
   const setPieceRoles = setPieceRolesFor(setPiecesEntries.find(e => e.clubCode === teamCode), name, t);
 
   // findLast: staan er ooit een oude en een nieuwe opstelling voor dezelfde club in de data, dan telt
@@ -432,6 +436,15 @@ export default function PlayerSheet({
               </dd>
             </>
           )}
+          <dt>{t('playerSheet.availabilityHeading')}</dt>
+          <dd>
+            {availabilityStatus?.report ? (
+              <span className="ps-facts__report">
+                <AvailabilityBadge status={availabilityStatus} />
+                <AvailabilityReport entry={availabilityStatus.report} />
+              </span>
+            ) : <span className="ps-muted">{t('availability.noReport')}</span>}
+          </dd>
           <dt>{t('playerSheet.setPiecesHeading')}</dt>
           <dd>{setPieceRoles.length > 0 ? setPieceRoles.join(' · ') : <span className="ps-muted">{t('playerSheet.noSetPieces')}</span>}</dd>
           <dt>{t('playerSheet.cardsHeading')}</dt>

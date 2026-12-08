@@ -37,6 +37,9 @@ import {
   stateFromSearch, searchFromState, buildSheetNameResolver, MIN_MINUTES_PER90, FORM_GWS,
 } from '../spelers';
 import { getSessionPlayers, loadPlayers } from '../data/playersApi';
+import Switch from '../ui/Switch';
+import { useAvailabilityLookup } from '../availabilityContext';
+import { isAvailable } from '../availability';
 import './SpelersTab.css';
 
 // Dezelfde spelerskaart als overal op de site (spec §7.9), hier geopend via ?speler=<id>.
@@ -166,6 +169,11 @@ function FilterSheet({ t, ui, update, priceBounds, resultCount, onReset, onClose
         <div className="spl-field">
           <span className="label spl-field__label">{t('spelers.filter.scope')}</span>
           <ScopeFilter t={t} scope={ui.scope} onChange={scope => update({ scope })} />
+        </div>
+
+        <div className="spl-field">
+          <Switch checked={ui.avail} onChange={avail => update({ avail })} label={t('spelers.filter.hideUnavailable')} />
+          <p className="spl-field__note">{t('spelers.filter.hideUnavailableNote')}</p>
         </div>
 
       </div>
@@ -343,7 +351,10 @@ export default function SpelersTab({
   const matchesScope = ui.scope === 'watchlist' ? watched : ui.scope === 'myTeam' ? inMyTeam : null;
 
   const columns = availableColumns(PRESETS[ui.cols], Boolean(data?.shotsAvailable));
-  const filtered = useMemo(() => filterRows(allRows, ui, { matchesScope }), [allRows, ui, matchesScope]);
+  // "Verberg niet-beschikbare spelers": out of geschorst (goedgekeurde melding of automatische schorsing).
+  const availability = useAvailabilityLookup();
+  const isUnavailable = useCallback((r) => !isAvailable(availability(r.name, r.club)), [availability]);
+  const filtered = useMemo(() => filterRows(allRows, ui, { matchesScope, isUnavailable }), [allRows, ui, matchesScope, isUnavailable]);
   const sorted = useMemo(() => sortRows(filtered, ui.sort, ui.dir, ui.mode), [filtered, ui.sort, ui.dir, ui.mode]);
   const compareRows = ui.compare.map(id => byId.get(id)).filter(Boolean);
   const popupRow = ui.speler ? seasonById.get(ui.speler) : null;
@@ -408,9 +419,10 @@ export default function SpelersTab({
     ui.per !== 'season' && { key: 'per', label: t('spelers.period.last', { n: ui.per }), clear: { per: 'season' } },
     ui.mode !== 'total' && { key: 'mode', label: t('spelers.mode.p90'), clear: { mode: 'total' } },
     ui.scope !== 'all' && { key: 'scope', label: t(`scopeFilter.${ui.scope}`), clear: { scope: 'all' } },
+    ui.avail && { key: 'avail', label: t('spelers.filter.hideUnavailableChip'), clear: { avail: false } },
   ].filter(Boolean);
-  const resetDrawerFilters = () => update({ club: '', pmin: null, pmax: null, mins: 0, scope: 'all', per: 'season', mode: 'total' });
-  const resetAll = () => update({ q: '', pos: [], club: '', pmin: null, pmax: null, mins: 0, scope: 'all', per: 'season', mode: 'total' });
+  const resetDrawerFilters = () => update({ club: '', pmin: null, pmax: null, mins: 0, scope: 'all', per: 'season', mode: 'total', avail: false });
+  const resetAll = () => update({ q: '', pos: [], club: '', pmin: null, pmax: null, mins: 0, scope: 'all', per: 'season', mode: 'total', avail: false });
   const anyFilter = chips.length > 0 || ui.q || ui.pos.length > 0;
 
   const posValue = ui.pos.length === 0 ? 'all' : ui.pos.length === 1 ? ui.pos[0] : null;

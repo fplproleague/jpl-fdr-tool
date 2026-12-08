@@ -74,6 +74,12 @@ const STEPS = [
     target: ['.kl-toolbar'],
   },
   {
+    // Blessures en schorsingen met bron (BESCHIKBAARHEID_SPEC §5).
+    id: 'beschikbaarheid',
+    tab: 'beschikbaarheid',
+    target: ['.bh-legend'],
+  },
+  {
     // Op het startscherm zetten: tekst voor iPhone/iPad of Android, zie installPlatform.
     id: 'install',
     install: true,

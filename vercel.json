@@ -91,6 +91,10 @@
       "destination": "/klassement.html"
     },
     {
+      "source": "/beschikbaarheid",
+      "destination": "/beschikbaarheid.html"
+    },
+    {
       "source": "/speler/:slug",
       "destination": "/speler/:slug.html"
     },
