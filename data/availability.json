@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T14:30:00+01:00",
+  "updatedAt": "2026-12-08T16:00:00+01:00",
   "clubsChecked": {
     "GNK": "2026-11-30T23:30:00+01:00",
     "KOR": "2026-11-30T23:30:00+01:00",
@@ -36,10 +36,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/anderlecht-speelt-dit-weekend-niet-maar-de-futures-wel-welke-spelers-uit-de-a-kern-mogen-zondag-in-de-challenger-pro-league-uitkomen/165393690.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-03",
+          "summary": "Camara wordt bij Anderlecht nog als geblesseerd vermeld."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "and-bentayeb-2026-12-01",
@@ -229,10 +237,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/anderlecht-dat-nu-vasthoudt-aan-zijn-ploeg-en-opnieuw-vermant-bij-club-brugge-ontdek-hier-alle-vermoedelijke-opstellingen-van-speeldag-12-in-de-jupiler-pro-league/164812081.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-11-21",
+          "summary": "Kuavita staat bij de geblesseerden van SK Beveren voor de match tegen AA Gent."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-manneh-2026-11-30",
@@ -252,10 +268,19 @@
         "en": "Mid-December"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Manneh verder revalideert en niet in de bekerselectie zit."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-amani-2026-11-30",
@@ -271,10 +296,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Lazare verder revalideert en niet in de bekerselectie zit."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-ndala-2026-11-30",
@@ -294,10 +328,19 @@
         "en": "In 2027"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Ndala verder revalideert van zijn blessure."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-kouassi-2026-11-30",
@@ -313,10 +356,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Kouassi verder revalideert en niet in de bekerselectie zit."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-michal-2026-11-30",
@@ -332,10 +384,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Michal verder revalideert en niet in de bekerselectie zit."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-adaramola-2026-11-30",
@@ -351,10 +412,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Adaramola verder revalideert en niet in de bekerselectie zit."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cer-konate-2026-11-30",
@@ -370,10 +440,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://cerclebrugge.be/news/articles/de-bekerselectie-tegen-zulte-waregem",
+          "outlet": "Cercle Brugge",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-12-05",
+          "summary": "De club meldt dat Konaté verder revalideert van zijn blessure."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "cha-bernier-2026-11-30",
@@ -658,10 +737,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/anderlecht-dat-nu-vasthoudt-aan-zijn-ploeg-en-opnieuw-vermant-bij-club-brugge-ontdek-hier-alle-vermoedelijke-opstellingen-van-speeldag-12-in-de-jupiler-pro-league/164812081.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-11-21",
+          "summary": "Vroninks staat bij de geblesseerden van KV Kortrijk voor de match tegen Union."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "kor-ilic-2026-11-30",
@@ -771,10 +858,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Boersma staat bij de geblesseerden van KV Mechelen voor de bekermatch."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "kvm-struyf-2026-11-30",
@@ -952,10 +1047,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Ito staat bij de geblesseerden van La Louvière voor de bekermatch tegen Standard."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "llv-belkheir-2026-11-30",
@@ -1053,10 +1156,18 @@
         "en": "In February"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/ons-lommel-rapport.-het-verrassingseffect-is-verdwenen/165192385.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-11-29",
+          "summary": "Lama staat in de ziekenboeg van Lommel."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 19,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "lom-seuntjens-2026-11-30",
@@ -1076,10 +1187,18 @@
         "en": "In December"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/ons-lommel-rapport.-het-verrassingseffect-is-verdwenen/165192385.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-11-29",
+          "summary": "Seuntjens herviel in een oude blessure en staat in de ziekenboeg van Lommel."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "lom-degrand-2026-11-30",
@@ -1095,10 +1214,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/ons-lommel-rapport.-het-verrassingseffect-is-verdwenen/165192385.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-11-29",
+          "summary": "De Grand staat in de ziekenboeg van Lommel."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "ohl-traore-2026-11-30",
@@ -1114,10 +1241,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Traoré staat bij de geblesseerden van OH Leuven voor de bekermatch."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "ohl-teklab-2026-11-30",
@@ -1133,10 +1268,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Teklab staat bij de geblesseerden van OH Leuven voor de bekermatch."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "ohl-verlinden-2026-11-30",
@@ -1293,16 +1436,24 @@
       "status": "doubt",
       "type": "injury",
       "reason": {
-        "nl": "Geblesseerd op training",
-        "fr": "Blessé à l'entraînement",
-        "en": "Injured in training"
+        "nl": "Liesblessure",
+        "fr": "Blessure à l'aine",
+        "en": "Groin injury"
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/jonas-de-roeck-meegaan-in-emotie-maar-niet-in-de-fout-gaan/165213656.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-11-27",
+          "summary": "Soelle Soelle is een tijd buiten strijd met een liesblessure."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "usg-macallister-2026-11-30",
@@ -1471,10 +1622,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Lemoine staat bij de geblesseerden van Zulte Waregem voor de bekermatch tegen Cercle."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "zwa-diakite-2026-11-30",
@@ -1490,10 +1649,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Diakité staat bij de geblesseerden van Zulte Waregem voor de bekermatch tegen Cercle."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     },
     {
       "id": "zwa-panduro-2026-11-30",
@@ -1509,10 +1676,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Panduro staat bij de geblesseerden van Zulte Waregem voor de bekermatch tegen Cercle."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T16:00:00+01:00"
     }
   ]
 }
