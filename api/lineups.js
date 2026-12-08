@@ -48,6 +48,8 @@ export function gwSchedule(fplMatches, gw) {
 
 // Eén opstelling van API-Football ({ team, formation, startXI, substitutes }) -> korte namen van
 // Fantasy Pro League. Pure functie (testbaar). matchPlayer(apiName, club) -> fplId | null.
+// unmatchedStarters: hoeveel van de niet-gekoppelde namen in de basis stonden. Dan zegt de site over een
+// speler die nergens staat niet "niet in selectie" (het kan net hij zijn).
 export function convertLineup(apiLineup, club, matchPlayer, shortOf) {
   const unmatched = [];
   const names = (entries) => list(entries).map(e => {
@@ -56,11 +58,14 @@ export function convertLineup(apiLineup, club, matchPlayer, shortOf) {
     if (id == null || !shortOf.has(id)) { if (apiName) unmatched.push(apiName); return null; }
     return shortOf.get(id);
   }).filter(Boolean);
+  const starters = names(apiLineup?.startXI);
+  const unmatchedStarters = unmatched.length;
   return {
     formation: apiLineup?.formation ?? null,
-    starters: names(apiLineup?.startXI),
+    starters,
     bench: names(apiLineup?.substitutes),
     unmatched,
+    unmatchedStarters,
   };
 }
 
