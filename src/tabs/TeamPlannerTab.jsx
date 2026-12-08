@@ -43,7 +43,7 @@ import { findInDatabase } from '../data/playerDatabase';
 import { AvailabilityMini } from '../ui/AvailabilityMark';
 import { useAvailabilityLookup } from '../availabilityContext';
 import { isAvailable } from '../availability';
-import { officialStatus } from '../data/officialLineups';
+import { officialStatus, isOfficiallyNotStarting } from '../data/officialLineups';
 import { isEmptySlot } from '../teamPlanner';
 import './TeamPlannerTab.css';
 
@@ -282,13 +282,13 @@ export default function TeamPlannerTab({
   const officialOf = (player) => (official && official.gw === gw && officialKeyOf && player?.name
     ? officialStatus(official, player.name, player.teamCode, officialKeyOf) : null);
   const officialOutStatus = (state) => {
-    const label = t(state === 'bench' ? 'teamPlanner.officialBench' : 'teamPlanner.officialOut');
-    return { kind: 'officialOut', tone: 'danger', labelKey: state === 'bench' ? 'teamPlanner.officialBench' : 'teamPlanner.officialOut', titleKey: 'teamPlanner.officialTitle', vars: { gw, status: label.toLowerCase() } };
+    const labelKey = { bench: 'teamPlanner.officialBench', notStarting: 'teamPlanner.officialNotStarting' }[state] ?? 'teamPlanner.officialOut';
+    return { kind: 'officialOut', tone: 'danger', labelKey, titleKey: 'teamPlanner.officialTitle', vars: { gw, status: t(labelKey).toLowerCase() } };
   };
   const slotStatus = (player) => {
     if (isNotFound(player)) return NOT_FOUND_STATUS;
     const state = officialOf(player);
-    if (state === 'bench' || state === 'out') return officialOutStatus(state);
+    if (isOfficiallyNotStarting(state)) return officialOutStatus(state);
     // De beschikbaarheid in de bekeken speeldag (een blessure tot GW14 telt niet meer in GW16).
     return availability(player.name, player.teamCode, gw);
   };
@@ -471,7 +471,7 @@ export default function TeamPlannerTab({
       isTarget && 'is-swappable',
       swapping && !isTarget && player.index !== swapFrom && 'is-dimmed',
       benched && isBenchBoostActive && 'is-boosted',
-      ['bench', 'out'].includes(officialOf(player)) && 'is-official-out',
+      isOfficiallyNotStarting(officialOf(player)) && 'is-official-out',
     ].filter(Boolean).join(' ');
     const fromName = swapping ? displayTeam[swapFrom]?.name : '';
     return (

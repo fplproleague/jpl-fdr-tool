@@ -126,8 +126,21 @@ export async function fetchFixtureDetails(ids) {
 // Letters die NFD niet ontleedt (Ł in "Łakomy", Ø, ...) eerst omzetten.
 const SPECIAL_LETTERS = { ł: 'l', Ł: 'l', ø: 'o', Ø: 'o', đ: 'd', Đ: 'd', ß: 'ss', æ: 'ae', Æ: 'ae', œ: 'oe', Œ: 'oe', ı: 'i' };
 
+// API-Football stuurt sommige namen verminkt: de UTF-8-bytes als losse Latin-1-tekens ("CvetkoviÄ" +
+// een onzichtbaar teken i.p.v. "Cvetković"). Lukt het om ze als UTF-8 terug te lezen, dan die versie.
+const MOJIBAKE = /[Â-ô][\u0080-¿]/;
+export function repairMojibake(value) {
+  const text = String(value ?? '');
+  if (!MOJIBAKE.test(text) || [...text].some(ch => ch.charCodeAt(0) > 0xff)) return text;
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from([...text].map(ch => ch.charCodeAt(0))));
+  } catch {
+    return text;
+  }
+}
+
 export function normalizeName(value) {
-  return String(value ?? '')
+  return repairMojibake(value)
     .replace(/[łŁøØđĐßæÆœŒı]/g, ch => SPECIAL_LETTERS[ch])
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase()
@@ -142,10 +155,23 @@ export function normalizeName(value) {
 //      kandidaten de eerste letter van de voornaam
 //   3. alle woorden van de korte naam staan in de API-naam (bv. "Van der Heyden")
 //   4. de API-naam bevat de volledige Fantasy Pro League-naam of omgekeerd
-//   5. dezelfde volledige naam bij een andere club (een transfer binnen de competitie: de wedstrijden
+//   5. achternaam aan elkaar geschreven ("K. Van Rafelghem" = "Keano Vanrafelghem")
+//   6. voor- en achternaam omgedraaid ("A. Hemsley" = "Hemsley Akpa-Chukwu", "Á. Zalán" = "Zalan Atrok")
+//   7. een vaste lijst met spelers die API-Football onder een heel andere naam kent (NAME_ALIASES)
+//   8. dezelfde voornaam, als de API-naam met een volledige voornaam begint ("Guilherme Henriques da
+//      Silva Carvalho" = "Guilherme Smith"), enkel als maar één speler van de club die voornaam heeft
+//   9. dezelfde volledige naam bij een andere club (een transfer binnen de competitie: de wedstrijden
 //      bij de vorige club tellen dan mee, net zoals in de punten van Fantasy Pro League)
 // Lukt geen enkele stap met precies één kandidaat, dan geen koppeling (liever "—" dan een fout cijfer).
 // Spelers die de competitie verlieten, staan niet meer bij Fantasy Pro League en blijven dus ongekoppeld.
+//
+// Vaste koppelingen per club: genormaliseerde API-naam -> korte naam bij Fantasy Pro League. Enkel voor
+// spelers die op geen enkele andere manier te herkennen zijn. Nagekeken met de speelminuten van GW13.
+export const NAME_ALIASES = {
+  GNK: { 'l kiaba mounganga': 'brughmans' }, // Lucca Brughmans
+  LLV: { 'm ubandoma': 'isah' }, // Mustapha Isah
+};
+
 export function buildPlayerMatcher(fplPlayers) {
   const byClub = new Map();
   const byFull = new Map();
@@ -184,6 +210,30 @@ export function buildPlayerMatcher(fplPlayers) {
 
     const contains = candidates.filter(c => full.includes(c.full) || c.full.includes(full));
     if (contains.length === 1) return contains[0].id;
+
+    // Zonder voorletter, aan elkaar geschreven.
+    const hasInitial = tokens.length > 1 && tokens[0].length === 1;
+    const tail = (hasInitial ? tokens.slice(1) : tokens).join('');
+    const glued = candidates.filter(c => c.short.replace(/ /g, '') === tail || c.tokens.slice(1).join('') === tail);
+    if (glued.length === 1) return glued[0].id;
+
+    // Omgedraaid: de "achternaam" van de API is de voornaam bij Fantasy Pro League, de voorletter die van
+    // de achternaam.
+    if (hasInitial && tokens.length === 2) {
+      const reversed = candidates.filter(c => c.tokens.length > 1 && c.tokens[0] === last && c.tokens[1][0] === first);
+      if (reversed.length === 1) return reversed[0].id;
+    }
+
+    const alias = NAME_ALIASES[club]?.[full];
+    if (alias) {
+      const aliased = candidates.filter(c => c.short === alias || c.last === alias);
+      if (aliased.length === 1) return aliased[0].id;
+    }
+
+    if (!hasInitial && tokens.length >= 3 && tokens[0].length > 2) {
+      const sameFirst = candidates.filter(c => c.tokens.length > 1 && c.tokens[0] === tokens[0]);
+      if (sameFirst.length === 1) return sameFirst[0].id;
+    }
 
     return byFull.get(full) ?? null;
   };

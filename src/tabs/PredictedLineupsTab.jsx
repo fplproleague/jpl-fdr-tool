@@ -34,7 +34,7 @@ import { formatShellCountdown } from '../ui/AppShell';
 import { postponedText } from '../postponed';
 import { AvailabilityBadge } from '../ui/AvailabilityMark';
 import { useAvailability } from '../availabilityContext';
-import { officialStatus, unexpectedStarters } from '../data/officialLineups';
+import { officialStatus, unexpectedStarters, isOfficiallyNotStarting } from '../data/officialLineups';
 import { formatKickoff, sortByKickoff, useKickoffLookup } from '../data/kickoffs';
 import '../ui/DataTable.css';
 import './PredictedLineupsTab.css';
@@ -222,9 +222,10 @@ function AlsoStarting({ t, names, code, onOpenPlayer, className = 'pxl-also' }) 
 
 // Bovenaan (E1): hoe staat mijn team ervoor in de opstellingen van deze speeldag? Elke naam opent de
 // spelerskaart. Enkel als je een team hebt en de opstellingen van de komende speeldag er zijn.
-// statusOf(naam, club) (spec F3): de officiële status ('starts'/'bench'/'out') of null zolang er voor die
+// statusOf(naam, club) (spec F3): de officiële status ('starts'/'bench'/'notStarting'/'out') of null zolang er voor die
 // club nog geen officiële opstelling is. Een officiële status gaat altijd voor op de verwachting.
-export function summarizeMyTeam(myTeam, playerKeyOf, lineupOf = lineupFor, statusOf = null) {
+// confirmedOf(club): true als de officiële opstelling van die club bekend is; dan telt niemand nog als twijfel.
+export function summarizeMyTeam(myTeam, playerKeyOf, lineupOf = lineupFor, statusOf = null, confirmedOf = null) {
   const out = { officialStarters: 0, starters: 0, officialOut: [], doubts: [], notInXi: [], noXi: [], notPlaying: [] };
   for (const player of myTeam) {
     const postponed = POSTPONED.has(`${player.teamCode}-${SHOWN_GW}`);
@@ -238,7 +239,7 @@ export function summarizeMyTeam(myTeam, playerKeyOf, lineupOf = lineupFor, statu
       && playerKeyOf(sl.playerName, sl.playerTeamCode || lineup.clubCode) === player.key);
     if (!slot) { out.notInXi.push(player); continue; }
     out.starters += 1;
-    if (DOUBT_LEVELS.has(slot.safety)) out.doubts.push({ ...player, name: slot.playerName });
+    if (DOUBT_LEVELS.has(slot.safety) && !confirmedOf?.(player.teamCode)) out.doubts.push({ ...player, name: slot.playerName });
   }
   return out;
 }
@@ -254,8 +255,8 @@ function NameList({ players, onOpenPlayer, t }) {
   ));
 }
 
-function MyTeamLine({ t, myTeam, playerKeyOf, onOpenPlayer, statusOf }) {
-  const summary = useMemo(() => summarizeMyTeam(myTeam, playerKeyOf, lineupFor, statusOf), [myTeam, playerKeyOf, statusOf]);
+function MyTeamLine({ t, myTeam, playerKeyOf, onOpenPlayer, statusOf, confirmedOf }) {
+  const summary = useMemo(() => summarizeMyTeam(myTeam, playerKeyOf, lineupFor, statusOf, confirmedOf), [myTeam, playerKeyOf, statusOf, confirmedOf]);
   const counts = [
     summary.officialStarters > 0 && t('predictedLineups.mine.officialStarters', { count: summary.officialStarters }),
     (summary.starters > 0 || summary.officialStarters === 0) && t('predictedLineups.mine.starters', { count: summary.starters }),
@@ -312,9 +313,9 @@ function MatchButton({ match, active, onSelect, t, mineCount = 0, official = fal
 // Eén kant van een wedstrijd: kop (logo, club, formatie) + veld, of een melding.
 // Per veld (feedback eigenaar): welke van jouw spelers van deze club staan niet in de XI of twijfelen?
 // Enkel als de XI's van de komende speeldag er zijn en er iets te melden is.
-function SideMine({ t, code, myTeam, playerKeyOf, onOpenPlayer, statusOf }) {
+function SideMine({ t, code, myTeam, playerKeyOf, onOpenPlayer, statusOf, confirmed }) {
   const clubPlayers = useMemo(() => myTeam.filter(p => p.teamCode === code), [myTeam, code]);
-  const summary = useMemo(() => summarizeMyTeam(clubPlayers, playerKeyOf, lineupFor, statusOf), [clubPlayers, playerKeyOf, statusOf]);
+  const summary = useMemo(() => summarizeMyTeam(clubPlayers, playerKeyOf, lineupFor, statusOf, () => confirmed), [clubPlayers, playerKeyOf, statusOf, confirmed]);
   const parts = [['officialOut', summary.officialOut], ['notInXi', summary.notInXi], ['doubts', summary.doubts]].filter(([, list]) => list.length > 0);
   if (parts.length === 0) return null;
   return (
@@ -338,9 +339,11 @@ function Side({ t, language, code, oppCode, isHome, onOpenPlayer, onOpenClub, hi
   const postponed = POSTPONED.has(`${code}-${SHOWN_GW}`);
   const className = `pxl-side${hiddenOnMobile ? ' is-hidden-mobile' : ''}`;
   const clubOfficial = official?.byClub?.[code] ?? null;
+  // Is de officiële opstelling bekend, dan geen startzekerheid meer op het veld (feedback eigenaar): ook
+  // wie we niet konden herkennen ('unknown') krijgt geen twijfel- of risicostip meer.
   const pitchStatus = useCallback((name, club) => {
     const status = statusOf?.(name, club);
-    return status ? { state: status, label: t(`predictedLineups.official.${status}`) } : null;
+    return status ? { state: status, label: t(`predictedLineups.official.${status}`) } : { state: 'unknown' };
   }, [statusOf, t]);
   const also = useMemo(
     () => (clubOfficial && lineup && playerKeyOf
@@ -368,7 +371,7 @@ function Side({ t, language, code, oppCode, isHome, onOpenPlayer, onOpenClub, hi
         viewPlayerLabel={name => t('playerSheet.openAria', { name })}
         highlightPlayer={highlightPlayer}
         officialStatus={clubOfficial ? pitchStatus : null}
-        renderBadge={renderAvailability}
+        renderBadge={clubOfficial ? null : renderAvailability}
         slots={lineup.slots}
         activeSlotIndex={null}
         onSlotClick={noop}
@@ -399,7 +402,7 @@ function Side({ t, language, code, oppCode, isHome, onOpenPlayer, onOpenClub, hi
         )}
       </header>
       {(PUBLISHED || official) && lineup && !postponed && myTeam?.length > 0 && playerKeyOf && (
-        <SideMine t={t} code={code} myTeam={myTeam} playerKeyOf={playerKeyOf} onOpenPlayer={onOpenPlayer} statusOf={statusOf} />
+        <SideMine t={t} code={code} myTeam={myTeam} playerKeyOf={playerKeyOf} onOpenPlayer={onOpenPlayer} statusOf={statusOf} confirmed={Boolean(clubOfficial)} />
       )}
       {body}
       {!postponed && <AlsoStarting t={t} names={also} code={code} onOpenPlayer={onOpenPlayer} />}
@@ -419,7 +422,9 @@ function Overview({ t, onlyDoubts, onlyMine, isMine, onOpenPlayer, onOpenClub, o
     const postponed = POSTPONED.has(`${team.code}-${SHOWN_GW}`);
     const players = lineup ? orderedSlots(lineup) : [];
     const groups = lineup ? groupByLine(lineup, players)
-      .map(g => g.filter(s => (!onlyDoubts || DOUBT_LEVELS.has(s.safety)) && (!onlyMine || mineOf(s, team.code))))
+      // Een club met een bekende officiële opstelling heeft geen twijfels meer.
+      .map(g => g.filter(s => (!onlyDoubts || (DOUBT_LEVELS.has(s.safety) && !official?.byClub?.[s.playerTeamCode || team.code]))
+        && (!onlyMine || mineOf(s, team.code))))
       .filter(g => g.length > 0) : [];
     const shown = groups.flat();
     return { team, lineup, entries, postponed, shown, groups };
@@ -471,17 +476,19 @@ function Overview({ t, onlyDoubts, onlyMine, isMine, onOpenPlayer, onOpenClub, o
                         {group.map((slot, i) => {
                           const mine = mineOf(slot, team.code);
                           const status = statusOf?.(slot.playerName, slot.playerTeamCode || team.code) ?? null;
-                          const dimmed = status === 'bench' || status === 'out';
+                          const dimmed = isOfficiallyNotStarting(status);
+                          // Officiële opstelling bekend: geen twijfelstip en geen kaartmelding meer (feedback eigenaar).
+                          const confirmed = Boolean(official?.byClub?.[slot.playerTeamCode || team.code]);
                           return (
                             <li key={`${slot.playerName}-${i}`}>
                               <button type="button" className={`pxl-name${mine ? ' is-mine' : ''}${dimmed ? ' is-official-out' : ''}`} onClick={() => onOpenPlayer?.(slot.playerName, slot.playerTeamCode || team.code)}>
                                 {/* Rustiger overzicht (feedback eigenaar): enkel twijfel en risico krijgen een stip,
                                     en een officiële basisplaats geen vinkje meer per naam. */}
-                                {DOUBT_LEVELS.has(slot.safety) && !status && <SafetyDot level={slot.safety} t={t} />}
+                                {DOUBT_LEVELS.has(slot.safety) && !confirmed && <SafetyDot level={slot.safety} t={t} />}
                                 <span className="pxl-name__text">{slot.playerName}</span>
                                 {mine && <span className="ui-sr-only"> ({t('predictedLineups.mine.legend')})</span>}
                                 <OfficialMark status={status} t={t} withTick={false} />
-                                <CardStatus name={slot.playerName} clubCode={slot.playerTeamCode || team.code} />
+                                {!confirmed && <CardStatus name={slot.playerName} clubCode={slot.playerTeamCode || team.code} />}
                               </button>
                             </li>
                           );
@@ -531,6 +538,8 @@ export default function PredictedLineupsTab({ t, language = 'nl', onOpenPlayer, 
     (name, club) => (official ? officialStatus(official, name, club, playerKeyOf) : null),
     [official, playerKeyOf],
   );
+
+  const confirmedOf = useCallback((club) => Boolean(official?.byClub?.[club]), [official]);
 
   const hasTeam = myTeam.length > 0 && typeof playerKeyOf === 'function';
   const mineKeys = useMemo(() => new Set(myTeam.map(p => p.key)), [myTeam]);
@@ -606,7 +615,7 @@ export default function PredictedLineupsTab({ t, language = 'nl', onOpenPlayer, 
         </p>
       )}
 
-      {hasTeam && (PUBLISHED || official) && <MyTeamLine t={t} myTeam={myTeam} playerKeyOf={playerKeyOf} onOpenPlayer={onOpenPlayer} statusOf={official ? statusOf : null} />}
+      {hasTeam && (PUBLISHED || official) && <MyTeamLine t={t} myTeam={myTeam} playerKeyOf={playerKeyOf} onOpenPlayer={onOpenPlayer} statusOf={official ? statusOf : null} confirmedOf={confirmedOf} />}
 
       <div className="pxl-toolbar">
         <Segmented options={viewOptions} value={state.view} onChange={v => setState(s => ({ ...s, view: v }))} ariaLabel={t('predictedLineups.viewAria')} />
