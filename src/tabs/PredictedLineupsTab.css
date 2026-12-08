@@ -195,8 +195,8 @@
   content: ''; position: absolute; left: 4px; top: 2px; width: 3px; height: 6px;
   border: solid var(--accent-ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
-.pxi-field--site [data-official="bench"], .pxi-field--site [data-official="out"] { opacity: 0.45; }
-.pxi-field--site [data-official="bench"] [data-safety], .pxi-field--site [data-official="out"] [data-safety] { display: none; }
+.pxi-field--site [data-official="bench"], .pxi-field--site [data-official="notStarting"], .pxi-field--site [data-official="out"] { opacity: 0.45; }
+.pxi-field--site [data-official="bench"] [data-safety], .pxi-field--site [data-official="notStarting"] [data-safety], .pxi-field--site [data-official="out"] [data-safety], .pxi-field--site [data-official="unknown"] [data-safety] { display: none; }
 .pxi-field--site [data-official-label] .pxi-card-price { display: none; }
 .pxi-field--site [data-official-label]::after {
   content: attr(data-official-label); color: var(--text-1); font: 600 var(--fs-micro)/1.2 var(--font-ui);

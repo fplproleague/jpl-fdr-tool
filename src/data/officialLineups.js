@@ -61,11 +61,18 @@ export function buildOfficialIndex(data, keyOf) {
     for (const [club, lineup] of Object.entries(m.lineups)) {
       if (!lineup || !Array.isArray(lineup.starters)) continue;
       any = true;
+      // Namen die de server niet aan een speler kon koppelen. Hoeveel daarvan in de basis stonden, zegt de
+      // server (unmatchedStarters); een ouder antwoord zonder dat getal: de basis telt altijd 11 spelers.
+      const unmatched = Array.isArray(lineup.unmatched) ? lineup.unmatched.length : 0;
+      const unmatchedStarters = Number.isInteger(lineup.unmatchedStarters) ? lineup.unmatchedStarters
+        : Math.min(unmatched, Math.max(0, 11 - lineup.starters.length));
       byClub[club] = {
         formation: lineup.formation ?? null,
         starters: new Set(lineup.starters.map(n => keyOf(n, club))),
         bench: new Set((lineup.bench ?? []).map(n => keyOf(n, club))),
         starterNames: lineup.starters,
+        unmatchedStarters,
+        unmatchedBench: Math.max(0, unmatched - unmatchedStarters),
       };
     }
     if (any) matches.add(`${m.home}-${m.away}`);
@@ -74,15 +81,24 @@ export function buildOfficialIndex(data, keyOf) {
   return { gw: data.gw, byClub, matches };
 }
 
-// 'starts' | 'bench' | 'out' (niet in de selectie) | null (nog geen officiële opstelling voor die club).
+// 'starts' | 'bench' | 'notStarting' (bank of niet in de selectie) | 'out' (niet in de selectie) |
+// null (geen officiële opstelling voor die club, of niet zeker).
+// Nooit een foute "niet in selectie": staat er in de opstelling een naam die de server niet kon koppelen,
+// dan kan dat net deze speler zijn. Een onbekende basisspeler -> null (we zeggen niets); enkel een
+// onbekende bankzitter -> 'notStarting' (hij start zeker niet, maar zit misschien op de bank).
 export function officialStatus(index, name, club, keyOf) {
   const lineup = index?.byClub?.[club];
   if (!lineup || !name) return null;
   const key = keyOf(name, club);
   if (lineup.starters.has(key)) return 'starts';
   if (lineup.bench.has(key)) return 'bench';
+  if (lineup.unmatchedStarters > 0) return null;
+  if (lineup.unmatchedBench > 0) return 'notStarting';
   return 'out';
 }
+
+// Start officieel niet (bank, niet in selectie, of een van de twee).
+export const isOfficiallyNotStarting = (status) => status === 'bench' || status === 'notStarting' || status === 'out';
 
 // Officiële basisspelers die niet in de verwachte opstelling stonden ("Ook in de basis: X, Y").
 // predicted: [{ name, club }] van de verwachte XI van die club.

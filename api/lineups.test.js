@@ -28,7 +28,7 @@ describe('officiële opstellingen: server (spec F3)', () => {
       startXI: [{ player: { name: 'H. Vanaken' } }, { player: { name: 'S. Mignolet' } }, { player: { name: 'J. Jeugdspeler' } }],
       substitutes: [{ player: { name: 'J. Ordonez' } }],
     }, 'CLU', buildPlayerMatcher(fpl), shortOf);
-    expect(lineup).toEqual({ formation: '4-3-3', starters: ['Vanaken', 'Mignolet'], bench: ['Ordonez'], unmatched: ['J. Jeugdspeler'] });
+    expect(lineup).toEqual({ formation: '4-3-3', starters: ['Vanaken', 'Mignolet'], bench: ['Ordonez'], unmatched: ['J. Jeugdspeler'], unmatchedStarters: 1 });
   });
 });
 

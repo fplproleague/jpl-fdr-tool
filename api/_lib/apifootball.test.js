@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildPlayerMatcher, buildWeekResolver, clubCodeFromApiName, normalizeName } from './apifootball.js';
+import { buildPlayerMatcher, buildWeekResolver, clubCodeFromApiName, normalizeName, repairMojibake } from './apifootball.js';
 import { buildShots } from '../shots.js';
 import { mergeShots } from '../../src/data/playersApi.js';
 import { buildRow } from '../../src/spelers.js';
@@ -39,6 +39,30 @@ describe('API-Football: clubs en namen', () => {
     expect(match('Peeters', 'STA')).toBeNull();
     // Iemand die niet (meer) bij Fantasy Pro League staat.
     expect(match('Promise David', 'USG')).toBeNull();
+  });
+
+  it('herkent ook verminkte, omgedraaide, aan elkaar geschreven en andere namen (GW13)', () => {
+    const match = buildPlayerMatcher([
+      { id: 10, name: 'Mihajlo Cvetkovic', short: 'Cvetkovic', club: 'AND' },
+      { id: 11, name: 'Keano Vanrafelghem', short: 'Vanrafelghem', club: 'KVM' },
+      { id: 12, name: 'Hemsley Akpa-Chukwu', short: 'Akpa-Chukwu', club: 'ZWA' },
+      { id: 13, name: 'Zalan Atrok', short: 'Atrok', club: 'ZWA' },
+      { id: 14, name: 'Lucca Brughmans', short: 'Brughmans', club: 'GNK' },
+      { id: 15, name: 'Guilherme Smith', short: 'Smith', club: 'USG' },
+      { id: 16, name: 'Mustapha Isah', short: 'Isah', club: 'LLV' },
+    ]);
+    expect(repairMojibake('M. CvetkoviÄ')).toBe('M. Cvetković');
+    expect(repairMojibake('Zalán')).toBe('Zalán');
+    expect(match('M. CvetkoviÄ', 'AND')).toBe(10);
+    expect(match('K. Van Rafelghem', 'KVM')).toBe(11);
+    expect(match('A. Hemsley', 'ZWA')).toBe(12);
+    expect(match('Á. Zalán', 'ZWA')).toBe(13);
+    expect(match('L. Kiaba Mounganga', 'GNK')).toBe(14);
+    expect(match('Guilherme Henriques da Silva Carvalho', 'USG')).toBe(15);
+    expect(match('M. Ubandoma', 'LLV')).toBe(16);
+    // Niet bij Fantasy Pro League: geen gok.
+    expect(match('G. Kavelashvili', 'USG')).toBeNull();
+    expect(match('Guilherme Costa', 'GNK')).toBeNull();
   });
 
   it('een uitgestelde wedstrijd telt in de speeldag van Fantasy Pro League', () => {
