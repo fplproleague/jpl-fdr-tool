@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T12:30:00+01:00",
+  "updatedAt": "2026-12-08T14:30:00+01:00",
   "clubsChecked": {
     "GNK": "2026-11-30T23:30:00+01:00",
     "KOR": "2026-11-30T23:30:00+01:00",
@@ -118,10 +118,19 @@
         "en": "Early December"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.royalantwerpfc.be/sportief/medisch-bulletin",
+          "outlet": "Royal Antwerp FC",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-11-27",
+          "summary": "Medisch bulletin van de club: Frey heeft een lichte spierblessure en is er niet bij tegen Anderlecht."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "ant-renders-2026-11-30",
@@ -137,10 +146,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.royalantwerpfc.be/sportief/medisch-bulletin",
+          "outlet": "Royal Antwerp FC",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-11-27",
+          "summary": "Medisch bulletin van de club: Renders is geblesseerd en niet beschikbaar tegen Anderlecht."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "ant-somers-2026-11-30",
@@ -156,10 +174,19 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.royalantwerpfc.be/sportief/medisch-bulletin",
+          "outlet": "Royal Antwerp FC",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-11-27",
+          "summary": "Medisch bulletin van de club: Somers viel uit tegen Cercle Brugge en werkt nog aan zijn herstel."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "bev-conde-2026-11-30",
@@ -418,25 +445,6 @@
       "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
-      "id": "gnk-kayembe-2026-11-30",
-      "playerId": 76524,
-      "player": "Joris Kayembe",
-      "club": "GNK",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Hamstringblessure",
-        "fr": "Blessure aux ischios",
-        "en": "Hamstring injury"
-      },
-      "expectedReturn": null,
-      "suspension": null,
-      "sources": [],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
-    },
-    {
       "id": "gnk-haroun-2026-11-30",
       "playerId": 79361,
       "player": "Kenan Haroun",
@@ -474,25 +482,6 @@
       "trustedSource": true,
       "validThroughGW": 34,
       "approvedAt": "2026-12-08T12:30:00+01:00"
-    },
-    {
-      "id": "gnk-adedeji-sternberg-2026-11-30",
-      "playerId": 78715,
-      "player": "Noah Adedeji-Sternberg",
-      "club": "GNK",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Enkelblessure",
-        "fr": "Blessure à la cheville",
-        "en": "Ankle injury"
-      },
-      "expectedReturn": null,
-      "suspension": null,
-      "sources": [],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
       "id": "gnt-ayinde-2026-11-30",
@@ -682,16 +671,25 @@
       "status": "doubt",
       "type": "injury",
       "reason": {
-        "nl": "Geblesseerd op de laatste training voor GW12",
-        "fr": "Blessé lors du dernier entraînement avant la J12",
-        "en": "Injured in the last training before GW12"
+        "nl": "Kuitblessure",
+        "fr": "Blessure au mollet",
+        "en": "Calf injury"
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.kvk.be/nieuws/persconferentie-ohlkvk/",
+          "outlet": "KV Kortrijk",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-11-25",
+          "summary": "Persconferentie: Ilic staat niet in doel in Leuven, zijn kuitblessure houdt hem nog aan de kant."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "kvm-ayodele-2026-11-30",
@@ -746,10 +744,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.walfoot.be/news/2026-12-04/lun-des-clubs-les-plus-touches-par-les-blessures-malines-perd-deux-joueurs-avant-rochefort-en-coupe",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-04",
+          "summary": "Raman haakte af in de opwarming voor de match tegen Cercle met een knieblessure en mist de bekermatch."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "kvm-boersma-2026-11-30",
@@ -784,10 +790,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.rtv.be/actualiteit-en-nieuws-regionale-sport/decherf-out-tot-winterstop-na-blessure-op-het-veld-van-oh",
+          "outlet": "RTV",
+          "tier": 1,
+          "publishedAt": "2026-11-20",
+          "summary": "Struyf werkt nog individueel op het veld en sluit later weer aan bij de groep."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "kvm-marsa-2026-11-30",
@@ -803,10 +817,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.walfoot.be/news/2026-12-04/lun-des-clubs-les-plus-touches-par-les-blessures-malines-perd-deux-joueurs-avant-rochefort-en-coupe",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-04",
+          "summary": "Marsà is nog altijd niet beschikbaar bij KV Mechelen."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "kvm-hjelde-2026-11-30",
@@ -903,10 +925,18 @@
         "en": "In 2027"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.rtv.be/actualiteit-en-nieuws-regionale-sport/decherf-out-tot-winterstop-na-blessure-op-het-veld-van-oh",
+          "outlet": "RTV",
+          "tier": 1,
+          "publishedAt": "2026-11-20",
+          "summary": "St. Jago is pas na de winterstop opnieuw inzetbaar; hij hervatte het loopwerk."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "llv-ito-2026-11-30",
@@ -941,10 +971,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.dhnet.be/sports/football/division-1a/raal-la-louviere/2026/10/23/a-quand-le-retour-de-mouhamed-belkheir-le-heros-de-la-montee-en-d1a-de-la-raal-il-ny-a-pas-de-pression-il-est-dans-les-temps-X4BR4UJPMVBWFBCMCDKB57BLJM/",
+          "outlet": "DH",
+          "tier": 1,
+          "publishedAt": "2026-10-23",
+          "summary": "Belkheir revalideert nog van zijn kruisbandletsel; de trainer mikt op een terugkeer eind 2026 of begin 2027."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "llv-gourville-2026-11-30",
@@ -983,10 +1021,19 @@
         "en": "In March"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.lommelsk.be/nl/nieuws.php?nieuwsId=2751",
+          "outlet": "Lommel SK",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-06-03",
+          "summary": "De club meldt een knieblessure met een lange revalidatie."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 23,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "lom-lama-2026-11-30",
@@ -1109,10 +1156,19 @@
         "en": "In 2027"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://ohleuven.com/news/blessure-voor-thibaud-verlinden/",
+          "outlet": "OH Leuven",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-07-28",
+          "summary": "De club meldt een knieblessure in de voorbereiding, een kijkoperatie en enkele maanden afwezigheid."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "ohl-damjanic-2026-11-30",
@@ -1151,10 +1207,25 @@
         "en": "End of 2026"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.walfoot.be/news/2026-12-03/quelque-chose-ne-va-pas-prive-de-trois-joueurs-contre-la-raal-euvrard-evoque-le-poissard-du-standard",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-03",
+          "summary": "Trainer Euvrard: Homawoo is er nog niet bij voor de bekermatch tegen La Louvière."
+        },
+        {
+          "url": "https://www.walfoot.be/news/2026-11-18/linfirmerie-se-vide-au-standard-plusieurs-rouches-ont-repris-lentranement",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-11-18",
+          "summary": "Homawoo traint deels mee na zijn achillespeesbreuk en moet op stage in januari verder opbouwen."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 15,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "sta-fossey-2026-11-30",
@@ -1201,10 +1272,18 @@
       },
       "expectedReturn": null,
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.walfoot.be/news/2026-12-03/quelque-chose-ne-va-pas-prive-de-trois-joueurs-contre-la-raal-euvrard-evoque-le-poissard-du-standard",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-03",
+          "summary": "El Hankouri is nog geblesseerd; hij traint deels mee en zou eind volgende week alles moeten kunnen meedoen."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "stv-soellesoelle-2026-11-30",
@@ -1357,10 +1436,26 @@
         "en": "Early February"
       },
       "suspension": null,
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://kvcwesterlo.be/2026/10/29/dylan-ourega-succesvol-geopereerd/",
+          "outlet": "KVC Westerlo",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-10-29",
+          "summary": "De club meldt dat Ourega met succes geopereerd is en nu revalideert."
+        },
+        {
+          "url": "https://www.walfoot.be/news/2026-10-29/coup-dur-pour-westerlo-un-titulaire-absent-au-moins-trois-mois",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-10-29",
+          "summary": "Gescheurde quadriceps tegen SK Beveren, geopereerd, minstens drie maanden out."
+        }
+      ],
       "trustedSource": true,
       "validThroughGW": 19,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T14:30:00+01:00"
     },
     {
       "id": "zwa-lemoine-2026-11-30",
