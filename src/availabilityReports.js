@@ -203,22 +203,26 @@ export function localizedText(value, language) {
 // Voorkeur van de eigenaar (01-12-2026): eerst officieel clubnieuws (website, X, persconferentie op het
 // clubkanaal: veld official: true), dan een Nederlandstalig medium (de meeste volgers zijn
 // Nederlandstalig), dan een Franstalig, dan de rest. Bij gelijke soort: het nieuwste artikel eerst.
+// Voetbalkrant mag voor opzoekwerk, maar tonen we liefst niet (eigenaar, 08-12-2026): altijd als laatste,
+// ook na "ander".
 const NL_OUTLETS = [
   'sporza', 'vrt', 'hln', 'het laatste nieuws', 'nieuwsblad', 'het nieuwsblad', 'gazet van antwerpen', 'gva',
-  'het belang van limburg', 'hbvl', 'voetbalkrant', 'voetbal belgië', 'voetbalbelgie', 'sport/voetbalmagazine',
-  'voetbalmagazine', 'de standaard', 'de morgen', 'nieuws.be', 'vtm', 'vtm nieuws', 'play sports',
+  'het belang van limburg', 'hbvl', 'voetbal belgië', 'voetbalbelgie', 'sport/voetbalmagazine',
+  'voetbalmagazine', 'de standaard', 'de morgen', 'nieuws.be', 'vtm', 'vtm nieuws', 'play sports', 'rtv', 'tvl',
 ];
 const FR_OUTLETS = [
   'walfoot', 'dh', 'la dh', 'dh les sports+', 'la dernière heure', 'le soir', 'la libre', 'sudinfo', 'sudpresse',
   'rtbf', 'la meuse', 'la capitale', 'la nouvelle gazette', "l'avenir", 'lavenir', '7sur7', 'foot magazine',
   'sport/foot magazine', 'rtl', 'rtl sport',
 ];
+const LAST_RESORT_OUTLETS = ['voetbalkrant', 'voetbalkrant.com'];
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
-// 0 = officieel clubnieuws, 1 = Nederlandstalig, 2 = Franstalig, 3 = ander.
+// 0 = officieel clubnieuws, 1 = Nederlandstalig, 2 = Franstalig, 3 = ander, 4 = enkel als er niets anders is.
 export function sourceRank(source) {
   if (source?.official === true) return 0;
   const outlet = norm(source?.outlet);
+  if (LAST_RESORT_OUTLETS.includes(outlet) || /voetbalkrant\.com/i.test(String(source?.url ?? ''))) return 4;
   if (NL_OUTLETS.includes(outlet)) return 1;
   if (FR_OUTLETS.includes(outlet)) return 2;
   return 3;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T23:30:00+01:00",
+  "updatedAt": "2026-12-08T12:30:00+01:00",
   "clubsChecked": {
     "GNK": "2026-11-30T23:30:00+01:00",
     "KOR": "2026-11-30T23:30:00+01:00",
@@ -42,20 +42,38 @@
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
-      "id": "and-bentayeb-2026-11-30",
+      "id": "and-bentayeb-2026-12-01",
       "playerId": 79572,
       "player": "Tawfik Bentayeb",
       "club": "AND",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
-        "nl": "Geblesseerd uitgevallen tegen Antwerp, onderzoek moet de ernst tonen",
-        "fr": "Blessé contre l'Antwerp, un examen doit préciser la gravité",
-        "en": "Injured against Antwerp, a scan must show how serious it is"
+        "nl": "Breuk in het kuitbeen, opgelopen tegen Antwerp",
+        "fr": "Fracture du péroné, subie contre l'Antwerp",
+        "en": "Broken fibula, suffered against Antwerp"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "Rond april",
+        "fr": "Vers avril",
+        "en": "Around April"
+      },
       "suspension": null,
       "sources": [
+        {
+          "url": "https://www.dhnet.be/sports/football/division-1a/anderlecht/2026/12/01/mauvaise-nouvelle-pour-anderlecht-bentayeb-a-une-fracture-du-perone-4WHL5WZIG5HN7MYUDCC6SHBN2U/",
+          "outlet": "DH",
+          "tier": 1,
+          "publishedAt": "2026-12-01",
+          "summary": "Onderzoek toont een breuk in het kuitbeen, niet enkel letsel aan de enkelbanden."
+        },
+        {
+          "url": "https://www.lavenir.net/sports/football/2026/12/01/mauvaise-nouvelle-confirmee-pour-le-sporting-danderlecht-le-marocain-tawfik-bentayeb-souffre-dune-fracture-du-perone-FQIC4G2YIZDZLDUYTYPQLXNFWY/",
+          "outlet": "L'Avenir",
+          "tier": 1,
+          "publishedAt": "2026-12-01",
+          "summary": "Breuk in het kuitbeen bevestigd; Bentayeb is minstens vier maanden out."
+        },
         {
           "url": "https://www.walfoot.be/news/2026-11-30/le-rsc-anderlecht-est-tres-inquiet-pour-tawfik-bentayeb",
           "outlet": "Walfoot",
@@ -79,8 +97,8 @@
         }
       ],
       "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "validThroughGW": 27,
+      "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
       "id": "ant-frey-2026-11-30",
@@ -381,6 +399,13 @@
       "suspension": null,
       "sources": [
         {
+          "url": "https://www.dhnet.be/sports/football/division-1a/fc-bruges/2026/09/21/un-cadre-du-club-de-bruges-opere-et-indisponible-pour-3-mois-XZ6IAC57FNAFVGYLUEEQLITACM/",
+          "outlet": "DH",
+          "tier": 1,
+          "publishedAt": "2026-09-21",
+          "summary": "Ordonez is alsnog geopereerd aan de voet en is ongeveer drie maanden out."
+        },
+        {
           "url": "https://www.voetbalkrant.com/nieuws/2026-09-21/club-brugge-krijgt-bijzonder-slecht-nieuws-sterkhouder-komt-dit-jaar-niet-meer-in-actie",
           "outlet": "Voetbalkrant",
           "tier": 2,
@@ -390,34 +415,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
-    },
-    {
-      "id": "gnk-heynen-2026-11-30",
-      "playerId": 1141,
-      "player": "Bryan Heynen",
-      "club": "GNK",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Last aan de knie, gewisseld tegen STVV",
-        "fr": "Gêne au genou, remplacé contre Saint-Trond",
-        "en": "Knee problem, subbed against STVV"
-      },
-      "expectedReturn": null,
-      "suspension": null,
-      "sources": [
-        {
-          "url": "https://www.voetbalkrant.com/nieuws/2026-11-29/bryan-heynen-baalt-na-stvv-genk-en-komt-met-verontrustend-nieuws-over-knie",
-          "outlet": "Voetbalkrant",
-          "tier": 2,
-          "publishedAt": "2026-11-29",
-          "summary": "Heynen zegt zelf dat hij last heeft aan de knie na de derby."
-        }
-      ],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
       "id": "gnk-kayembe-2026-11-30",
@@ -458,6 +456,14 @@
       "suspension": null,
       "sources": [
         {
+          "url": "https://www.krcgenk.be/nl/nieuws/6423/blessure-update-kenan-haroun",
+          "outlet": "KRC Genk",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-08-16",
+          "summary": "De club bevestigt een scheur in de kruisband; er wacht een lange revalidatie."
+        },
+        {
           "url": "https://www.voetbalkrant.com/nieuws/2026-08-18/jacky-mathijssen-spaart-genk-niet-na-zware-blessure-van-haroun",
           "outlet": "Voetbalkrant",
           "tier": 2,
@@ -467,7 +473,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 34,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
       "id": "gnk-adedeji-sternberg-2026-11-30",
@@ -707,6 +713,14 @@
       "suspension": null,
       "sources": [
         {
+          "url": "https://kvmechelen.be/update-blessures/",
+          "outlet": "KV Mechelen",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-09-22",
+          "summary": "De club meldt dat Ayodele met succes geopereerd is aan de voorste kruisband van de linkerknie; maandenlange revalidatie."
+        },
+        {
           "url": "https://www.voetbalkrant.com/nieuws/2026-09-11/kv-mechelen-krijgt-dubbele-opdoffer-te-verwerken-aanvallers-acht-maanden-en-tien-weken-out",
           "outlet": "Voetbalkrant",
           "tier": 2,
@@ -716,7 +730,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 34,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
       "id": "kvm-raman-2026-11-30",
@@ -814,6 +828,14 @@
       "suspension": null,
       "sources": [
         {
+          "url": "https://kvmechelen.be/update-blessures/",
+          "outlet": "KV Mechelen",
+          "tier": 1,
+          "official": true,
+          "publishedAt": "2026-09-22",
+          "summary": "De club meldt dat Hjelde geopereerd is aan de patellapees en nog maanden revalideert."
+        },
+        {
           "url": "https://www.voetbalkrant.com/nieuws/2026-08-17/kv-mechelen-bevestigt-dramatisch-nieuws-na-horrorblessure-van-debutant",
           "outlet": "Voetbalkrant",
           "tier": 1,
@@ -823,7 +845,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
       "id": "kvm-decherf-2026-11-30",
@@ -845,6 +867,13 @@
       "suspension": null,
       "sources": [
         {
+          "url": "https://www.rtv.be/actualiteit-en-nieuws-regionale-sport/decherf-out-tot-winterstop-na-blessure-op-het-veld-van-oh",
+          "outlet": "RTV",
+          "tier": 1,
+          "publishedAt": "2026-11-20",
+          "summary": "Decherf liep tegen OH Leuven een enkelblessure op en is vermoedelijk out tot de winterstop."
+        },
+        {
           "url": "https://www.voetbalkrant.com/nieuws/2026-11-20/kv-mechelen-krijgt-zware-klap-belangrijke-speler-tot-volgend-jaar-buiten-strijd-na-operatie",
           "outlet": "Voetbalkrant",
           "tier": 1,
@@ -854,7 +883,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
       "id": "kvm-stjago-2026-11-30",

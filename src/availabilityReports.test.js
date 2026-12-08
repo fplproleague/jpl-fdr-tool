@@ -177,11 +177,12 @@ describe('Team Planner-score en controle na de speeldag', () => {
 describe('bronvoorkeur (club, dan Nederlandstalig, dan Franstalig)', () => {
   const src = (outlet, publishedAt, extra = {}) => ({ outlet, publishedAt, tier: 2, url: 'https://x.be', summary: 's', ...extra });
 
-  it('officieel clubnieuws gaat voor, dan NL, dan FR, dan de rest', () => {
-    const list = [src('DH', '2026-11-30'), src('Transfer site', '2026-11-30'), src('Voetbalkrant', '2026-11-28'), src('KAA Gent', '2026-11-27', { official: true, tier: 1 })];
-    expect(sortedSources(list).map(s => s.outlet)).toEqual(['KAA Gent', 'Voetbalkrant', 'DH', 'Transfer site']);
+  it('officieel clubnieuws gaat voor, dan NL, dan FR, dan de rest, en Voetbalkrant altijd als laatste', () => {
+    const list = [src('DH', '2026-11-30'), src('Voetbalkrant', '2026-11-30'), src('Transfer site', '2026-11-30'), src('HLN', '2026-11-28'), src('KAA Gent', '2026-11-27', { official: true, tier: 1 })];
+    expect(sortedSources(list).map(s => s.outlet)).toEqual(['KAA Gent', 'HLN', 'DH', 'Transfer site', 'Voetbalkrant']);
     expect(sourceRank(src('Walfoot'))).toBe(2);
     expect(sourceRank(src('Het Nieuwsblad'))).toBe(1);
+    expect(sourceRank(src('Onbekend', '2026-11-30', { url: 'https://www.voetbalkrant.com/nieuws/x' }))).toBe(4);
   });
 
   it('bij dezelfde soort het nieuwste eerst; de originele lijst blijft ongemoeid', () => {
