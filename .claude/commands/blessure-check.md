@@ -1,6 +1,6 @@
 ---
 description: Zoek blessures en schorsingen voor de Jupiler Pro League-clubs en stel wijzigingen voor aan data/availability.json
-argument-hint: [na-speeldag | deadline] [optioneel: clubcodes, bv. CLU AND GNT]
+argument-hint: [na-speeldag | deadline | vrijdag] [optioneel: clubcodes, bv. CLU AND GNT]
 ---
 
 Je werkt aan de beschikbaarheidsdata van FPL Pro League Tools. Volg `docs/beschikbaarheid/BESCHIKBAARHEID_SPEC.md`. **Correctheid gaat boven volledigheid: liever een melding minder dan een foute melding.**
@@ -9,6 +9,7 @@ Fase en clubs: $ARGUMENTS
 - Geen clubs opgegeven: alle 18 clubs (GNK, KOR, USG, AND, CER, KVM, LOM, OHL, CLU, GNT, LLV, ANT, ZWA, BEV, CHA, STV, STA, WES).
 - Fase `na-speeldag`: focus op rode kaarten, voorstellen en beslissingen van het bondsparket en Disciplinair Comité, en blessures uit de voorbije speeldag.
 - Fase `deadline`: focus op persconferenties van de trainers en het laatste nieuws voor de komende speeldag.
+- Fase `vrijdag`: de korte bijwerkronde samen met de Verwachte XI's (vrijdag voor 16u, zie de skill `verwachte-xi`, stap 5). Zie "Fase vrijdag" hieronder: alleen nieuws **sinds de laatste update** (`updatedAt` in `data/availability.json`), geen volledige ronde.
 
 ## Stappen
 
@@ -56,6 +57,44 @@ Fase en clubs: $ARGUMENTS
 6. **Verwerken.** Neem de Siebe-meldingen en de door DSK goedgekeurde regels over in `data/availability.json`, zet `approvedAt` op nu (met tijdzone, bv. `2026-12-11T14:00:00+01:00`), werk `clubsChecked` bij voor de clubs die volledig doorzocht zijn en `updatedAt`. Verwijder vervallen meldingen (VERWIJDEREN). Verwijder `availability.proposed.json`. Draai `npm run validate:availability`, `npm test` en `npm run build`. Maak een commit `Beschikbaarheid GW<nr> (<fase>)`.
 
 7. **Online zetten.** Wat op Siebe steunt (en wat DSK per regel goedkeurde) mag zonder extra vraag online: pushen, PR naar `main` en mergen; Vercel zet het dan online. Verder niets pushen of mergen zonder dat DSK het vraagt.
+
+## Fase vrijdag (samen met de Verwachte XI's)
+
+Op vrijdag komt er vaak nieuws bij (persconferenties, wedstrijdselecties, de lijstjes onder Siebes
+opstellingen). Deze ronde vult enkel de periode **sinds de laatste update** aan. Alle regels hierboven
+blijven gelden (Siebe vertrouwd, bronvolgorde, publiceerbaarheid, per regel vragen, "Nooit"); enkel dit verschilt:
+
+- **Venster:** `SINCE` = `updatedAt` uit `data/availability.json`. Zeg aan het begin wanneer de laatste
+  update was ("laatste update: vrijdag 02:20, ik zoek nieuws van daarna"). Ligt die meer dan 4 dagen
+  terug, zeg dat ook: dan is een gewone `deadline`-ronde beter, maar doe toch eerst deze korte ronde.
+- **Branch:** geen eigen branch. Werk op de branch `xi/gw<gw>` van de Verwachte XI's, zodat alles samen om
+  16u online gaat. Siebes lijstjes onder de opstellingen zijn pas om 16u openbaar: wat eruit komt, gaat
+  dus nooit vroeger online.
+- **Siebe (stap 1b):** de lijstjes "Injured / Doubtful / Suspended" en de tekst-updates staan al in
+  `berichten.txt` van de Verwachte XI's; lees #line-ups dus niet opnieuw. Lees in dezelfde Chrome-sessie
+  enkel **#injury-updates**, **#suspensions** en **#team-news** met `SINCE` = `updatedAt`.
+- **Vergelijken per club:** leg Siebes lijstjes en de opstellingen naast `data/availability.json`:
+  - Siebe noemt iemand Injured/Suspended en wij hebben niets (of iets lichters): NIEUW of GEWIJZIGD (Siebe).
+  - Siebe noemt iemand Doubtful: `doubt` voor de komende speeldag (Siebe), tenzij we al iets zwaarders
+    hebben met een recentere bron.
+  - Wij hebben iemand als `out`/`doubt` en Siebe zet hem nu gewoon in zijn opstelling (zonder blessurenota):
+    **niet zelf weghalen**, maar nazoeken en per regel vragen (een plaats in de opstelling is geen fitmelding).
+- **Stap 1a, 1c en `npm run check:availability`:** wel doen (kort); meld enkel wat nieuw is sinds vorige keer.
+- **Zoeken (stap 2), enkel artikels van na `SINCE`:**
+  1. persconferenties van de trainers van donderdag/vrijdag (eerst de clubs die het eerst spelen);
+  2. officiële wedstrijdselecties van de clubs die vrijdag of zaterdag spelen (Cercle: cerclebrugge.be);
+  3. de nieuwe "verwachte opstellingen" van Nieuwsblad/GvA/HBvL (regels "Geblesseerd:" en "Geschorst:");
+  4. per club met iets nieuws uit 1-3 of uit Siebe: het artikel of clubbericht als zichtbare bron.
+  Geen volledige 7-dagenronde per club: wat vóór `SINCE` lag, is al gedaan.
+- **Verwerken (stap 6):** `updatedAt` = nu. `clubsChecked` enkel bijwerken voor clubs waarvan je het
+  nieuws sinds `SINCE` echt doorzocht hebt (persconferentie/selectie gelezen of niets gevonden na zoeken).
+  Commit `Beschikbaarheid GW<nr> (vrijdag)` op de branch `xi/gw<gw>`. Niet zelf pushen: de geplande taak
+  van de Verwachte XI's pusht en merget om 16u alles samen.
+- **Tijd:** wat om **15:55** klaar én goedgekeurd is, staat gecommit op `xi/gw<gw>`. Is er dan nog niet
+  alles klaar, commit dan niets meer op die branch en zet de rest opzij (`git stash`), zodat de geplande
+  taak om 16u een schone werkmap heeft. Na die merge: `git fetch`, nieuwe branch
+  `beschikbaarheid/gw<nr>-vrijdag` vanaf `origin/main`, `git stash pop`, afwerken en online zetten zoals
+  in stap 7 (Siebe-meldingen en goedgekeurde regels mogen zonder extra vraag).
 
 ## Nooit
 
