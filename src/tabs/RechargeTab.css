@@ -1,0 +1,35 @@
+/* Recharge-gids (/recharge): positiekeuze, dan drie kolommen (budget, middenklasse, premium) met elk
+   een genummerde top 5. Op de gsm onder elkaar. */
+.rg-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-3); }
+
+.rg-how { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s-1); }
+
+.rg-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+@media (max-width: 900px) {
+  .rg-tiers { grid-template-columns: minmax(0, 1fr); }
+}
+
+.rg-tier {
+  min-width: 0; padding: var(--s-2) var(--s-3) var(--s-3);
+  border: 1px solid var(--line); border-radius: var(--r-1); background: var(--ink-1);
+}
+.rg-tier__title {
+  margin: 0 0 var(--s-2); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-2);
+  font: 600 var(--fs-ui)/var(--lh-ui) var(--font-ui); color: var(--text-1);
+}
+.rg-tier__price { color: var(--text-3); font-weight: 400; font-size: var(--fs-meta); }
+
+.rg-rows { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.rg-row { display: flex; gap: var(--s-2); align-items: flex-start; padding-top: var(--s-2); border-top: 1px solid var(--line); min-width: 0; }
+.rg-row:first-child { border-top: 0; padding-top: 0; }
+.rg-row__rank { flex: none; width: 1.4em; padding-top: 3px; color: var(--text-3); font-size: var(--fs-meta); text-align: right; }
+.rg-row__main { flex: 1 1 auto; min-width: 0; display: grid; gap: var(--s-1); }
+.rg-row__mine { margin-left: var(--s-1); }
+.rg-row__stats {
+  margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-3);
+  color: var(--text-2); font-size: var(--fs-meta); line-height: var(--lh-meta);
+}
+.rg-row__fixtures { margin-top: 2px; }
+
+.rg-empty { margin: var(--s-2) 0; color: var(--text-2); font-size: var(--fs-meta); }
+.rg-note { margin: var(--s-3) 0 0; color: var(--text-3); font-size: var(--fs-meta); line-height: var(--lh-meta); }

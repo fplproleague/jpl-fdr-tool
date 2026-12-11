@@ -80,6 +80,12 @@ const STEPS = [
     target: ['.bh-legend'],
   },
   {
+    // Recharge-gids: de keuze van de positie en de drie prijsklassen.
+    id: 'recharge',
+    tab: 'recharge',
+    target: ['.rg-tools'],
+  },
+  {
     // Op het startscherm zetten: tekst voor iPhone/iPad of Android, zie installPlatform.
     id: 'install',
     install: true,

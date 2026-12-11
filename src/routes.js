@@ -74,6 +74,16 @@ export const ROUTES = [
     title: 'Beschikbaarheid — blessures en schorsingen | Fantasy Pro League Tools',
     description: 'Blessures en schorsingen per club van de Jupiler Pro League, telkens met bron en datum.',
   },
+  // Recharge-gids (document "gaten en kansen", fase 1): per positie en prijsklasse de beste spelers voor
+  // de periode na het volgende Recharge-venster. Rekenkern: src/rechargeGuide.js.
+  {
+    key: 'recharge',
+    path: '/recharge',
+    group: 'secondary',
+    label: 'Recharge-gids',
+    title: 'Recharge-gids — beste spelers per prijsklasse | Fantasy Pro League Tools',
+    description: 'Per positie en prijsklasse de spelers met de beste vorm, het beste programma en de meeste speelminuten voor na de volgende Recharge.',
+  },
 ];
 
 export const PRIMARY_ROUTES = ROUTES.filter(r => r.group === 'primary');
