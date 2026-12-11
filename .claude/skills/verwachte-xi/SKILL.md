@@ -172,30 +172,34 @@ Link hieronder en in bio 📎
 
 Belangrijkste updates:
 
-❌ Spelers die out of geschorst zijn
-❌ <speler> (<club>) – <reden, als Siebe die geeft>
+❌ <speler> – <reden, als Siebe die geeft>
 
-❓ Spelers die twijfelachtig zijn
-❓ <speler> (<club>) – <reden, als Siebe die geeft>
+❓ <speler> – <reden, als Siebe die geeft>
 
-✅ Spelers die terug beschikbaar zijn na twijfel of blessure.
-✅ <speler> (<club>) – <reden, als Siebe die geeft>
+✅ <speler> – <reden, als Siebe die geeft>
 
 #FantasyProLeague #JPL
 ```
 
+- **Altijd binnen 280 tekens** (zoals X telt: een emoji telt als 2). Tel het na met
+  `node -e "const s=require('fs').readFileSync(0,'utf8').trim();console.log([...s].reduce((n,c)=>n+(c.codePointAt(0)>=0x2100?2:1),0))"`
+  (tekst via stdin) en vermeld het aantal. Te lang: eerst de redenen inkorten, dan de minst
+  belangrijke spelers weglaten. De vaste regels (kop, link, hashtags) blijven staan en nemen al
+  zo'n 140 tekens: reken op ongeveer 5 spelers in totaal.
+- **Geen clubnamen** achter de spelers en **geen uitlegregel per categorie** ("Spelers die out of
+  geschorst zijn" en dergelijke): enkel het teken (❌ out of geschorst, ❓ twijfel, ✅ terug) en de speler.
 - Pas "18" aan als er minder clubs zijn (bv. een uitgestelde wedstrijd).
 - **Bron**: het overzicht "Voor de X-post" dat `npm run lineups` toont (wie viel weg, wie twijfelt,
   wie is terug, met prijs en eigendom) samen met Siebe's tekst in `berichten.txt` (de blokken
   Injured, Suspended, Doubtful en de uitleg) en de meldingen uit stap 5. Een reden vermeld je enkel als Siebe ze geeft;
   verzin nooit een blessure of schorsing. Wie gewoon naar de bank gaat (rotatie) is geen ❌.
 - **Enkel relevante spelers**: bekende spelers (rond 8M of meer) of eigendom hoger dan 5%.
-  Hoogstens 3-4 per categorie, de belangrijkste eerst. Een lege categorie laat je weg.
+  Hoogstens 2-3 per categorie (minder als het anders niet binnen 280 tekens past), de belangrijkste
+  eerst. Een lege categorie laat je weg; de lege regel ertussen ook.
 - ❓: fitheidstwijfels uit Siebe's "Doubtful" en veelgekozen spelers (rond 10% eigendom of meer)
   die nu op risico (40% of meer) staan, met "startplaats onzeker".
-- Clubnamen kort zoals de eigenaar ze schrijft (Club Brugge, Anderlecht, Genk, Union, STVV, ...).
-  Spelling nakijken (zie ook de skill fpl-content-style). Vermeld hoeveel tekens het is: meer dan
-  280 lukt enkel met X Premium.
+- Spelling nakijken (zie ook de skill fpl-content-style). Redenen kort: "geschorst", "spierblessure",
+  "twijfel knie".
 
 Vercel zet `main` binnen een paar minuten live. Na de geplande taak krijg je een melding: controleer
 dan `https://fplproleague.vercel.app/predicted-lineups` (speeldag in de kop) en meld het de eigenaar.
