@@ -485,7 +485,14 @@ export function resolveStatsUpdatedGw(now = new Date()) {
 // Het eindpunt van de standaardhorizon: de huidige speeldag plus DEFAULT_GW_HORIZON_LENGTH - 1, nooit
 // voorbij het einde van het seizoen. Afgeleid i.p.v. handmatig ingesteld, zodat het venster elke week
 // vanzelf meeschuift — vroeger stond hier een vast getal (7) dat na elke speeldag opnieuw fout stond.
-export const DEFAULT_GW_HORIZON_END = Math.min(GW_COUNT, CURRENT_GW + DEFAULT_GW_HORIZON_LENGTH - 1);
+//
+// Uitzondering: tot en met speeldag 19 (LAST_GW_BEFORE_FREE_WILDCARD) loopt de standaard altijd tot GW19,
+// want vanaf GW20 is de wildcard gratis voor iedereen en kijkt niemand verder dan dat. Is GW19 voorbij,
+// dan geldt weer het rollende venster.
+export const LAST_GW_BEFORE_FREE_WILDCARD = 19;
+export const DEFAULT_GW_HORIZON_END = CURRENT_GW <= LAST_GW_BEFORE_FREE_WILDCARD
+  ? LAST_GW_BEFORE_FREE_WILDCARD
+  : Math.min(GW_COUNT, CURRENT_GW + DEFAULT_GW_HORIZON_LENGTH - 1);
 
 // Behouden voor bestaande aanroepers (Team Planner toont dit onder de GW-navigator): nu volledig
 // afgeleid uit GW_DEADLINE_ISO i.p.v. een tweede, apart bij te werken lijst.

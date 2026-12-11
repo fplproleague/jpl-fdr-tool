@@ -104,6 +104,11 @@
   width: 10px; height: 10px; padding: 2px; border-radius: 50%; cursor: default;
   background: var(--ink-0); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
 }
+/* Streepje rechts van de laatste getoonde kolom als de wildcard-speeldag er net buiten valt. */
+.fdr-grid thead th.fdr-grid__gw--wc-next { box-shadow: 3px 0 0 -0.5px color-mix(in srgb, var(--accent) 70%, transparent); }
+.fdr-grid__wc-badge--after { left: auto; right: 1px; }
+.fdr-grid thead th.fdr-grid__gw--wc-next:has(+ th.fdr-grid__gw) { box-shadow: none; }
+.fdr-grid thead th.fdr-grid__gw--wc-next:has(+ th.fdr-grid__gw) .fdr-grid__wc-badge--after { display: none; }
 .fdr-grid__wc-badge svg { width: 10px; height: 10px; }
 /* Op touch is het doel klein: een onzichtbaar grotere tikzone. */
 .fdr-grid__wc-badge::after { content: ''; position: absolute; inset: -9px; }

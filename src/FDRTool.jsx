@@ -175,11 +175,20 @@ function buildGwHeaderCells(t, { sortedGw = null, onSortGw = null } = {}) {
         <Zap aria-hidden="true" strokeWidth={2.25} />
       </TooltipTrigger>
     ) : null;
-    const thClass = `fdr-grid__gw${recharge ? ' fdr-grid__gw--wc' : ''}`;
+    // Staat de wildcard-speeldag er meteen achter maar valt die buiten de getoonde periode (standaard
+    // loopt de tabel tot GW19, de wildcard is GW20), dan komt het streepje rechts van deze kolom. Zodra
+    // de volgende kolom er wel staat, verbergt de CSS dit en toont die kolom het streepje zelf.
+    const rechargeNext = AUTO_RECHARGE_GWS.has(gw + 1) && gw + 1 >= CURRENT_GW;
+    const afterBadge = rechargeNext ? (
+      <TooltipTrigger as="span" className="fdr-grid__wc-badge fdr-grid__wc-badge--after" text={t('fdr.rechargeGwNext', { gw: gw + 1 })}>
+        <Zap aria-hidden="true" strokeWidth={2.25} />
+      </TooltipTrigger>
+    ) : null;
+    const thClass = `fdr-grid__gw${recharge ? ' fdr-grid__gw--wc' : ''}${rechargeNext ? ' fdr-grid__gw--wc-next' : ''}`;
     if (!onSortGw) {
       return (
         <th key={i} scope="col" className={thClass} aria-label={t('fdr.gwColumnAria', { gw })}>
-          {prefix}{gw}{badge}
+          {prefix}{gw}{badge}{afterBadge}
         </th>
       );
     }
@@ -195,6 +204,7 @@ function buildGwHeaderCells(t, { sortedGw = null, onSortGw = null } = {}) {
           {prefix}{gw}
         </button>
         {badge}
+        {afterBadge}
       </th>
     );
   });
