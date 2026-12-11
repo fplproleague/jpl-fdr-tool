@@ -65,6 +65,7 @@ const SetPiecesTab = lazy(() => import('./tabs/SetPiecesTab'));
 const SpelersTab = lazy(() => import('./tabs/SpelersTab'));
 const KlassementTab = lazy(() => import('./tabs/KlassementTab'));
 const BeschikbaarheidTab = lazy(() => import('./tabs/BeschikbaarheidTab'));
+const RechargeTab = lazy(() => import('./tabs/RechargeTab'));
 
 // Tab-navigatie bovenaan de pagina. De lijst zelf (labels, paden, per-tab titel/omschrijving) staat
 // in src/routes.js, zodat de URL-afhandeling en de zichtbare tabs nooit uit elkaar kunnen lopen.
@@ -1409,6 +1410,22 @@ export default function FDRTool() {
               reports={availabilityReports}
               onOpenPlayer={openPlayerSheet}
               onOpenClub={openClubSheet}
+            />
+          </Suspense>
+        )}
+
+        {activeTab === 'recharge' && (
+          <Suspense fallback={<TabLoading text={t('shared.loading')} />}>
+            <RechargeTab
+              t={t}
+              playerDatabase={playerDatabase}
+              playerDatabaseLoading={playerDatabaseLoading}
+              ratings={ratings}
+              homeAdvantage={homeAdvantage}
+              reports={availabilityReports}
+              onOpenPlayer={openPlayerSheet}
+              isPlayerInMyTeam={isPlayerInMyTeam}
+              onGoToTeamPlanner={() => navigateToTab('teamplanner')}
             />
           </Suspense>
         )}

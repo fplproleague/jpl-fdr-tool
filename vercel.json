@@ -95,6 +95,10 @@
       "destination": "/beschikbaarheid.html"
     },
     {
+      "source": "/recharge",
+      "destination": "/recharge.html"
+    },
+    {
       "source": "/speler/:slug",
       "destination": "/speler/:slug.html"
     },
