@@ -1,6 +1,6 @@
 ---
 name: verwachte-xi
-description: De wekelijkse Verwachte XI's van Siebe (@5YSiebee) uit Discord op de site zetten. Gebruik dit wanneer de eigenaar vraagt om "de verwachte XI's", "de lineups van Siebe", "de verwachte opstellingen" te doen, bij te werken of online te zetten (meestal vrijdag rond 15u30, online om 16u).
+description: De wekelijkse Verwachte XI's van Siebe (@5YSiebee) uit Discord op de site zetten. Gebruik dit wanneer de eigenaar vraagt om "de verwachte XI's", "de lineups van Siebe", "de verwachte opstellingen" te doen, bij te werken of online te zetten (meestal vrijdag rond 15u30, online om 16u). Daar hoort telkens een korte beschikbaarheidscheck (blessures en schorsingen sinds de laatste update) bij.
 ---
 
 # Verwachte XI's van Siebe online zetten
@@ -11,10 +11,16 @@ openbaar, dus **niets pushen vóór dat moment**: alles blijft lokaal tot dan.
 
 Werk in eenvoudig Nederlands met de eigenaar (geen programmeur). Hou de eigenaar per stap kort op de hoogte.
 
+Bij elke Verwachte XI hoort ook een **beschikbaarheidscheck** (stap 5): op vrijdag komt er vaak nieuws bij
+(persconferenties, wedstrijdselecties, Siebes lijstjes onder de opstellingen). Eerst de XI's (die moeten om
+16u klaar zijn), dan de check; alles gaat om 16u samen online.
+
 ## 0. Voorbereiden
 
 1. `npm run lineups -- --info` → de speeldag (`gw`), `onlineVanaf` en `since`. Klopt `gw` niet
    (bv. de eigenaar werkt vooruit), gebruik `--gw <n>`.
+   Lees ook `updatedAt` uit `data/availability.json`: de laatste beschikbaarheidsupdate. Meld die kort
+   ("laatste beschikbaarheidsupdate: vrijdag 02:20"); dat is het begin van het venster voor stap 5.
 2. Nieuwe branch vanaf de laatste `main`: `git fetch origin && git switch -c xi/gw<gw> origin/main`
    (werkmap moet schoon zijn; staat er ander werk, vraag het eerst).
 3. Nodig bij de eigenaar: Chrome open, ingelogd op Discord, Claude in Chrome verbonden.
@@ -37,7 +43,12 @@ Werk in eenvoudig Nederlands met de eigenaar (geen programmeur). Hou de eigenaar
    Het snippet geeft nooit links terug (de extensie blokkeert die toch).
 5. Verplaats het bestand naar de scratchpad en pak het uit:
    `node scripts/lineups/unpack-bundle.mjs <bundle> <scratchpad>/xi-gw<gw>`
-   → `CLU.png`, ... en `berichten.txt`. Sluit daarna het Chrome-tabblad.
+   → `CLU.png`, ... en `berichten.txt`.
+6. **Voor stap 5, in hetzelfde tabblad:** lees met `scripts/availability/discord-team-news.js`
+   (`SINCE` = `updatedAt` uit stap 0) de kanalen **#injury-updates**, **#suspensions** en **#team-news**
+   (links in het snippet). Het snippet legt de berichten als tekst over de pagina: lees die met
+   `get_page_text` en bewaar ze als `<scratchpad>/xi-gw<gw>/teamnieuws.txt`. #line-ups hoeft niet: die
+   lijstjes staan al in `berichten.txt`. Sluit daarna het Chrome-tabblad.
 
 ## 2. De afbeeldingen lezen
 
@@ -112,12 +123,15 @@ na de lokale commit een eenmalige geplande taak met `create_scheduled_task`:
   > Zet de Verwachte XI's van GW<gw> online. Werkmap: `<absoluut pad van deze repo>`.
   > 1. Controleer dat lokale branch `xi/gw<gw>` bestaat en een commit "Voorspelde opstellingen
   >    bijgewerkt naar GW<gw>" bevat die nog niet in `origin/main` zit (`git fetch` eerst). Is die al
-  >    gemerged: stop en meld dat. Ontbreekt die: stop en meld dat, niets anders doen.
+  >    gemerged: stop en meld dat. Ontbreekt die: stop en meld dat, niets anders doen. Een commit
+  >    "Beschikbaarheid GW<gw> (vrijdag)" op dezelfde branch gaat gewoon mee. Wijzigingen die niet
+  >    gecommit zijn, laat je ongemoeid (niet committen, niet weggooien).
   > 2. `git push -u origin xi/gw<gw>`, dan `gh pr create --base main --head xi/gw<gw>` met titel
   >    "Verwachte XI's GW<gw>" en een korte Nederlandse tekst, dan `gh pr merge --merge --delete-branch`.
   > 3. Wacht tot Vercel klaar is en controleer dat `https://fplproleague.vercel.app/predicted-lineups`
-  >    "GW<gw>" toont en niet meer de aankondiging "verschijnen vrijdag". Meld het resultaat kort in
-  >    eenvoudig Nederlands. Pas geen andere bestanden aan.
+  >    "GW<gw>" toont en niet meer de aankondiging "verschijnen vrijdag". Zat er een
+  >    beschikbaarheidscommit bij, kijk dan ook of `https://fplproleague.vercel.app/beschikbaarheid` laadt.
+  >    Meld het resultaat kort in eenvoudig Nederlands. Pas geen andere bestanden aan.
 
 - Lees het antwoord van de tool: als de taak niet in een modus zonder toestemmingsvragen is
   opgeslagen, zeg de eigenaar dat er om 16u misschien een vraag om toestemming verschijnt.
@@ -128,9 +142,28 @@ na de lokale commit een eenmalige geplande taak met `create_scheduled_task`:
 
 Wil de eigenaar het toch zelf doen: op het moment zelf (niet vroeger) dezelfde stappen 2-3.
 
-## 5. Tekst voor de X-post
+## 5. Beschikbaarheid bijwerken (meteen na stap 4)
 
-Om 16u post de eigenaar een vaste tekst op X. Lever die mee na stap 3, in een codeblok om te kopiëren:
+Volg `.claude/commands/blessure-check.md` met fase **`vrijdag`** (zie "Fase vrijdag" daar): enkel nieuws
+sinds `updatedAt`, alle gewone regels blijven gelden. Kort samengevat:
+
+- Bronnen: `berichten.txt` (Siebes lijstjes Injured/Doubtful/Suspended en tekst-updates), `teamnieuws.txt`
+  uit stap 1.6, en dan het nieuws van na `updatedAt`: persconferenties, officiële selecties, de nieuwe
+  "verwachte opstellingen" van Nieuwsblad/GvA/HBvL.
+- Siebe-meldingen meteen verwerken (geen vraag); andere regels en twijfels per regel aan de eigenaar vragen.
+  Siebe of Discord nooit als zichtbare bron.
+- Commit `Beschikbaarheid GW<gw> (vrijdag)` op dezelfde branch `xi/gw<gw>`, pas na
+  `npm run validate:availability`, `npm test` en `npm run build` (een kapotte build houdt ook de XI's
+  tegen). De geplande taak pusht om 16u alles samen.
+- Uiterlijk **15:55** gecommit. Niet klaar: `git stash` en na 16u verder op een eigen branch (zie de
+  command, "Tijd").
+- Is er niets nieuws: zeg dat kort ("sinds 02:20 geen nieuwe blessures of schorsingen gevonden") en
+  commit niets.
+
+## 6. Tekst voor de X-post
+
+Om 16u post de eigenaar een vaste tekst op X. Lever die mee na stap 3, in een codeblok om te kopiëren
+(levert stap 5 nog een belangrijke out of schorsing op, geef dan een aangepaste versie):
 
 ```
 🚨 De 18 voorspelde lineups van @5YSiebee staan op de website!
@@ -154,7 +187,7 @@ Belangrijkste updates:
 - Pas "18" aan als er minder clubs zijn (bv. een uitgestelde wedstrijd).
 - **Bron**: het overzicht "Voor de X-post" dat `npm run lineups` toont (wie viel weg, wie twijfelt,
   wie is terug, met prijs en eigendom) samen met Siebe's tekst in `berichten.txt` (de blokken
-  Injured, Suspended, Doubtful en de uitleg). Een reden vermeld je enkel als Siebe ze geeft;
+  Injured, Suspended, Doubtful en de uitleg) en de meldingen uit stap 5. Een reden vermeld je enkel als Siebe ze geeft;
   verzin nooit een blessure of schorsing. Wie gewoon naar de bank gaat (rotatie) is geen ❌.
 - **Enkel relevante spelers**: bekende spelers (rond 8M of meer) of eigendom hoger dan 5%.
   Hoogstens 3-4 per categorie, de belangrijkste eerst. Een lege categorie laat je weg.
@@ -169,6 +202,6 @@ dan `https://fplproleague.vercel.app/predicted-lineups` (speeldag in de kop) en 
 
 ## Opruimen
 
-De bundle en de afbeeldingen blijven in de scratchpad (niet in de repo). Verwijder de bundle uit
+De bundle, de afbeeldingen en `teamnieuws.txt` blijven in de scratchpad (niet in de repo). Verwijder de bundle uit
 Downloads als ze daar nog staat. De privé XI-builder (`predicted-xi.html`) blijft bestaan als
 reservemethode, maar is niet meer nodig.
