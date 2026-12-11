@@ -1,54 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T16:00:00+01:00",
+  "updatedAt": "2026-12-11T02:20:00+01:00",
   "clubsChecked": {
-    "GNK": "2026-11-30T23:30:00+01:00",
-    "KOR": "2026-11-30T23:30:00+01:00",
-    "USG": "2026-11-30T23:30:00+01:00",
-    "AND": "2026-11-30T23:30:00+01:00",
-    "CER": "2026-11-30T23:30:00+01:00",
-    "KVM": "2026-11-30T23:30:00+01:00",
-    "LOM": "2026-11-30T23:30:00+01:00",
-    "OHL": "2026-11-30T23:30:00+01:00",
-    "CLU": "2026-11-30T23:30:00+01:00",
-    "GNT": "2026-11-30T23:30:00+01:00",
-    "LLV": "2026-11-30T23:30:00+01:00",
-    "ANT": "2026-11-30T23:30:00+01:00",
-    "ZWA": "2026-11-30T23:30:00+01:00",
-    "BEV": "2026-11-30T23:30:00+01:00",
-    "CHA": "2026-11-30T23:30:00+01:00",
-    "STV": "2026-11-30T23:30:00+01:00",
-    "STA": "2026-11-30T23:30:00+01:00",
-    "WES": "2026-11-30T23:30:00+01:00"
+    "GNK": "2026-12-11T02:20:00+01:00",
+    "KOR": "2026-12-11T02:20:00+01:00",
+    "USG": "2026-12-11T02:20:00+01:00",
+    "AND": "2026-12-11T02:20:00+01:00",
+    "CER": "2026-12-11T02:20:00+01:00",
+    "KVM": "2026-12-11T02:20:00+01:00",
+    "LOM": "2026-12-11T02:20:00+01:00",
+    "OHL": "2026-12-11T02:20:00+01:00",
+    "CLU": "2026-12-11T02:20:00+01:00",
+    "GNT": "2026-12-11T02:20:00+01:00",
+    "LLV": "2026-12-11T02:20:00+01:00",
+    "ANT": "2026-12-11T02:20:00+01:00",
+    "ZWA": "2026-12-11T02:20:00+01:00",
+    "BEV": "2026-12-11T02:20:00+01:00",
+    "CHA": "2026-12-11T02:20:00+01:00",
+    "STV": "2026-12-11T02:20:00+01:00",
+    "STA": "2026-12-11T02:20:00+01:00",
+    "WES": "2026-12-11T02:20:00+01:00"
   },
   "entries": [
-    {
-      "id": "and-camara-2026-11-30",
-      "playerId": 78648,
-      "player": "Ilay Camara",
-      "club": "AND",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Voetbreuk",
-        "fr": "Fracture au pied",
-        "en": "Foot fracture"
-      },
-      "expectedReturn": null,
-      "suspension": null,
-      "sources": [
-        {
-          "url": "https://www.nieuwsblad.be/sport/voetbal/anderlecht-speelt-dit-weekend-niet-maar-de-futures-wel-welke-spelers-uit-de-a-kern-mogen-zondag-in-de-challenger-pro-league-uitkomen/165393690.html",
-          "outlet": "Het Nieuwsblad",
-          "tier": 1,
-          "publishedAt": "2026-12-03",
-          "summary": "Camara wordt bij Anderlecht nog als geblesseerd vermeld."
-        }
-      ],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
-    },
     {
       "id": "and-bentayeb-2026-12-01",
       "playerId": 79572,
@@ -109,38 +82,6 @@
       "approvedAt": "2026-12-08T12:30:00+01:00"
     },
     {
-      "id": "ant-frey-2026-11-30",
-      "playerId": 79530,
-      "player": "Michael Frey",
-      "club": "ANT",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Spierblessure",
-        "fr": "Blessure musculaire",
-        "en": "Muscle injury"
-      },
-      "expectedReturn": {
-        "nl": "Begin december",
-        "fr": "Début décembre",
-        "en": "Early December"
-      },
-      "suspension": null,
-      "sources": [
-        {
-          "url": "https://www.royalantwerpfc.be/sportief/medisch-bulletin",
-          "outlet": "Royal Antwerp FC",
-          "tier": 1,
-          "official": true,
-          "publishedAt": "2026-11-27",
-          "summary": "Medisch bulletin van de club: Frey heeft een lichte spierblessure en is er niet bij tegen Anderlecht."
-        }
-      ],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
-    },
-    {
       "id": "ant-renders-2026-11-30",
       "playerId": 78933,
       "player": "Semm Renders",
@@ -166,7 +107,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "ant-somers-2026-11-30",
@@ -194,34 +135,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
-    },
-    {
-      "id": "bev-conde-2026-11-30",
-      "playerId": 79525,
-      "player": "Cheick Conde",
-      "club": "BEV",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Geblesseerd, niet op het wedstrijdblad tegen Charleroi",
-        "fr": "Blessé, absent de la feuille de match contre Charleroi",
-        "en": "Injured, not in the squad against Charleroi"
-      },
-      "expectedReturn": null,
-      "suspension": null,
-      "sources": [
-        {
-          "url": "https://www.dhnet.be/sports/football/division-1a/charleroi/2026/11/28/un-jeune-a-la-place-dun-cadre-le-capitaine-absent-le-gardien-numero-1-garde-bien-sa-place-les-compos-probables-de-charleroi-waasland-7NA2ILUENBGLDMHFQAV2PZUH4Y/",
-          "outlet": "DH",
-          "tier": 2,
-          "publishedAt": "2026-11-28",
-          "summary": "Voorbeschouwing Charleroi-Beveren: Conde staat bij de geblesseerden."
-        }
-      ],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "bev-kuavita-2026-11-30",
@@ -248,14 +162,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-manneh-2026-11-30",
       "playerId": 79555,
       "player": "Abdoulie Manneh",
       "club": "CER",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Hamstringblessure",
@@ -280,7 +194,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-amani-2026-11-30",
@@ -290,11 +204,15 @@
       "status": "out",
       "type": "injury",
       "reason": {
-        "nl": "Blessure aan de dij",
-        "fr": "Blessure à la cuisse",
-        "en": "Thigh injury"
+        "nl": "Adductorenblessure",
+        "fr": "Blessure aux adducteurs",
+        "en": "Adductor injury"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "In januari",
+        "fr": "En janvier",
+        "en": "In January"
+      },
       "suspension": null,
       "sources": [
         {
@@ -307,8 +225,8 @@
         }
       ],
       "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "validThroughGW": 16,
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-ndala-2026-11-30",
@@ -340,14 +258,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 16,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-kouassi-2026-11-30",
       "playerId": 79171,
       "player": "Krys Kouassi",
       "club": "CER",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Last op training, onderzoek volgt",
@@ -368,21 +286,25 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-michal-2026-11-30",
       "playerId": 79531,
       "player": "Lucas Michal",
       "club": "CER",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Laatste fase van het herstel",
         "fr": "Dernière phase de revalidation",
         "en": "Final phase of his recovery"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "In december",
+        "fr": "En décembre",
+        "en": "In December"
+      },
       "suspension": null,
       "sources": [
         {
@@ -396,21 +318,25 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-adaramola-2026-11-30",
       "playerId": 79563,
       "player": "Tayo Adaramola",
       "club": "CER",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Laatste fase van het herstel",
         "fr": "Dernière phase de revalidation",
         "en": "Final phase of his recovery"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "In december",
+        "fr": "En décembre",
+        "en": "In December"
+      },
       "suspension": null,
       "sources": [
         {
@@ -424,7 +350,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cer-konate-2026-11-30",
@@ -438,7 +364,11 @@
         "fr": "Blessure à la cuisse, contractée en sélection",
         "en": "Thigh injury, picked up on international duty"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "In 2027",
+        "fr": "En 2027",
+        "en": "In 2027"
+      },
       "suspension": null,
       "sources": [
         {
@@ -451,15 +381,15 @@
         }
       ],
       "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "validThroughGW": 16,
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "cha-bernier-2026-11-30",
       "playerId": 76472,
       "player": "Antoine Bernier",
       "club": "CHA",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Enkelblessure",
@@ -483,7 +413,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "clu-ordonez-2026-11-30",
@@ -690,7 +620,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "gnt-devlieger-2026-11-30",
@@ -776,7 +706,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "kvm-ayodele-2026-11-30",
@@ -822,7 +752,7 @@
       "playerId": 341,
       "player": "Benito Raman",
       "club": "KVM",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd in de opwarming voor GW13",
@@ -842,14 +772,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "kvm-boersma-2026-11-30",
       "playerId": 79298,
       "player": "Bouke Boersma",
       "club": "KVM",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd, niet op het wedstrijdblad in GW13",
@@ -869,14 +799,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "kvm-struyf-2026-11-30",
       "playerId": 79206,
       "player": "Ian Struyf",
       "club": "KVM",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Hamstringblessure",
@@ -896,14 +826,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "kvm-marsa-2026-11-30",
       "playerId": 78864,
       "player": "Jose Marsa",
       "club": "KVM",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd, niet op het wedstrijdblad in GW13",
@@ -923,7 +853,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "kvm-hjelde-2026-11-30",
@@ -1038,7 +968,7 @@
       "playerId": 79041,
       "player": "Joel Ito",
       "club": "LLV",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd",
@@ -1058,7 +988,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "llv-belkheir-2026-11-30",
@@ -1086,25 +1016,6 @@
       "trustedSource": true,
       "validThroughGW": 16,
       "approvedAt": "2026-12-08T14:30:00+01:00"
-    },
-    {
-      "id": "llv-gourville-2026-11-30",
-      "playerId": 79431,
-      "player": "Siad Gourville",
-      "club": "LLV",
-      "status": "doubt",
-      "type": "injury",
-      "reason": {
-        "nl": "Geblesseerd",
-        "fr": "Blessé",
-        "en": "Injured"
-      },
-      "expectedReturn": null,
-      "suspension": null,
-      "sources": [],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
       "id": "lom-banguera-2026-11-30",
@@ -1205,7 +1116,7 @@
       "playerId": 79410,
       "player": "Sam de Grand",
       "club": "LOM",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Hamstringblessure",
@@ -1225,14 +1136,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "ohl-traore-2026-11-30",
       "playerId": 79169,
       "player": "Abdoul Karim Traore",
       "club": "OHL",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Bijna wedstrijdfit na een blessure",
@@ -1252,14 +1163,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "ohl-teklab-2026-11-30",
       "playerId": 78564,
       "player": "Henok Teklab",
       "club": "OHL",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd",
@@ -1279,7 +1190,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "ohl-verlinden-2026-11-30",
@@ -1318,19 +1229,23 @@
       "playerId": 79179,
       "player": "Viktor Damjanic",
       "club": "OHL",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd",
         "fr": "Blessé",
         "en": "Injured"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "In december",
+        "fr": "En décembre",
+        "en": "In December"
+      },
       "suspension": null,
       "sources": [],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "sta-homawoo-2026-11-30",
@@ -1406,7 +1321,7 @@
       "playerId": 79208,
       "player": "Mohammed El Hankouri",
       "club": "STA",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd",
@@ -1426,21 +1341,25 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T14:30:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "stv-soellesoelle-2026-11-30",
       "playerId": 78484,
       "player": "Frederic Soelle Soelle",
       "club": "STV",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Liesblessure",
         "fr": "Blessure à l'aine",
         "en": "Groin injury"
       },
-      "expectedReturn": null,
+      "expectedReturn": {
+        "nl": "Begin januari",
+        "fr": "Début janvier",
+        "en": "Early January"
+      },
       "suspension": null,
       "sources": [
         {
@@ -1452,8 +1371,8 @@
         }
       ],
       "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "validThroughGW": 16,
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "usg-macallister-2026-11-30",
@@ -1532,44 +1451,6 @@
       "approvedAt": "2026-11-30T23:30:00+01:00"
     },
     {
-      "id": "usg-havenaar-2026-11-30",
-      "playerId": 79467,
-      "player": "Nikki Havenaar",
-      "club": "USG",
-      "status": "out",
-      "type": "injury",
-      "reason": {
-        "nl": "Kuitblessure, opgelopen tegen Genk",
-        "fr": "Blessure au mollet, contractée contre Genk",
-        "en": "Calf injury, picked up against Genk"
-      },
-      "expectedReturn": {
-        "nl": "Rond de winterstop",
-        "fr": "Autour de la trêve hivernale",
-        "en": "Around the winter break"
-      },
-      "suspension": null,
-      "sources": [
-        {
-          "url": "https://www.dhnet.be/sports/football/europe/c4/2026/11/25/union-lech-poznan-en-europa-league-sylla-et-kricfalusi-de-retour-a-lentrainement-mais-quatre-absents-chez-les-bruxellois-O5SH6JBEFBGYTKMTSH7ATRIIX4/",
-          "outlet": "DH",
-          "tier": 1,
-          "publishedAt": "2026-11-25",
-          "summary": "Trainer David Hubert op de persconferentie: Havenaar mist de komende twee weken en is hopelijk terug rond de winterstop."
-        },
-        {
-          "url": "https://www.dhnet.be/sports/football/division-1a/union-saint-gilloise/2026/11/29/a-quelle-place-jouera-patris-qui-sera-laisse-au-repos-qui-pour-remplacer-burgess-voici-les-compos-probables-de-union-gand-6M4D3PIUVBF6VDEUWRWWQX2VIQ/",
-          "outlet": "DH",
-          "tier": 2,
-          "publishedAt": "2026-11-29",
-          "summary": "Voorbeschouwing Union-Gent: Havenaar staat bij de geblesseerden."
-        }
-      ],
-      "trustedSource": true,
-      "validThroughGW": 14,
-      "approvedAt": "2026-11-30T23:30:00+01:00"
-    },
-    {
       "id": "wes-ourega-2026-11-30",
       "playerId": 79289,
       "player": "Dylan Ourega",
@@ -1633,14 +1514,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "zwa-diakite-2026-11-30",
       "playerId": 79565,
       "player": "Salim Diakite",
       "club": "ZWA",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd",
@@ -1660,14 +1541,14 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
     },
     {
       "id": "zwa-panduro-2026-11-30",
       "playerId": 79280,
       "player": "Tristan Panduro",
       "club": "ZWA",
-      "status": "doubt",
+      "status": "out",
       "type": "injury",
       "reason": {
         "nl": "Geblesseerd",
@@ -1687,7 +1568,341 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-08T16:00:00+01:00"
+      "approvedAt": "2026-12-11T02:20:00+01:00"
+    },
+    {
+      "suspension": null,
+      "expectedReturn": {
+        "nl": "Rond maart",
+        "fr": "Vers mars",
+        "en": "Around March"
+      },
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/antwerp-zet-aanvoerder-maxime-busi-uit-de-selectie-en-ziet-youssef-hamdaoui-voor-drietal-maanden-uitvallen/165800144.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-09",
+          "summary": "Hamdaoui brak zijn enkel in de bekermatch tegen OH Leuven, werd geopereerd en is ongeveer drie maanden buiten strijd."
+        }
+      ],
+      "id": "ant-hamdaoui-2026-12-11",
+      "playerId": 78974,
+      "player": "Youssef Hamdaoui",
+      "club": "ANT",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Enkelbreuk, geopereerd",
+        "fr": "Fracture de la cheville, opéré",
+        "en": "Ankle fracture, had surgery"
+      },
+      "validThroughGW": 20,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/genk-zonder-smets-in-limburgse-derby-anderlecht-en-club-brugge-op-volle-sterkte-ontdek-hier-alle-verwachte-opstellingen-van-speeldag-13-in-de-jupiler-pro-league/165189766.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-11-28",
+          "summary": "Najim staat bij de geblesseerden van SK Beveren."
+        }
+      ],
+      "id": "bev-najim-2026-12-11",
+      "playerId": 79484,
+      "player": "Ilyes Najim",
+      "club": "BEV",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Geblesseerd",
+        "fr": "Blessé",
+        "en": "Injured"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/is-hij-vrijdag-inzetbaar-of-niet-krc-genk-gaat-in-hoger-beroep-tegen-mildere-straf-voor-afriyie/165799360.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-12-09",
+          "summary": "Het Disciplinair Comité gaf Afriyie één speeldag effectief en één met uitstel; Genk ging in beroep en de Disciplinaire Raad beslist vrijdag vóór de match tegen OH Leuven."
+        }
+      ],
+      "id": "gnk-afriyie-2026-12-11",
+      "playerId": 79235,
+      "player": "Jerry Afriyie",
+      "club": "GNK",
+      "status": "suspension_pending",
+      "type": "suspension",
+      "reason": {
+        "nl": "Rood in de beker; 1 speeldag effectief + 1 met uitstel, Genk ging in beroep (uitspraak vrijdag)",
+        "fr": "Rouge en Coupe; 1 match ferme + 1 avec sursis, Genk a fait appel (décision vendredi)",
+        "en": "Red card in the cup; 1-match ban + 1 suspended, Genk appealed (ruling on Friday)"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/ziekenboeg-puilt-uit-maar-kv-coach-fred-vanderbiest-blijft-strijdvaardig-maakt-niet-uit-hoe-maar-er-moet-en-zal-gewonnen-worden/165504860.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-04",
+          "summary": "Eerdhuijzen voelde iets aan de binnenband van de knie tegen Cercle en wordt van dag tot dag bekeken."
+        }
+      ],
+      "id": "kvm-eerdhuijzen-2026-12-11",
+      "playerId": 79573,
+      "player": "Mike Eerdhuijzen",
+      "club": "KVM",
+      "status": "doubt",
+      "type": "injury",
+      "reason": {
+        "nl": "Knieblessure",
+        "fr": "Blessure au genou",
+        "en": "Knee injury"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/ons-lommel-rapport.-het-verrassingseffect-is-verdwenen/165192385.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-11-29",
+          "summary": "Oware herviel in een oude blessure en staat in de ziekenboeg van Lommel."
+        }
+      ],
+      "id": "lom-oware-2026-12-11",
+      "playerId": 79404,
+      "player": "Henry Oware",
+      "club": "LOM",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Opnieuw geblesseerd",
+        "fr": "De nouveau blessé",
+        "en": "Injured again"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.hbvl.be/sport/voetbal/ons-lommel-rapport.-het-verrassingseffect-is-verdwenen/165192385.html",
+          "outlet": "Het Belang van Limburg",
+          "tier": 1,
+          "publishedAt": "2026-11-29",
+          "summary": "Talvitie raakte geblesseerd bij Jong Finland; Lommel hoopt hem fit te hebben tegen KV Kortrijk."
+        }
+      ],
+      "id": "lom-talvitie-2026-12-11",
+      "playerId": 79406,
+      "player": "Juho Talvitie",
+      "club": "LOM",
+      "status": "doubt",
+      "type": "injury",
+      "reason": {
+        "nl": "Overbelasting, terug na een blessure",
+        "fr": "Surcharge, revient de blessure",
+        "en": "Overload, returning from injury"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": {
+        "nl": "Mogelijk tegen Anderlecht",
+        "fr": "Peut-être contre Anderlecht",
+        "en": "Possibly against Anderlecht"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhnet.be/sports/football/division-1a/standard/2026/12/10/le-point-sur-linfirmerie-au-standard-avant-le-deplacement-a-zulte-waregem-deux-forfaits-confirmes-EBHCAKUXWNH33IFHALMPSQO5VQ/",
+          "outlet": "DH",
+          "tier": 1,
+          "publishedAt": "2026-12-10",
+          "summary": "Trainer Euvrard: Ayensa is te kort hersteld voor Zulte Waregem, hij hoopt hem terug te hebben tegen Anderlecht."
+        },
+        {
+          "url": "https://www.walfoot.be/news/2026-12-10/deux-titulaires-du-standard-forfaits-pour-zulte-waregem",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-10",
+          "summary": "Ayensa mist de match in Zulte Waregem met een kleine blessure."
+        }
+      ],
+      "id": "sta-eckert-2026-12-11",
+      "playerId": 78375,
+      "player": "Dennis Eckert",
+      "club": "STA",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Kleine spierscheur",
+        "fr": "Petite élongation",
+        "en": "Minor muscle strain"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": {
+        "nl": "Mogelijk tegen Anderlecht",
+        "fr": "Peut-être contre Anderlecht",
+        "en": "Possibly against Anderlecht"
+      },
+      "sources": [
+        {
+          "url": "https://www.dhnet.be/sports/football/division-1a/standard/2026/12/10/le-point-sur-linfirmerie-au-standard-avant-le-deplacement-a-zulte-waregem-deux-forfaits-confirmes-EBHCAKUXWNH33IFHALMPSQO5VQ/",
+          "outlet": "DH",
+          "tier": 1,
+          "publishedAt": "2026-12-10",
+          "summary": "Trainer Euvrard: Mortensen is te kort hersteld voor Zulte Waregem, hij hoopt hem terug te hebben tegen Anderlecht."
+        },
+        {
+          "url": "https://www.walfoot.be/news/2026-12-10/deux-titulaires-du-standard-forfaits-pour-zulte-waregem",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-10",
+          "summary": "Mortensen mist de match in Zulte Waregem met een kleine blessure."
+        }
+      ],
+      "id": "sta-mortensen-2026-12-11",
+      "playerId": 79279,
+      "player": "Gustav Mortensen",
+      "club": "STA",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Kleine spierscheur",
+        "fr": "Petite élongation",
+        "en": "Minor muscle strain"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.dhnet.be/sports/football/division-1a/standard/2026/12/10/le-point-sur-linfirmerie-au-standard-avant-le-deplacement-a-zulte-waregem-deux-forfaits-confirmes-EBHCAKUXWNH33IFHALMPSQO5VQ/",
+          "outlet": "DH",
+          "tier": 1,
+          "publishedAt": "2026-12-10",
+          "summary": "Hautekiet heeft een grote bloeduitstorting aan de knie; volgens de trainer is het 50-50 voor zaterdag."
+        },
+        {
+          "url": "https://www.walfoot.be/news/2026-12-10/deux-titulaires-du-standard-forfaits-pour-zulte-waregem",
+          "outlet": "Walfoot",
+          "tier": 2,
+          "publishedAt": "2026-12-10",
+          "summary": "Hautekiet is twijfelachtig voor Zulte Waregem, beslissing na de laatste training."
+        }
+      ],
+      "id": "sta-hautekiet-2026-12-11",
+      "playerId": 78233,
+      "player": "Ibe Hautekiet",
+      "club": "STA",
+      "status": "doubt",
+      "type": "injury",
+      "reason": {
+        "nl": "Grote bloeduitstorting aan de knie",
+        "fr": "Gros hématome au genou",
+        "en": "Large knee haematoma"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": null,
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/genk-zonder-smets-in-limburgse-derby-anderlecht-en-club-brugge-op-volle-sterkte-ontdek-hier-alle-verwachte-opstellingen-van-speeldag-13-in-de-jupiler-pro-league/165189766.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-11-28",
+          "summary": "Münz staat bij de geblesseerden van Westerlo."
+        }
+      ],
+      "id": "wes-munz-2026-12-11",
+      "playerId": 79392,
+      "player": "Reno Munz",
+      "club": "WES",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Geblesseerd",
+        "fr": "Blessé",
+        "en": "Injured"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
+    },
+    {
+      "suspension": null,
+      "expectedReturn": {
+        "nl": "In december",
+        "fr": "En décembre",
+        "en": "In December"
+      },
+      "sources": [
+        {
+          "url": "https://www.nieuwsblad.be/sport/voetbal/tobe-leysen-in-de-goal-bij-genk-kv-mechelen-telt-liefst-9-geblesseerden-dit-zijn-de-verwachte-opstellingen-in-de-18ste-finales-van-de-croky-cup/165494520.html",
+          "outlet": "Het Nieuwsblad",
+          "tier": 1,
+          "publishedAt": "2026-12-05",
+          "summary": "Mbaye staat bij de geblesseerden van Zulte Waregem voor de bekermatch."
+        }
+      ],
+      "id": "zwa-mbaye-2026-12-11",
+      "playerId": 79310,
+      "player": "Malick Mbaye",
+      "club": "ZWA",
+      "status": "out",
+      "type": "injury",
+      "reason": {
+        "nl": "Geblesseerd",
+        "fr": "Blessé",
+        "en": "Injured"
+      },
+      "validThroughGW": 14,
+      "approvedAt": "2026-12-11T02:20:00+01:00",
+      "trustedSource": true
     }
   ]
 }
