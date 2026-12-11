@@ -17,7 +17,7 @@ import { SET_PIECES_CSV_URL, AVAILABILITY_SHEET_CSV_URL } from './constants';
 import { parseSetPiecesCsv } from './setPieces';
 import { COLORS } from './theme';
 import {
-  ROUTES, routeKeyFromPath, urlForRoute, pathForRoute, languageFromPath, SUPPORTED_LANGUAGES,
+  ROUTES, routeKeyFromPath, hiddenRouteRedirectUrl, urlForRoute, pathForRoute, languageFromPath, SUPPORTED_LANGUAGES,
   pathForSheet, sheetFromPath, playerSlug, searchForTab, legacyRedirectUrl,
 } from './routes';
 import { t as translate, LANGUAGES, DEFAULT_LANGUAGE } from './i18n';
@@ -290,6 +290,9 @@ export default function FDRTool() {
     // zetten, vóór de Spelers-tab zijn filters uit de URL leest (spec §6.3).
     const legacy = legacyRedirectUrl(window.location.pathname, window.location.search);
     if (legacy) window.history.replaceState(window.history.state, '', legacy);
+    // Link naar een tab die nog verborgen is (Recharge-gids tot na GW19): de FDR, ook in de adresbalk.
+    const hidden = hiddenRouteRedirectUrl(window.location.pathname);
+    if (hidden) window.history.replaceState(window.history.state, '', hidden);
     return routeKeyFromPath(window.location.pathname);
   });
 

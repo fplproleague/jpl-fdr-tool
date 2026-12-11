@@ -3,7 +3,11 @@ import {
   TOUR_SEEN_KEY, hasSeenTour, installPlatform, markTourSeen, placeCard, tourSteps, tourTextKeys,
 } from './tour';
 import { LANGUAGES, STRINGS } from './i18n';
-import { ROUTES } from './routes';
+import { ROUTES, hiddenRouteRedirectUrl, routeKeyFromPath, visibleRoutes } from './routes';
+
+// Na het moment waarop de Recharge-gids zichtbaar wordt (visibleFrom in src/routes.js).
+const AFTER_GW19 = new Date('2027-02-02T12:00:00+01:00');
+const BEFORE_GW19_END = new Date('2027-01-31T20:00:00+01:00');
 
 function memoryStorage(initial = {}) {
   const data = { ...initial };
@@ -17,11 +21,16 @@ function memoryStorage(initial = {}) {
 
 describe('rondleiding: stappen', () => {
   it('toont alle tabs, plus menu, startscherm en einde', () => {
-    const steps = tourSteps();
+    const steps = tourSteps({ now: AFTER_GW19 });
     expect(steps.map(s => s.id)).toEqual(['nav', 'fdr', 'xi', 'planner', 'budget', 'spelers', 'cards', 'setpieces', 'klassement', 'beschikbaarheid', 'recharge', 'done']);
     expect(tourSteps({ platform: 'android' }).map(s => s.id)).toContain('install');
     const tabs = new Set(steps.map(s => s.tab).filter(Boolean));
     expect([...tabs].sort()).toEqual(ROUTES.map(r => r.key).sort());
+  });
+
+  it('slaat de Recharge-gids over zolang die verborgen is', () => {
+    expect(tourSteps({ now: BEFORE_GW19_END }).map(s => s.id)).not.toContain('recharge');
+    expect(tourSteps({ now: AFTER_GW19 }).map(s => s.id)).toContain('recharge');
   });
 
   it('kiest per toestel het juiste onderdeel en de juiste tekst', () => {
@@ -130,5 +139,21 @@ describe('rondleiding: plaats van het kaartje', () => {
   it('blijft binnen het scherm aan de rechterrand', () => {
     const rect = { top: 10, left: 1150, width: 40, height: 30, bottom: 40, right: 1190 };
     expect(placeCard(rect, card, view).left).toBe(1200 - 360 - 12);
+  });
+});
+
+describe('Recharge-gids verborgen tot na GW19', () => {
+  it('staat pas in het menu en opent pas na GW19', () => {
+    const before = new Date('2027-01-31T20:00:00+01:00');
+    const after = new Date('2027-02-02T00:00:00+01:00');
+    expect(visibleRoutes(before).map(r => r.key)).not.toContain('recharge');
+    expect(visibleRoutes(after).map(r => r.key)).toContain('recharge');
+    expect(routeKeyFromPath('/recharge', before)).toBe('fdr');
+    expect(routeKeyFromPath('/fr/recharge', before)).toBe('fdr');
+    expect(routeKeyFromPath('/recharge', after)).toBe('recharge');
+    expect(hiddenRouteRedirectUrl('/recharge', before)).toBe('/fdr');
+    expect(hiddenRouteRedirectUrl('/en/recharge', before)).toBe('/en/fdr');
+    expect(hiddenRouteRedirectUrl('/recharge', after)).toBe(null);
+    expect(hiddenRouteRedirectUrl('/spelers', before)).toBe(null);
   });
 });

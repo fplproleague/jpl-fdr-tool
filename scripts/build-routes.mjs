@@ -19,7 +19,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ROUTES, SUPPORTED_LANGUAGES, DEFAULT_ROUTE_LANGUAGE, pathForRoute, pathForSheet, prefixForLanguage,
+  ROUTES, visibleRoutes, SUPPORTED_LANGUAGES, DEFAULT_ROUTE_LANGUAGE, pathForRoute, pathForSheet, prefixForLanguage,
 } from '../src/routes.js';
 import { t } from '../src/i18n.js';
 import { TEAMS } from '../src/constants.js';
@@ -200,7 +200,8 @@ const sheetPages = () => [
 async function buildSitemap() {
   const lastmod = new Date().toISOString().slice(0, 10);
   const paths = SUPPORTED_LANGUAGES.flatMap(language => [
-    ...ROUTES.map(route => pathForRoute(route.key, language)),
+    // Een tab die nog verborgen is (visibleFrom), komt pas in de sitemap bij de eerste build daarna.
+    ...visibleRoutes().map(route => pathForRoute(route.key, language)),
     ...sheetPages().map(page => page.pathFor(language)),
   ]);
   const urls = paths.map(path => `  <url>
