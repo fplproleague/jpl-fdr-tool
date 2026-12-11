@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Share2 } from 'lucide-react';
 import Sheet from './Sheet';
 import Button from '../ui/Button';
-import { drawRecap, pitchName } from '../recapImage';
+import { drawRecap, pitchName, recapLabels } from '../recapImage';
 import { findTeamRow, loadMyRankTeam } from '../myRankTeam';
 import './RecapSheet.css';
 
@@ -57,31 +57,22 @@ export default function RecapSheet({ t, language = 'nl', recap, latest = false, 
   const captainText = recap.captain
     ? `${pitchName(recap.captain.name)}${recap.viceTookOver ? ` (${t('recap.vice')})` : ''} · ${recap.captainPoints}`
     : null;
-  const labels = useMemo(() => ({
-    gameweek: t('recap.img.gameweek', { gw }),
-    myTeam: t('recap.img.myTeam'),
-    points: t('recap.img.points'),
-    gwRank: data?.gwRank ? t('recap.img.gwRank', { gw, rank: number.format(data.gwRank) }) : null,
-    overallRank: data?.overallRank ? t('recap.img.overallRank', { rank: number.format(data.overallRank) }) : null,
-    captainLabel: t('recap.img.captain'),
-    captain: captainText,
-    bestLabel: t('recap.img.best'),
-    best: recap.best ? `${pitchName(recap.best.name)} · ${recap.best.pts}` : null,
-    benchLabel: t('recap.img.bench'),
-    bench: t('recap.img.benchPoints', { count: recap.benchPoints }),
-    hitsLabel: t('recap.img.hits'),
-    boosterLabel: t('recap.img.booster'),
-    booster: recap.benchBoost ? t('teamPlanner.booster.benchBoost.label')
-      : recap.tripleCaptain ? t('teamPlanner.booster.tripleCaptain.label') : null,
-  }), [t, gw, data, number, captainText, recap]);
+  const labels = useMemo(() => recapLabels({ t, recap, official: data, number }), [t, recap, data, number]);
 
   useEffect(() => {
     if (official.loading) return undefined;
     let alive = true;
     const fontsReady = typeof document !== 'undefined' && document.fonts?.ready ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(() => {
+    setImageUrl(null);
+    fontsReady.then(async () => {
       if (!alive || !canvasRef.current) return;
-      drawRecap(canvasRef.current, { recap, labels, official: data, teamName: team?.naam ?? null });
+      // Eerst op een los canvas: zo kan een trage foto nooit een nieuwere tekening overschrijven.
+      const scratch = document.createElement('canvas');
+      await drawRecap(scratch, { recap, labels, official: data, teamName: team?.naam ?? null });
+      if (!alive || !canvasRef.current) return;
+      canvasRef.current.width = scratch.width;
+      canvasRef.current.height = scratch.height;
+      canvasRef.current.getContext('2d').drawImage(scratch, 0, 0);
       setImageUrl(canvasRef.current.toDataURL('image/png'));
     });
     return () => { alive = false; };

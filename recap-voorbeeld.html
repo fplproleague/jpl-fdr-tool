@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speeldagrecap: voorbeeld</title>
+    <!-- Niet-gelinkte pagina om de speeldagrecap te bekijken met een voorbeeldteam (src/recap-preview/main.js). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" />
+    <style>
+      body { margin: 0; background: #061B1C; color: #EEF5F2; font-family: Archivo, system-ui, sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1 { font-size: 28px; margin: 0 0 8px; }
+      p { color: #C5D6D2; margin: 0 0 16px; line-height: 1.5; }
+      .tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 24px; }
+      label { color: #C5D6D2; font-size: 15px; }
+      select { margin-left: 6px; font: inherit; background: #09282A; color: #EEF5F2; border: 1px solid #183D3D; border-radius: 6px; padding: 4px 8px; }
+      img { display: block; width: 100%; height: auto; border: 1px solid #183D3D; border-radius: 6px; }
+      .status { color: #8AA5A0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Speeldagrecap: voorbeeld</h1>
+      <p>Voorbeeldteam: de beste spelers van de gekozen speeldag (1-4-4-2, kapitein = hoogste score). In de Team Planner maak je dezelfde afbeelding met je eigen team.</p>
+      <div class="tools">
+        <label>Speeldag <select id="gw"></select></label>
+        <label>Taal <select id="lang"><option value="nl">NL</option><option value="fr">FR</option><option value="en">EN</option></select></label>
+        <label>Rang <select id="rank"><option value="1">met (voorbeeld)</option><option value="0">zonder</option></select></label>
+        <label>Extra <select id="extra"><option value="">geen</option><option value="benchBoost">Bankzitters</option><option value="tripleCaptain">3x Kapitein</option><option value="hits">transfer −4</option></select></label>
+        <label>Teamnaam <select id="name"><option value="1">gevolgd team</option><option value="">geen (Mijn team)</option></select></label>
+      </div>
+      <p class="status" id="status">Laden...</p>
+      <img id="out" alt="Voorbeeld van de speeldagrecap" />
+    </main>
+    <script type="module" src="/src/recap-preview/main.js"></script>
+  </body>
+</html>

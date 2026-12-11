@@ -35,6 +35,10 @@ describe('gameweekRecap', () => {
     expect(r.subs).toEqual([{ out: 0, in: 1 }, { out: 2, in: 6 }]);
     expect(r.lineup.map(x => x.slot)).toContain(1);
     expect(r.lineup.map(x => x.slot)).toContain(6);
+    // de afbeelding: de invaller staat op het veld, de gewisselde speler op zijn plaats op de bank
+    expect(r.pitch.map(x => x.slot)).toContain(6);
+    expect(r.benchRows).toHaveLength(4);
+    expect(r.benchRows.map(x => x.slot)).not.toContain(6);
   });
 
   it('een wissel die een ongeldige formatie geeft, gaat niet door', () => {
@@ -57,6 +61,8 @@ describe('gameweekRecap', () => {
   it('Bankzitters: alle 15 tellen, geen wissels', () => {
     const r = gameweekRecap({ players, bench, captain: 7, vice: 8, gw: 13, boosters: { benchBoost: 13 }, statsFor: allPlayed(2) });
     expect(r.lineup).toHaveLength(15);
+    expect(r.pitch).toHaveLength(11);
+    expect(r.benchRows).toHaveLength(4);
     expect(r.playerPoints).toBe(15 * 2 + 2);
     expect(r.benchPoints).toBe(0);
   });

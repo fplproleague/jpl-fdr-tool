@@ -532,7 +532,10 @@ export default function TeamPlannerTab({
     if (!recapOpen || !canRecap) return null;
     return gameweekRecap({
       // Korte namen (zoals op het veld van de planner) voor de afbeelding.
-      players: displayTeam.map(player => (player?.name ? { ...player, name: shortLabel(player) } : player)), bench, captain: lineup.captain, vice: lineup.vice, gw, boosters: p.boosters,
+      // Met de foto uit de spelersdatabank voor de afbeelding met gezichten.
+      players: displayTeam.map(player => (player?.name
+        ? { ...player, name: shortLabel(player), photo: index.find(player.name, player.teamCode)?.photo ?? null }
+        : player)), bench, captain: lineup.captain, vice: lineup.vice, gw, boosters: p.boosters,
       statsFor: (slot) => {
         const api = displayTeam[slot]?.name ? index.find(displayTeam[slot].name, displayTeam[slot].teamCode) : null;
         return api ? { pts: api.w?.pts?.[gw - 1] ?? 0, min: api.w?.min?.[gw - 1] ?? 0 } : null;
