@@ -5,7 +5,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Share2 } from 'lucide-react';
 import Sheet from './Sheet';
 import Button from '../ui/Button';
+import Segmented from '../ui/Segmented';
 import { drawRecap, pitchName } from '../recapImage';
+import { drawRecapV2 } from '../recapImageV2';
 import { findTeamRow, loadMyRankTeam } from '../myRankTeam';
 import './RecapSheet.css';
 
@@ -35,9 +37,13 @@ async function loadOfficial(team, gw, latest) {
   return { points: week.points, gwRank: week.rank, overallRank };
 }
 
+// Ontwerpen om te vergelijken (december 2026): het huidige, en het nieuwe met truitjes of gezichten.
+export const RECAP_DESIGNS = ['classic', 'shirts', 'faces'];
+
 export default function RecapSheet({ t, language = 'nl', recap, latest = false, onClose }) {
   const canvasRef = useRef(null);
   const [imageUrl, setImageUrl] = useState(null);
+  const [design, setDesign] = useState('shirts');
   const team = useMemo(() => loadMyRankTeam(getStorage()), []);
   const [official, setOfficial] = useState({ loading: !!team, data: null });
   const [canShare, setCanShare] = useState(false);
@@ -79,13 +85,25 @@ export default function RecapSheet({ t, language = 'nl', recap, latest = false, 
     if (official.loading) return undefined;
     let alive = true;
     const fontsReady = typeof document !== 'undefined' && document.fonts?.ready ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(() => {
+    setImageUrl(null);
+    fontsReady.then(async () => {
       if (!alive || !canvasRef.current) return;
-      drawRecap(canvasRef.current, { recap, labels, official: data, teamName: team?.naam ?? null });
+      const options = { recap, labels, official: data, teamName: team?.naam ?? null };
+      if (design === 'classic') {
+        drawRecap(canvasRef.current, options);
+      } else {
+        // Eerst op een los canvas: zo kan een trage foto nooit een ander ontwerp overschrijven.
+        const scratch = document.createElement('canvas');
+        await drawRecapV2(scratch, { ...options, style: design });
+        if (!alive || !canvasRef.current) return;
+        canvasRef.current.width = scratch.width;
+        canvasRef.current.height = scratch.height;
+        canvasRef.current.getContext('2d').drawImage(scratch, 0, 0);
+      }
       setImageUrl(canvasRef.current.toDataURL('image/png'));
     });
     return () => { alive = false; };
-  }, [official.loading, recap, labels, data, team]);
+  }, [official.loading, recap, labels, data, team, design]);
 
   useEffect(() => {
     try {
@@ -129,6 +147,14 @@ export default function RecapSheet({ t, language = 'nl', recap, latest = false, 
         </span>
       )}
     >
+      <Segmented
+        className="tp-recap__design"
+        ariaLabel={t('recap.design.aria')}
+        value={design}
+        onChange={setDesign}
+        size="sm"
+        options={RECAP_DESIGNS.map(value => ({ value, label: t(`recap.design.${value}`) }))}
+      />
       <canvas ref={canvasRef} className="tp-recap__canvas" aria-hidden="true" />
       {imageUrl ? (
         <img className="tp-recap__img" src={imageUrl} alt={t('recap.alt', { gw, points: total })} />

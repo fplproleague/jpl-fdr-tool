@@ -67,6 +67,8 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         predictedXi: fileURLToPath(new URL('./predicted-xi.html', import.meta.url)),
+        // Tijdelijk: de ontwerpen van de speeldagrecap vergelijken (niet gelinkt).
+        recapVoorbeeld: fileURLToPath(new URL('./recap-voorbeeld.html', import.meta.url)),
       },
     },
   },
