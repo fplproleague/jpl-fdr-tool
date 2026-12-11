@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T02:20:00+01:00",
+  "updatedAt": "2026-12-11T15:29:00+01:00",
   "clubsChecked": {
-    "GNK": "2026-12-11T02:20:00+01:00",
+    "GNK": "2026-12-11T15:29:00+01:00",
     "KOR": "2026-12-11T02:20:00+01:00",
     "USG": "2026-12-11T02:20:00+01:00",
     "AND": "2026-12-11T02:20:00+01:00",
     "CER": "2026-12-11T02:20:00+01:00",
     "KVM": "2026-12-11T02:20:00+01:00",
     "LOM": "2026-12-11T02:20:00+01:00",
-    "OHL": "2026-12-11T02:20:00+01:00",
+    "OHL": "2026-12-11T15:29:00+01:00",
     "CLU": "2026-12-11T02:20:00+01:00",
     "GNT": "2026-12-11T02:20:00+01:00",
     "LLV": "2026-12-11T02:20:00+01:00",
@@ -18,7 +18,7 @@
     "BEV": "2026-12-11T02:20:00+01:00",
     "CHA": "2026-12-11T02:20:00+01:00",
     "STV": "2026-12-11T02:20:00+01:00",
-    "STA": "2026-12-11T02:20:00+01:00",
+    "STA": "2026-12-11T15:29:00+01:00",
     "WES": "2026-12-11T02:20:00+01:00"
   },
   "entries": [
@@ -1143,12 +1143,12 @@
       "playerId": 79169,
       "player": "Abdoul Karim Traore",
       "club": "OHL",
-      "status": "out",
+      "status": "doubt",
       "type": "injury",
       "reason": {
-        "nl": "Bijna wedstrijdfit na een blessure",
-        "fr": "Presque prêt à rejouer après une blessure",
-        "en": "Close to match fitness after an injury"
+        "nl": "Terug van blessure, mogelijk opnieuw in de selectie",
+        "fr": "De retour de blessure, peut-être de nouveau dans le groupe",
+        "en": "Back from injury, could return to the squad"
       },
       "expectedReturn": null,
       "suspension": null,
@@ -1163,7 +1163,7 @@
       ],
       "trustedSource": true,
       "validThroughGW": 14,
-      "approvedAt": "2026-12-11T02:20:00+01:00"
+      "approvedAt": "2026-12-11T15:29:00+01:00"
     },
     {
       "id": "ohl-teklab-2026-11-30",
