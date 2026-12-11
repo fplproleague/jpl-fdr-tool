@@ -478,7 +478,7 @@ export default function SpelersTab({
     { key: 'pos', label: t('spelers.col.posShort'), sortable: true, className: 'spl-col-pos', render: r => t(`spelers.posShort.${r.pos}`) },
     ...columns.map(key => ({
       key,
-      label: `${t(`${COLUMNS[key].label}Short`)}${ui.mode === 'p90' && COLUMNS[key].per90 ? '/90' : ''}`,
+      label: `${t(`${COLUMNS[key].label}Short`)}${ui.mode === 'p90' && COLUMNS[key].per90 ? '/90' : ''}${ui.mode === 'p90' && COLUMNS[key].perMatch ? ' %' : ''}`,
       title: t(COLUMNS[key].title ?? COLUMNS[key].label, { count: FORM_GWS }),
       num: true,
       sortable: true,
