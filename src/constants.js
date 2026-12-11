@@ -69,7 +69,7 @@ export const FIXTURES = {
   CLU: [
     'KOR-H','OHL-A','CER-H','GNT-A','LOM-A','ANT-H','GNK-H','LLV-A', // GW1-8
     'STV-H','ZWA-A','AND-H','KVM-A','STA-A','WES-H','USG-A','CHA-H', // GW9-16
-    'BEV-A','LLV-H','ANT-A','STA-H','WES-A','LOM-H','AND-A','BEV-H', // GW17-24
+    'BEV-A','LLV-H','ANT-A',['STA-H','LLV-H'],'WES-A','LOM-H','AND-A','BEV-H', // GW17-24
     'CHA-A','GNT-H','KOR-A','OHL-H','GNK-A','USG-H','CER-A','KVM-H', // GW25-32
     'STV-A','ZWA-H', // GW33-34
   ],
@@ -122,7 +122,7 @@ export const FIXTURES = {
   LLV: [
     'AND-A','GNT-H','STA-A','KVM-H','STV-A','KOR-H','OHL-A','CLU-H', // GW1-8
     'ZWA-H','CHA-A','CER-H','GNK-A','WES-A','ANT-H','LOM-A','BEV-H', // GW9-16
-    'USG-A','CLU-A','CHA-H','KOR-A','OHL-H','GNT-A','STV-H','LOM-H', // GW17-24
+    'USG-A','CLU-A','CHA-H',['KOR-A','CLU-A'],'OHL-H','GNT-A','STV-H','LOM-H', // GW17-24
     'ANT-A','GNK-H','CER-A','USG-H','KVM-A','STA-H','BEV-A','WES-H', // GW25-32
     'ZWA-A','AND-H', // GW33-34
   ],
@@ -196,6 +196,8 @@ export const POSTPONED = new Set([
   'OHL-3', // OH Leuven vs Gent, GW3 — uitgesteld naar 3 september (Europese voorrondes)
   'KOR-9', // Kortrijk vs KV Mechelen, GW9 — afgelast, verplaatst naar 4 november (GW10)
   'KVM-9', // KV Mechelen vs Kortrijk, GW9 — zelfde wedstrijd, andere kant
+  'CLU-18', // Club Brugge vs RAAL La Louvière, GW18 — verplaatst naar dinsdag 9 februari 2027 (Europees programma)
+  'LLV-18', // RAAL La Louvière vs Club Brugge, GW18 — zelfde wedstrijd, andere kant
 ]);
 // Datum waarnaar uitgestelde wedstrijden verplaatst zijn (JJJJ-MM-DD), per teamcode-onafhankelijke
 // (gesorteerde) paar-key — niet elke POSTPONED-wedstrijd valt op dezelfde datum. De zin in de tooltip
@@ -205,6 +207,7 @@ export const POSTPONED_DATES = {
   'AND-KOR': '2026-09-03',
   'GNT-OHL': '2026-09-03',
   'KOR-KVM': '2026-11-04',
+  'CLU-LLV': '2027-02-09',
 };
 // Reden van het uitstel als sleutel (vertaald via 'fixture.reason.<sleutel>' in src/i18n.js), zelfde
 // paar-key. Ontbreekt een paar, dan vermeldt de tooltip enkel de nieuwe datum. Bestaande sleutels:
@@ -213,6 +216,7 @@ export const POSTPONED_REASONS = {
   'STV-USG': 'europe',
   'AND-KOR': 'europe',
   'GNT-OHL': 'europe',
+  'CLU-LLV': 'europeBrugge',
 };
 
 // Nog niet zeker uitgesteld — kan verschuiven afhankelijk van Europese kwalificatie. Zelfde key-structuur als POSTPONED.
@@ -289,8 +293,8 @@ export const MINILEAGUE_CODE = '19WN75';
 // precies daardoor kon de site "GW3" tonen terwijl een ander onderdeel nog op GW2 stond. Werk enkel
 // dit object bij; al de rest volgt vanzelf.
 //
-// De deadline is het aftrapuur van de eerste wedstrijd van de speeldag. GW1 t/m GW17 zijn gekend;
-// GW18-34 ontbreken gewoon, en een ontbrekende sleutel geeft null uit getGwDeadlineDate() en een lege
+// De deadline is het aftrapuur van de eerste wedstrijd van de speeldag. GW1 t/m GW26 zijn gekend;
+// GW27-34 ontbreken gewoon, en een ontbrekende sleutel geeft null uit getGwDeadlineDate() en een lege
 // string uit formatGwDeadline(). De site toont dan geen deadline en geen aftelklok i.p.v. een
 // verzonnen datum. Aanvullen is genoeg: CURRENT_GW en de aftelklok volgen vanzelf.
 export const GW_DEADLINE_ISO = {
@@ -314,6 +318,19 @@ export const GW_DEADLINE_ISO = {
   15: '2026-12-18T20:45:00+01:00',
   16: '2026-12-26T13:30:00+01:00', // zaterdagmiddag, geen vrijdagavond — tweede kerstdag
   17: '2027-01-15T20:45:00+01:00',
+  // GW18-26: de kalender die de Pro League op 11 december 2026 bekendmaakte (tot de interlandbreak van
+  // maart). Telkens het aftrapuur van de eerste wedstrijd (vrijdag 20:45, winteruur +01:00; de zomertijd
+  // begint pas op 28 maart). Club Brugge - RAAL (GW18) is verplaatst naar dinsdag 9 februari en telt mee
+  // in GW20 (zie POSTPONED). GW27-34 volgen na de kalenderupdate van 9 februari.
+  18: '2027-01-22T20:45:00+01:00',
+  19: '2027-01-29T20:45:00+01:00',
+  20: '2027-02-05T20:45:00+01:00',
+  21: '2027-02-12T20:45:00+01:00',
+  22: '2027-02-19T20:45:00+01:00',
+  23: '2027-02-26T20:45:00+01:00',
+  24: '2027-03-05T20:45:00+01:00',
+  25: '2027-03-12T20:45:00+01:00',
+  26: '2027-03-19T20:45:00+01:00',
 };
 
 // Deadlines worden ALTIJD in Belgische tijd getoond, ongeacht waar de bezoeker zit. Een Fantasy Pro
