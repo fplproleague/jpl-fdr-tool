@@ -71,3 +71,15 @@ describe('Bonuspunten en Kaarten op de Spelers-tabel (spec E3)', () => {
     expect(searchForTab('?pos=MID&r=abc', 'fdr')).toBe('?r=abc');
   });
 });
+
+describe('bonusvoorwaarden als % van de wedstrijden', () => {
+  const row = { seasonMin: 900, seasonMp: 10, bpRecoveries: 4, bpDuels: 7 };
+  it('toont in de stand Per 90 het percentage van de wedstrijden', () => {
+    expect(cellValue(row, 'bpRecoveries', 'p90')).toBe(40);
+    expect(formatCell(cellValue(row, 'bpRecoveries', 'p90'), 'bpRecoveries', 'p90')).toBe('40%');
+    expect(cellValue(row, 'bpRecoveries', 'total')).toBe(4);
+  });
+  it('te weinig minuten: geen percentage', () => {
+    expect(cellValue({ ...row, seasonMin: 120 }, 'bpDuels', 'p90')).toBe(null);
+  });
+});

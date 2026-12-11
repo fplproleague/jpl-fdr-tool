@@ -25,6 +25,9 @@ export const SPARK_GWS = 5;
 // Elke kolom: key, label (i18n-sleutel), get(row) -> getal of null, en
 //   period: true  -> herberekend voor de gekozen periode (punten, minuten, goals, assists, bonus)
 //   per90:  true  -> kan per 90 minuten getoond worden
+//   perMatch: true -> in de stand "Per 90 min": in hoeveel % van zijn wedstrijden (seizoen) de speler
+//                     dit haalde. Voor de vier bonusvoorwaarden, die per wedstrijd gelden (document
+//                     "gaten en kansen": hoe vaak haalt een speler elk bonuspunt).
 //   decimals: aantal decimalen bij weergave
 //   title: i18n-sleutel voor de tooltip in de kolomkop (anders het label zelf)
 //   lowerIsBetter: voor de "beste waarde"-markering in Vergelijken
@@ -65,10 +68,10 @@ export const COLUMNS = {
     tiebreak: (a, b) => (b.yc ?? 0) - (a.yc ?? 0),
   },
   bp: { label: 'spelers.col.bp', get: r => r.bp, period: true, per90: true },
-  bpDuels: { label: 'spelers.col.bpDuels', get: r => r.bpDuels },
-  bpHeaders: { label: 'spelers.col.bpHeaders', get: r => r.bpHeaders },
-  bpRecoveries: { label: 'spelers.col.bpRecoveries', get: r => r.bpRecoveries },
-  bpBigChances: { label: 'spelers.col.bpBigChances', get: r => r.bpBigChances },
+  bpDuels: { label: 'spelers.col.bpDuels', get: r => r.bpDuels, perMatch: true },
+  bpHeaders: { label: 'spelers.col.bpHeaders', get: r => r.bpHeaders, perMatch: true },
+  bpRecoveries: { label: 'spelers.col.bpRecoveries', get: r => r.bpRecoveries, perMatch: true },
+  bpBigChances: { label: 'spelers.col.bpBigChances', get: r => r.bpBigChances, perMatch: true },
 };
 
 // Kolompresets (keuze boven de tabel). Foto, naam, club en positie staan er altijd bij.
@@ -164,6 +167,7 @@ export function buildRow(player, period, gw) {
     // vertekenen. Zo deed de Google Sheet het vroeger ook.
     ...(player.pos === 'GK' ? GK_ZERO : null),
     seasonMin: player.min,
+    seasonMp: player.mp,
     ppm: player.price > 0 ? base.pts / player.price : null,
     ppg: ratio(base.pts, base.mp),
     p90: base.min >= MIN_MINUTES_PER90 ? (base.pts / base.min) * 90 : null,
@@ -181,6 +185,10 @@ export function cellValue(row, key, mode) {
   if (!col) return null;
   const raw = col.get(row);
   if (raw == null) return null;
+  // Bonusvoorwaarden: % van de wedstrijden van het seizoen (zelfde minimum aan minuten als per 90).
+  if (mode === 'p90' && col.perMatch) {
+    return row.seasonMin >= MIN_MINUTES_PER90 && row.seasonMp > 0 ? (raw / row.seasonMp) * 100 : null;
+  }
   if (mode !== 'p90' || !col.per90) return raw;
   const minutes = col.period ? row.min : row.seasonMin;
   return minutes >= MIN_MINUTES_PER90 ? (raw / minutes) * 90 : null;
@@ -190,6 +198,7 @@ export function formatCell(value, key, mode) {
   if (value == null) return '—';
   const col = COLUMNS[key];
   const isPer90 = mode === 'p90' && col?.per90;
+  if (mode === 'p90' && col?.perMatch) return `${Math.round(value)}%`;
   if (col?.format && !isPer90) return col.format(value);
   const decimals = isPer90 ? 2 : (col?.decimals ?? 0);
   return decimals ? value.toFixed(decimals) : String(Math.round(value));
