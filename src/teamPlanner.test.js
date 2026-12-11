@@ -7,7 +7,7 @@ import {
   TEAM_PLANNER_V1_KEY, TEAM_PLANNER_V2_KEY, migrateTeamPlannerV1, loadTeamPlanner, sanitizeV2,
   buildTransferHistory, computeBankByGw, isValidBench, canSwap, swapInBench, bestLineup, lineupForGw,
   createEmptyPlanner, teamAtGw, applyTransfer, removeTransferCascade, setRoleAt, setCalibrationAt,
-  clearCalibrationAt, withStartLineup, suggestCaptains, isPlannerComplete,
+  clearCalibrationAt, withStartLineup, suggestCaptains, isPlannerComplete, plannerRuleChecks,
 } from './teamPlanner';
 import { basisScore, clubFactorFor, fixtureFactorFor, lineupScore, startFactorFor } from './lineupScore';
 
@@ -396,5 +396,45 @@ describe('rij "al gebruikt" verbergen', () => {
     expect(createEmptyPlanner(13).boostersUsedHidden).toBe(false);
     expect(sanitizeV2({ ...createEmptyPlanner(13), boostersUsedHidden: true }, 13).boostersUsedHidden).toBe(true);
     expect(sanitizeV2({ ...createEmptyPlanner(13), boostersUsedHidden: 'ja' }, 13).boostersUsedHidden).toBe(false);
+  });
+});
+
+describe('plannerRuleChecks (regelcheck)', () => {
+  const noBoosters = { benchBoost: null, tripleCaptain: null, recharge: null };
+  const budgetOf = (freeAvailable, used, pointsCost = 0, isRecharge = false) => ({ freeAvailable, used, pointsCost, isRecharge });
+  const keys = (args) => plannerRuleChecks(args).map(c => c.key);
+
+  it('toont niets voor een voorbije speeldag', () => {
+    expect(keys({ gw: 12, currentGw: 14, budget: budgetOf(3, 0), boosters: noBoosters })).toEqual([]);
+  });
+
+  it('eigen Recharge: eerst activeren, dan pas transfers', () => {
+    const checks = plannerRuleChecks({ gw: 15, currentGw: 14, budget: budgetOf(1, 5, 0, true), boosters: { ...noBoosters, recharge: 15 } });
+    expect(checks).toEqual([{ key: 'rechargeFirst', level: 'warning', params: { gw: 15 } }]);
+  });
+
+  it('automatische Recharge (GW20) vraagt geen activering', () => {
+    expect(keys({ gw: 20, currentGw: 14, budget: budgetOf(2, 6, 0, true), boosters: noBoosters })).toEqual([]);
+  });
+
+  it('Bankzitters en 3x Kapitein: niet ongedaan te maken', () => {
+    expect(keys({ gw: 16, currentGw: 14, budget: budgetOf(1, 0), boosters: { ...noBoosters, benchBoost: 16 } })).toEqual(['boosterFinal']);
+  });
+
+  it('transfers vlak voor een automatische Recharge: wachten kan, en bespaart een aftrek', () => {
+    expect(keys({ gw: 19, currentGw: 14, budget: budgetOf(1, 1), boosters: noBoosters })).toEqual(['waitForRecharge']);
+    expect(plannerRuleChecks({ gw: 19, currentGw: 14, budget: budgetOf(1, 2, 4), boosters: noBoosters }))
+      .toEqual([{ key: 'waitForRechargeHit', level: 'warning', params: { gw: 19, next: 20, cost: 4 } }]);
+    expect(keys({ gw: 18, currentGw: 14, budget: budgetOf(1, 1), boosters: noBoosters })).toEqual([]);
+  });
+
+  it('maximum gratis transfers en geen transfer gepland: er gaat er een verloren', () => {
+    expect(keys({ gw: 15, currentGw: 14, budget: budgetOf(TEAM_PLANNER_FREE_TRANSFER_CAP, 0), boosters: noBoosters })).toEqual(['transferWasted']);
+    expect(keys({ gw: 15, currentGw: 14, budget: budgetOf(2, 0), boosters: noBoosters })).toEqual([]);
+    expect(keys({ gw: 15, currentGw: 14, budget: budgetOf(3, 1), boosters: noBoosters })).toEqual([]);
+  });
+
+  it('het startteam (geen budget) geeft enkel boostermeldingen', () => {
+    expect(keys({ gw: 14, currentGw: 14, budget: null, boosters: noBoosters })).toEqual([]);
   });
 });

@@ -44,7 +44,7 @@ import { AvailabilityMini } from '../ui/AvailabilityMark';
 import { useAvailabilityLookup } from '../availabilityContext';
 import { isAvailable } from '../availability';
 import { officialStatus, isOfficiallyNotStarting } from '../data/officialLineups';
-import { isEmptySlot } from '../teamPlanner';
+import { isEmptySlot, plannerRuleChecks } from '../teamPlanner';
 import './TeamPlannerTab.css';
 
 // Veldvolgorde: GK bovenaan, FWD onderaan, zoals de echte FPL-app.
@@ -325,6 +325,11 @@ export default function TeamPlannerTab({
   const bankShown = baseMode ? baseBank : (bankInfo?.end ?? baseBank);
   const budget = baseMode ? null : planner.transferBudget[gw];
   const remainingFree = budget ? Math.max(0, budget.freeAvailable - budget.used) : null;
+  // Regelcheck: wat het echte spel niet vergeeft (Recharge eerst activeren, boosters zijn definitief, ...).
+  const ruleChecks = baseMode ? [] : plannerRuleChecks({ gw, currentGw: CURRENT_GW, budget, boosters: p.boosters });
+  const ruleText = (check) => t(`teamPlanner.rule.${check.key}`, check.key === 'boosterFinal'
+    ? { ...check.params, booster: t(`teamPlanner.booster.${check.params.booster}.label`) }
+    : check.params);
   const squadCount = p.players.filter(player => player.name).length;
   const checkGw = Math.max(planner.startGw, CURRENT_GW);
   const showCheck = planner.complete && !baseMode && !p.checkConfirmed && calibGw === null;
@@ -817,7 +822,10 @@ export default function TeamPlannerTab({
 
               {AUTO_RECHARGE_GWS.has(gw) && <p className="tp-note">{t('teamPlanner.autoRechargeNote', { gw })}</p>}
               {isTripleCaptainActive && <p className="tp-note is-accent">{t('teamPlanner.tripleCaptainActive', { gw })}</p>}
-              {isRecharge && <p className="tp-note is-warning">{t('teamPlanner.rechargeNote', { gw })}</p>}
+              {isRecharge && !ruleChecks.some(c => c.key === 'rechargeFirst') && <p className="tp-note is-warning">{t('teamPlanner.rechargeNote', { gw })}</p>}
+              {ruleChecks.map(check => (
+                <p key={check.key + (check.params.booster ?? '')} className={`tp-note${check.level === 'warning' ? ' is-warning' : ''}`}>{ruleText(check)}</p>
+              ))}
               {lineup.lineupIsAuto && <p className="tp-note">{t('teamPlanner.autoLineupNote')}</p>}
             </>
           )}

@@ -20,7 +20,7 @@
 // De oude sleutel fpl_proleague_teamplanner_v1 blijft onaangeroerd staan als back-up.
 import {
   GW_COUNT, TEAM_PLANNER_BUDGET, TEAM_PLANNER_SQUAD_SIZE, TEAM_PLANNER_SLOT_POSITIONS,
-  TEAM_PLANNER_BENCH_SIZE, TEAM_PLANNER_FREE_TRANSFER_CAP, VALID_FORMATIONS, resolveForGw,
+  TEAM_PLANNER_BENCH_SIZE, TEAM_PLANNER_FREE_TRANSFER_CAP, VALID_FORMATIONS, resolveForGw, AUTO_RECHARGE_GWS,
 } from './constants';
 
 export const TEAM_PLANNER_V1_KEY = 'fpl_proleague_teamplanner_v1';
@@ -558,4 +558,39 @@ export function withStartLineup(prev, next, scoreForSlotAt) {
     result = { ...result, viceByGw: { ...result.viceByGw, [gw]: v === currentCaptain ? null : v } };
   }
   return result;
+}
+
+// --- Regelcheck -----------------------------------------------------------------------------------
+// Extra waarschuwingen per speeldag volgens de officiële spelregels (fantasy.proleague.be/info/rules),
+// voor wat de planner zelf niet kan tegenhouden omdat het in het echte spel gebeurt:
+// - rechargeFirst: je plant zelf een Recharge. In het spel moet je die eerst activeren en pas daarna je
+//   transfers doen, anders worden ze aangerekend. Een booster kan je niet meer ongedaan maken.
+// - boosterFinal: je plant Bankzitters of 3x Kapitein; ook die kan je niet meer ongedaan maken.
+// - waitForRecharge(Hit): je plant transfers vlak vóór een automatische Recharge-speeldag (GW8, GW20,
+//   GW27), waar iedereen gratis onbeperkt mag transfereren. Met een aftrek erbij: ...Hit.
+// - transferWasted: je hebt het maximum aan gratis transfers en plant er geen: dan gaat er één verloren.
+// Enkel voor de huidige en komende speeldagen (een voorbije speeldag kan je niet meer veranderen).
+// `budget` = transferBudget[gw] uit computeTeamPlannerTransferBudget (null bij het startteam).
+// Geeft een lijst { key, level ('warning' | 'info'), params }.
+export function plannerRuleChecks({ gw, currentGw, budget, boosters }) {
+  if (!(gw >= currentGw)) return [];
+  const checks = [];
+  const b = boosters ?? {};
+  if (b.recharge === gw && !AUTO_RECHARGE_GWS.has(gw)) {
+    checks.push({ key: 'rechargeFirst', level: 'warning', params: { gw } });
+  }
+  ['benchBoost', 'tripleCaptain'].forEach(key => {
+    if (b[key] === gw) checks.push({ key: 'boosterFinal', level: 'info', params: { gw, booster: key } });
+  });
+  if (!budget || budget.isRecharge) return checks;
+  const next = gw + 1;
+  if (budget.used > 0 && AUTO_RECHARGE_GWS.has(next)) {
+    checks.push(budget.pointsCost > 0
+      ? { key: 'waitForRechargeHit', level: 'warning', params: { gw, next, cost: budget.pointsCost } }
+      : { key: 'waitForRecharge', level: 'info', params: { gw, next } });
+  }
+  if (budget.used === 0 && budget.freeAvailable >= TEAM_PLANNER_FREE_TRANSFER_CAP) {
+    checks.push({ key: 'transferWasted', level: 'info', params: { gw, max: TEAM_PLANNER_FREE_TRANSFER_CAP } });
+  }
+  return checks;
 }
