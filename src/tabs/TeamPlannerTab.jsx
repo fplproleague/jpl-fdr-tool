@@ -12,8 +12,8 @@
 // Opbouw: desktop (≥1100px) twee kolommen (60/40): links speeldag, boosters, veld en bank; rechts de
 // selectielijst en de transfers. Gsm: een sticky statusregel en Veld | Lijst | Transfers.
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Loader2, X, Wand2, Trash2, MoreHorizontal, Pencil } from 'lucide-react';
+import { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+import { ChevronLeft, ChevronRight, Loader2, X, Wand2, Trash2, MoreHorizontal, Pencil, Share2 } from 'lucide-react';
 import {
   TEAMS, FIXTURES, GW_COUNT, GW_DEADLINES, CURRENT_GW,
   TEAM_PLANNER_BUDGET, TEAM_PLANNER_MAX_PER_CLUB, TEAM_PLANNER_SQUAD_SIZE, TEAM_PLANNER_SLOT_POSITIONS,
@@ -45,6 +45,10 @@ import { useAvailabilityLookup } from '../availabilityContext';
 import { isAvailable } from '../availability';
 import { officialStatus, isOfficiallyNotStarting } from '../data/officialLineups';
 import { isEmptySlot, plannerRuleChecks } from '../teamPlanner';
+import { gameweekRecap } from '../recap';
+
+// Pas geladen als iemand een recap opent (canvas-tekenwerk hoort niet in de eerste lading).
+const RecapSheet = lazy(() => import('../components/RecapSheet'));
 import './TeamPlannerTab.css';
 
 // Veldvolgorde: GK bovenaan, FWD onderaan, zoals de echte FPL-app.
@@ -236,6 +240,7 @@ export default function TeamPlannerTab({
   official = null, officialKeyOf = null,
 }) {
   const index = usePlayerIndex();
+  const { language } = useI18n();
   const p = planner.planner;
   const [view, setView] = useState('pitch');
   const [menu, setMenu] = useState(null); // { anchor, items, label }
@@ -244,6 +249,7 @@ export default function TeamPlannerTab({
   const [swapFrom, setSwapFrom] = useState(null);
   const [editStart, setEditStart] = useState(false);
   const [calibGw, setCalibGw] = useState(null);
+  const [recapOpen, setRecapOpen] = useState(false);
   const closeMenu = useCallback(() => setMenu(null), []);
 
   // Starttoestand: het startteam invullen of rechtzetten. Daarbuiten: het team van de bekeken GW.
@@ -520,6 +526,21 @@ export default function TeamPlannerTab({
 
   // --- Lijst (C5): hetzelfde team als het veld, met dezelfde acties --------------------------------
   const apiGw = index.data?.gw ?? 0;
+  // Speeldagrecap: enkel voor een gespeelde speeldag van een volledig team (niet bij het startteam bewerken).
+  const canRecap = planner.complete && !baseMode && gw <= apiGw && gw >= p.startGw;
+  const recap = useMemo(() => {
+    if (!recapOpen || !canRecap) return null;
+    return gameweekRecap({
+      // Korte namen (zoals op het veld van de planner) voor de afbeelding.
+      players: displayTeam.map(player => (player?.name ? { ...player, name: shortLabel(player) } : player)), bench, captain: lineup.captain, vice: lineup.vice, gw, boosters: p.boosters,
+      statsFor: (slot) => {
+        const api = displayTeam[slot]?.name ? index.find(displayTeam[slot].name, displayTeam[slot].teamCode) : null;
+        return api ? { pts: api.w?.pts?.[gw - 1] ?? 0, min: api.w?.min?.[gw - 1] ?? 0 } : null;
+      },
+      transferCost: budget?.pointsCost ?? 0,
+    });
+  }, [recapOpen, canRecap, displayTeam, bench, lineup.captain, lineup.vice, gw, p.boosters, index, budget]);
+  useEffect(() => { setRecapOpen(false); }, [gw]);
   const listRows = displayTeam.map((player, i) => ({ ...player, index: i, position: TEAM_PLANNER_SLOT_POSITIONS[i] }));
   const apiFor = (row) => (row.name ? index.find(row.name, row.teamCode) : null);
 
@@ -779,6 +800,11 @@ export default function TeamPlannerTab({
                 {gw !== CURRENT_GW && GW_DEADLINES[gw] && (
                   <span className="tp-gwbar__meta">{t('teamPlanner.deadline', { value: GW_DEADLINES[gw] })}</span>
                 )}
+                {canRecap && (
+                  <Button variant="secondary" size="sm" icon={Share2} className="tp-gwbar__recap" onClick={() => setRecapOpen(true)}>
+                    {t('recap.button', { gw })}
+                  </Button>
+                )}
               </div>
 
               <div className="tp-boosters" role="group" aria-label={t('teamPlanner.boosters')}>
@@ -947,6 +973,11 @@ export default function TeamPlannerTab({
       {menu && <ActionMenu anchor={menu.anchor} items={menu.items} label={t('teamPlanner.slotMenuAria', { name: menu.label })} onClose={closeMenu} />}
 
       {planner.incoming && !picker && <IncomingSheet t={t} planner={planner} shortLabel={shortLabel} />}
+      {recap && (
+        <Suspense fallback={null}>
+          <RecapSheet t={t} language={language} recap={recap} latest={gw === apiGw} onClose={() => setRecapOpen(false)} />
+        </Suspense>
+      )}
 
       {picker && (
         <PlayerPicker
