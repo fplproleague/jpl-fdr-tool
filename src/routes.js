@@ -76,18 +76,34 @@ export const ROUTES = [
   },
   // Recharge-gids (document "gaten en kansen", fase 1): per positie en prijsklasse de beste spelers voor
   // de periode na het volgende Recharge-venster. Rekenkern: src/rechargeGuide.js.
+  // Verborgen tot GW19 gespeeld is (vraag eigenaar, 11 december 2026): de wedstrijden van GW19 lopen van
+  // vrijdag 29 januari tot uiterlijk maandag 1 februari 2027. Vanaf dinsdag 2 februari 0:00 verschijnt de
+  // gids vanzelf, nog ruim voor de deadline van de Recharge-speeldag GW20 (vrijdag 5 februari).
   {
     key: 'recharge',
     path: '/recharge',
     group: 'secondary',
+    visibleFrom: '2027-02-02T00:00:00+01:00',
     label: 'Recharge-gids',
     title: 'Recharge-gids — beste spelers per prijsklasse | Fantasy Pro League Tools',
     description: 'Per positie en prijsklasse de spelers met de beste vorm, het beste programma en de meeste speelminuten voor na de volgende Recharge.',
   },
 ];
 
-export const PRIMARY_ROUTES = ROUTES.filter(r => r.group === 'primary');
-export const SECONDARY_ROUTES = ROUTES.filter(r => r.group === 'secondary');
+// Een tab met visibleFrom bestaat pas vanaf dat moment: daarvoor staat hij niet in het menu, niet in de
+// rondleiding en niet in de sitemap, en opent zijn link de FDR. `now` is injecteerbaar voor de tests.
+export function isRouteVisible(route, now = new Date()) {
+  if (!route?.visibleFrom) return true;
+  return now.getTime() >= new Date(route.visibleFrom).getTime();
+}
+
+export function visibleRoutes(now = new Date()) {
+  return ROUTES.filter(r => isRouteVisible(r, now));
+}
+
+// Eén keer berekend bij het laden van de pagina, net als CURRENT_GW in src/constants.js.
+export const PRIMARY_ROUTES = visibleRoutes().filter(r => r.group === 'primary');
+export const SECONDARY_ROUTES = visibleRoutes().filter(r => r.group === 'secondary');
 
 // Verwijderde tabs (spec §6.3). vercel.json stuurt deze paden al door, maar een geïnstalleerde app of
 // een oude cache kan ze nog openen: dan vangt de client ze hier op.
@@ -111,6 +127,14 @@ export function legacyRedirectUrl(pathname, search = '') {
 }
 
 export const DEFAULT_ROUTE_KEY = 'fdr';
+
+// Het FDR-adres voor een link naar een tab die nog verborgen is (visibleFrom), of null.
+export function hiddenRouteRedirectUrl(pathname, now = new Date()) {
+  const { language, path } = splitLanguageFromPath(pathname);
+  const match = ROUTES.find(r => r.path === path);
+  if (!match || isRouteVisible(match, now)) return null;
+  return pathForRoute(DEFAULT_ROUTE_KEY, language);
+}
 
 // --- Taal in de URL ---
 //
@@ -157,11 +181,11 @@ export function languageFromPath(pathname) {
 
 // Pad -> tabsleutel. "/" (en "/fr") vallen terug op de FDR-tab, zodat de bestaande homepage-URL (en
 // alle links die daar al naar verwijzen) blijft werken zoals voorheen.
-export function routeKeyFromPath(pathname) {
+export function routeKeyFromPath(pathname, now = new Date()) {
   const { path } = splitLanguageFromPath(pathname);
   if (path === '/') return DEFAULT_ROUTE_KEY;
   const match = ROUTES.find(r => r.path === path);
-  if (match) return match.key;
+  if (match) return isRouteVisible(match, now) ? match.key : DEFAULT_ROUTE_KEY;
   if (LEGACY_ROUTES[path]) return LEGACY_ROUTES[path].key;
   return DEFAULT_ROUTE_KEY;
 }

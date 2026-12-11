@@ -7,6 +7,8 @@
 // Dit bestand is puur (geen React): de lijst met stappen, wat er bewaard wordt en welk toestel het is.
 // De weergave staat in src/components/Tour.jsx, de teksten in src/i18n.js (tour.*).
 
+import { visibleRoutes } from './routes';
+
 // Onthoudt enkel DAT het welkomstkader al getoond is ('1'), niets anders.
 export const TOUR_SEEN_KEY = 'fpl_proleague_tour_seen_v1';
 
@@ -102,11 +104,14 @@ export const INSTALL_PLATFORMS = ['ios', 'android'];
 // De startschermstap (feedback eigenaar): op elke gsm of tablet, dus bij een gsm-weergave (smal scherm)
 // of een iPhone/iPad/Android-toestel, maar niet op een computer met een breed venster. Ze valt ook weg
 // als de site al als app op het startscherm staat en van daaruit geopend is.
-export function tourSteps({ mobile = false, standalone = false, platform = 'desktop' } = {}) {
+// Een stap over een tab die nog verborgen is (visibleFrom in src/routes.js) valt weg.
+export function tourSteps({ mobile = false, standalone = false, platform = 'desktop', now = new Date() } = {}) {
   const device = mobile ? 'mobile' : 'desktop';
   const onPhone = mobile || INSTALL_PLATFORMS.includes(platform);
+  const shownTabs = new Set(visibleRoutes(now).map(r => r.key));
   return STEPS
     .filter(step => !(step.install && (standalone || !onPhone)))
+    .filter(step => !step.tab || shownTabs.has(step.tab))
     .map(step => {
       const target = Array.isArray(step.target) ? step.target : (step.target?.[device] ?? []);
       let body = mobile && step.mobileBody ? 'bodyMobile' : 'body';
@@ -129,7 +134,7 @@ export function tourTextKeys() {
   const keys = new Set();
   for (const mobile of [false, true]) {
     for (const platform of INSTALL_PLATFORMS) {
-      for (const step of tourSteps({ mobile, platform })) {
+      for (const step of tourSteps({ mobile, platform, now: new Date(8.64e15) })) {
         keys.add(step.titleKey);
         keys.add(step.bodyKey);
       }
