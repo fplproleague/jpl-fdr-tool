@@ -8,7 +8,7 @@
 // - Kapitein x2 (3x Kapitein: x3). Speelde de kapitein niet, dan neemt de vice dat over; speelde die
 //   ook niet, dan vervalt de verdubbeling. Ook een negatieve score wordt verdubbeld.
 // - De puntenaftrek voor extra transfers (−4 per transfer) gaat eraf.
-// Puur en getest; de afbeelding tekent src/recapImage.js.
+// Puur en getest; de afbeelding tekent src/recapImage.js (staand veld met kaartjes, bank eronder).
 import { TEAM_PLANNER_SLOT_POSITIONS, VALID_FORMATIONS } from './constants';
 
 const played = (stats) => (stats?.min ?? 0) > 0;
@@ -54,6 +54,10 @@ export function gameweekRecap({ players, bench, captain = null, vice = null, gw,
     }
   }
   const counted = new Set(benchBoost ? allSlots : eleven);
+  // Voor de afbeelding: wie op het veld staat (de elf na de wissels; met Bankzitters de basiself) en wie op
+  // de bank zit, in de volgorde van de bank (een gewisselde speler neemt de plaats van zijn vervanger in).
+  const pitchSlots = benchBoost ? allSlots.filter(i => !bench.includes(i)) : eleven;
+  const benchSlots = bench.map(b => subs.find(s => s.in === b)?.out ?? b);
 
   // Kapitein: wie van de twee als eerste speelde (de kapitein moet daarvoor niet in de elf blijven).
   const factor = tripleCaptain ? 3 : 2;
@@ -100,6 +104,8 @@ export function gameweekRecap({ players, bench, captain = null, vice = null, gw,
     subs,
     // De elf (of 15) die telde, in veldvolgorde: keeper, verdedigers, middenvelders, aanvallers.
     lineup: countedRows.sort((a, b) => a.slot - b.slot),
+    pitch: [...pitchSlots].sort((a, b) => a - b).map(i => rows[i]),
+    benchRows: benchSlots.map(i => rows[i]),
     rows,
   };
 }

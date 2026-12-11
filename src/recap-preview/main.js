@@ -1,15 +1,9 @@
-// Tijdelijke vergelijkingspagina (recap-voorbeeld.html): de drie ontwerpen van de speeldagrecap onder
-// elkaar, met een voorbeeldteam uit /api/players. Niet gelinkt vanaf de site.
+// Voorbeeldpagina (recap-voorbeeld.html): de speeldagrecap met een voorbeeldteam uit /api/players, om het
+// ontwerp te bekijken zonder eigen team. Niet gelinkt vanaf de site en niet in de sitemap.
 import { gameweekRecap } from '../recap';
-import { drawRecap, pitchName } from '../recapImage';
-import { drawRecapV2 } from '../recapImageV2';
+import { drawRecap, recapLabels } from '../recapImage';
 import { t as translate } from '../i18n';
 
-const DESIGNS = [
-  ['classic', 'A', 'Huidig'],
-  ['shirts', 'B', 'Nieuw met truitjes'],
-  ['faces', 'C', 'Nieuw met gezichten'],
-];
 const LOCALES = { nl: 'nl-BE', fr: 'fr-BE', en: 'en-GB' };
 const $ = (id) => document.getElementById(id);
 
@@ -23,7 +17,7 @@ function sampleTeam(players, gw) {
   return [...pick('GK', 2), ...pick('DEF', 5), ...pick('MID', 5), ...pick('FWD', 3)];
 }
 
-function buildRecap(players, gw) {
+function buildRecap(players, gw, booster) {
   const team = sampleTeam(players, gw);
   const bench = [1, 6, 11, 14];
   const eleven = team.map((_, i) => i).filter(i => !bench.includes(i));
@@ -34,30 +28,10 @@ function buildRecap(players, gw) {
     captain: byPts[0],
     vice: byPts[1],
     gw,
+    boosters: { [booster]: gw },
+    transferCost: booster === 'hits' ? 4 : 0,
     statsFor: slot => ({ pts: team[slot].w.pts[gw - 1] ?? 0, min: team[slot].w.min[gw - 1] ?? 0 }),
   });
-}
-
-function labelsFor(lang, recap, official) {
-  const t = (key, vars) => translate(lang, key, vars);
-  const number = new Intl.NumberFormat(LOCALES[lang]);
-  const gw = recap.gw;
-  return {
-    gameweek: t('recap.img.gameweek', { gw }),
-    myTeam: t('recap.img.myTeam'),
-    points: t('recap.img.points'),
-    gwRank: official ? t('recap.img.gwRank', { gw, rank: number.format(official.gwRank) }) : null,
-    overallRank: official ? t('recap.img.overallRank', { rank: number.format(official.overallRank) }) : null,
-    captainLabel: t('recap.img.captain'),
-    captain: recap.captain ? `${pitchName(recap.captain.name)} · ${recap.captainPoints}` : null,
-    bestLabel: t('recap.img.best'),
-    best: recap.best ? `${pitchName(recap.best.name)} · ${recap.best.pts}` : null,
-    benchLabel: t('recap.img.bench'),
-    bench: t('recap.img.benchPoints', { count: recap.benchPoints }),
-    hitsLabel: t('recap.img.hits'),
-    boosterLabel: t('recap.img.booster'),
-    booster: null,
-  };
 }
 
 let data = null;
@@ -65,25 +39,14 @@ let data = null;
 async function render() {
   const gw = Number($('gw').value);
   const lang = $('lang').value;
-  const recap = buildRecap(data.players, gw);
+  const recap = buildRecap(data.players, gw, $('extra').value);
   const official = $('rank').value === '1' ? { points: recap.total, gwRank: 1234, overallRank: 12345 } : null;
-  const options = { recap, labels: labelsFor(lang, recap, official), official, teamName: 'Voorbeeldteam' };
+  const t = (key, vars) => translate(lang, key, vars);
+  const labels = recapLabels({ t, recap, official, number: new Intl.NumberFormat(LOCALES[lang]) });
   $('status').textContent = 'Tekenen...';
-  const out = $('out');
-  out.textContent = '';
-  for (const [design, letter, title] of DESIGNS) {
-    const canvas = document.createElement('canvas');
-    if (design === 'classic') drawRecap(canvas, options);
-    else await drawRecapV2(canvas, { ...options, style: design });
-    const section = document.createElement('section');
-    const h2 = document.createElement('h2');
-    h2.innerHTML = `<span>${letter}</span> · ${title}`;
-    const img = document.createElement('img');
-    img.alt = title;
-    img.src = canvas.toDataURL('image/png');
-    section.append(h2, img);
-    out.append(section);
-  }
+  const canvas = document.createElement('canvas');
+  await drawRecap(canvas, { recap, labels, official, teamName: $('name').value ? 'Voorbeeldteam' : null });
+  $('out').src = canvas.toDataURL('image/png');
   $('status').textContent = '';
 }
 
@@ -93,7 +56,7 @@ async function start() {
   const last = data.gw || 1;
   for (let gw = last; gw >= 1; gw--) $('gw').add(new Option(`GW${gw}`, String(gw)));
   await document.fonts.ready;
-  ['gw', 'lang', 'rank'].forEach(id => $(id).addEventListener('change', render));
+  ['gw', 'lang', 'rank', 'extra', 'name'].forEach(id => $(id).addEventListener('change', render));
   await render();
 }
 
