@@ -10,7 +10,11 @@
     "test": "vitest run",
     "lineups": "node scripts/lineups/build-predicted-lineups.mjs",
     "validate:availability": "node scripts/availability/validate.mjs",
-    "check:availability": "node scripts/availability/check-played.mjs"
+    "check:availability": "node scripts/availability/check-played.mjs",
+    "setpieces:sync": "node scripts/setpieces/apifootball-sync.mjs",
+    "setpieces:todo": "node scripts/setpieces/fotmob.mjs todo",
+    "setpieces:add": "node scripts/setpieces/fotmob.mjs add",
+    "setpieces:propose": "node scripts/setpieces/propose.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.3.1",
