@@ -23,11 +23,9 @@ const MARGIN = 48;
 const PITCH = { x: 40, y: 252, w: 1000, h: 880 };
 const CARD = { w: 168, h: 200 };
 
-// Op het veld: enkel de familienaam bij lange namen ("Tobias Lawal" -> "Lawal").
-export function pitchName(name) {
-  const parts = String(name ?? '').trim().split(/\s+/);
-  return parts.length > 1 && name.length > 12 ? parts.slice(1).join(' ') : String(name ?? '').trim();
-}
+// De namen komen al kort binnen (de officiële korte naam van Fantasy Pro League, zoals op het veld van
+// de planner, bv. "Van Den Kerkhof"): hier wordt er niets meer van afgeknipt. Past een naam niet op
+// een kaartje, dan wordt de letter kleiner (fitFont) en pas daarna afgekort met "…".
 
 // De vertaalde teksten voor de afbeelding. t = vertaalfunctie, number = Intl.NumberFormat,
 // official = { points, gwRank, overallRank } of null.
@@ -36,7 +34,7 @@ export function recapLabels({ t, recap, official = null, number }) {
   const pills = [];
   if (recap.captain) {
     const vice = recap.viceTookOver ? ` (${t('recap.vice')})` : '';
-    pills.push([t('recap.img.captain'), `${pitchName(recap.captain.name)}${vice} · ${recap.captainPoints}`]);
+    pills.push([t('recap.img.captain'), `${String(recap.captain.name).trim()}${vice} · ${recap.captainPoints}`]);
   }
   pills.push([t('recap.img.bench'), String(recap.benchPoints)]);
   if (official?.gwRank) pills.push([t('recap.img.gwRank', { gw }), number.format(official.gwRank)]);
@@ -72,6 +70,17 @@ function fit(ctx, text, maxWidth) {
   let s = s0;
   while (s.length > 1 && ctx.measureText(`${s}…`).width > maxWidth) s = s.slice(0, -1);
   return `${s}…`;
+}
+
+// Zet het lettertype op de grootste maat (van size tot minSize) waarin de tekst past en geeft de tekst
+// terug; past hij zelfs op minSize niet, dan afgekort met "…".
+function fitFont(ctx, text, maxWidth, { weight, size, minSize, family }) {
+  const s = String(text ?? '').trim();
+  for (let px = size; px >= minSize; px--) {
+    setFont(ctx, weight, px, family);
+    if (ctx.measureText(s).width <= maxWidth) return s;
+  }
+  return fit(ctx, s, maxWidth);
 }
 
 // De basislijn waarop een tekst in het huidige lettertype optisch in het midden van cy staat
@@ -220,9 +229,9 @@ function drawCard(ctx, player, cx, top, assets) {
   const barMid = top + h - 18;
   const badge = isCaptain ? 22 : 0;
   const badgeGap = isCaptain ? 6 : 0;
-  setFont(ctx, 800, 17, C.font);
-  const name = fit(ctx, pitchName(player.name), w - 16 - badge - badgeGap);
+  const name = fitFont(ctx, player.name, w - 16 - badge - badgeGap, { weight: 800, size: 17, minSize: 13, family: C.font });
   const nameW = ctx.measureText(name).width;
+  const nameFont = ctx.font;
   const start = cx - (badge + badgeGap + nameW) / 2;
   if (isCaptain) {
     ctx.beginPath();
@@ -233,7 +242,7 @@ function drawCard(ctx, player, cx, top, assets) {
     ctx.fillStyle = C.accent;
     ctx.textAlign = 'center';
     ctx.fillText(player.multiplier > 2 ? '3×' : 'C', start + badge / 2, middleBaseline(ctx, barMid));
-    setFont(ctx, 800, 17, C.font);
+    ctx.font = nameFont;
   }
   ctx.fillStyle = isCaptain ? C.ink : C.text1;
   ctx.textAlign = 'left';
@@ -308,9 +317,9 @@ function drawBench(ctx, rows, assets, label, counts) {
     ctx.fillStyle = C.text1;
     ctx.textAlign = 'right';
     ctx.fillText(pts, bx + bw - 14, middleBaseline(ctx, mid));
-    setFont(ctx, 700, 18, C.font);
+    const name = fitFont(ctx, player.name, bw - 86 - pw - 24, { weight: 700, size: 18, minSize: 12, family: C.font });
     ctx.textAlign = 'left';
-    ctx.fillText(fit(ctx, pitchName(player.name), bw - 86 - pw - 24), bx + 86, middleBaseline(ctx, mid));
+    ctx.fillText(name, bx + 86, middleBaseline(ctx, mid));
     ctx.restore();
   });
 }

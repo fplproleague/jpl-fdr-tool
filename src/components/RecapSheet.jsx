@@ -5,8 +5,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Share2 } from 'lucide-react';
 import Sheet from './Sheet';
 import Button from '../ui/Button';
-import { drawRecap, pitchName, recapLabels } from '../recapImage';
-import { findTeamRow, loadMyRankTeam } from '../myRankTeam';
+import { drawRecap, recapLabels } from '../recapImage';
+import { loadMyRankTeam } from '../myRankTeam';
+import { loadOfficial } from '../recapOfficial';
 import './RecapSheet.css';
 
 const LOCALES = { nl: 'nl-BE', fr: 'fr-BE', en: 'en-GB' };
@@ -14,26 +15,6 @@ const LOCALES = { nl: 'nl-BE', fr: 'fr-BE', en: 'en-GB' };
 const getStorage = () => {
   try { return typeof window !== 'undefined' ? window.localStorage : null; } catch { return null; }
 };
-
-async function fetchRankings(params) {
-  const response = await fetch(`/api/rankings?${new URLSearchParams(params)}`);
-  const body = await response.json().catch(() => null);
-  if (!response.ok || !Array.isArray(body?.rows)) throw new Error(body?.error || `HTTP ${response.status}`);
-  return body;
-}
-
-// Officiële score en rang van het gevolgde team: { points, gwRank, overallRank } of null.
-// latest = de bekeken speeldag is de laatst gespeelde: enkel dan klopt de algemene rang van nu.
-async function loadOfficial(team, gw, latest) {
-  const week = await findTeamRow(page => fetchRankings({ type: 'week', weekId: gw, name: team.naam, page }), team.teamId);
-  if (!week) return null;
-  let overallRank = null;
-  if (latest) {
-    const general = await findTeamRow(page => fetchRankings({ type: 'general', name: team.naam, page }), team.teamId).catch(() => null);
-    overallRank = general?.rank ?? null;
-  }
-  return { points: week.points, gwRank: week.rank, overallRank };
-}
 
 export default function RecapSheet({ t, language = 'nl', recap, latest = false, onClose }) {
   const canvasRef = useRef(null);
@@ -55,7 +36,7 @@ export default function RecapSheet({ t, language = 'nl', recap, latest = false, 
 
   const data = official.data;
   const captainText = recap.captain
-    ? `${pitchName(recap.captain.name)}${recap.viceTookOver ? ` (${t('recap.vice')})` : ''} · ${recap.captainPoints}`
+    ? `${recap.captain.name}${recap.viceTookOver ? ` (${t('recap.vice')})` : ''} · ${recap.captainPoints}`
     : null;
   const labels = useMemo(() => recapLabels({ t, recap, official: data, number }), [t, recap, data, number]);
 
@@ -131,7 +112,7 @@ export default function RecapSheet({ t, language = 'nl', recap, latest = false, 
         {captainText && <li>{t('recap.fact.captain', { text: captainText })}</li>}
         {recap.subs.length > 0 && (
           <li>{t('recap.fact.subs', {
-            subs: recap.subs.map(s => `${pitchName(recap.rows[s.in].name)} ↔ ${pitchName(recap.rows[s.out].name)}`).join(', '),
+            subs: recap.subs.map(s => `${recap.rows[s.in].name} ↔ ${recap.rows[s.out].name}`).join(', '),
           })}</li>
         )}
       </ul>
