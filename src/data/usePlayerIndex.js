@@ -27,7 +27,7 @@ function lastToken(normalized) {
   return parts[parts.length - 1] ?? normalized;
 }
 
-function buildIndex(data) {
+export function buildIndex(data) {
   const byId = new Map();
   const byClub = new Map();
   for (const p of data?.players ?? []) {
