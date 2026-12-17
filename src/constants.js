@@ -238,19 +238,19 @@ export const POSSIBLY_POSTPONED_REASONS = {
 export const DEFAULT_RATINGS = {
   LOM: 2, KOR: 1, BEV: 1,
   ZWA: 2, OHL: 2, CER: 2, LLV: 1,
-  STA: 3, KVM: 2, WES: 3, CHA: 4, ANT: 2, STV: 3,
+  STA: 3, KVM: 2, WES: 2, CHA: 3, ANT: 2, STV: 3,
   GNK: 4, AND: 4, GNT: 4,
   USG: 5, CLU: 5,
 };
 
-// De standaard die live stond vóór de laatste aanpassing (vóór november 2026: ZWA 3, CHA 3). Enkel
+// De standaard die live stond vóór november 2026 (ZWA 3, CHA 3, WES 3). Enkel
 // gebruikt bij de eenmalige migratie van de oude ratings-opslag (src/fdrRatings.js): wie een club
 // bewaarde met de toen geldende standaard, paste die club niet zelf aan en krijgt nu de nieuwe waarde.
 // Pas je DEFAULT_RATINGS later opnieuw aan, dan hoeft hier niets te veranderen: de nieuwe opslag
 // bewaart enkel nog echte afwijkingen.
 export const PREVIOUS_DEFAULT_RATINGS = {
   ...DEFAULT_RATINGS,
-  ZWA: 3, CHA: 3,
+  ZWA: 3, CHA: 3, WES: 3,
 };
 
 // Thuisvoordeel staat standaard overal uit — per team aan/uit-schakelbaar, los van de sterkte-rating zelf.
