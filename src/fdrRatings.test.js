@@ -19,7 +19,7 @@ function memoryStorage(initial = {}) {
 }
 
 // Een echte v1-waarde zoals de oude site die wegschreef: alle 18 clubs, met de toen geldende
-// standaard (ZWA 3, CHA 3) en één eigen aanpassing (Club Brugge op 4).
+// standaard (ZWA 3, CHA 3, WES 3) en één eigen aanpassing (Club Brugge op 4).
 const V1_EXAMPLE = { ...PREVIOUS_DEFAULT_RATINGS, CLU: 4 };
 
 describe('migrateRatingsV1', () => {
@@ -30,7 +30,7 @@ describe('migrateRatingsV1', () => {
   it('een club op de oude standaard volgt de nieuwe standaard', () => {
     const migrated = migrateRatingsV1(V1_EXAMPLE, DEFAULT_RATINGS, PREVIOUS_DEFAULT_RATINGS);
     const effective = applyOverrides(DEFAULT_RATINGS, migrated);
-    expect(effective.CHA).toBe(4);
+    expect(effective.WES).toBe(2);
     expect(effective.ZWA).toBe(2);
   });
 
