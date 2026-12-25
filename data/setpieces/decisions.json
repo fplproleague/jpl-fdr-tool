@@ -1,1 +1,4 @@
-{}
+{
+  "STA": { "penalties": { "regular": "Eckert" } },
+  "ANT": { "penalties": { "regular": "Frey" } }
+}
