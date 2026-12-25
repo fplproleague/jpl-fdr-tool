@@ -12,12 +12,12 @@
 // vervanging i.p.v. een aanvulling: een eerdere aanvul-aanpak liet oude en nieuwe entries voor dezelfde
 // club naast elkaar in de array staan, wat zowel een kapotte JSON-naad als een stille "oude opstelling
 // getoond als actueel"-bug opleverde (zie de commit-geschiedenis). Alle 18 clubs
-// aangeleverd 18 december 2026 (GW15).
+// aangeleverd 25 december 2026 (GW16).
 export const PREDICTED_LINEUPS = [
   {
-    "id": "74ebf337-bbf5-4005-81dc-274a8293ac33",
+    "id": "72a591de-7ea1-453e-9783-ae55104fe782",
     "clubCode": "AND",
-    "opponentCode": "STA",
+    "opponentCode": "STV",
     "formationKey": "4-4-2",
     "slots": [
       {
@@ -86,11 +86,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 16,
         "yPercent": 46,
-        "playerName": "Onia Seke",
+        "playerName": "Winkler",
         "playerTeamCode": "AND",
         "playerPosition": "MID",
-        "playerPrice": 5.5,
-        "safety": "orange"
+        "playerPrice": 6.5,
+        "safety": "green"
       },
       {
         "positionId": "LCM",
@@ -102,7 +102,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "AND",
         "playerPosition": "MID",
         "playerPrice": 6.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RCM",
@@ -126,7 +126,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "AND",
         "playerPosition": "MID",
         "playerPrice": 6,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "LST",
@@ -155,14 +155,14 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "4109b18c-486d-47be-aebb-63da1c35c630",
+    "id": "bc8e86a5-13bf-442b-bafa-1d0f1f44ce37",
     "clubCode": "ANT",
-    "opponentCode": "OHL",
-    "formationKey": "3-4-3",
+    "opponentCode": "GNT",
+    "formationKey": "4-4-2",
     "slots": [
       {
         "positionId": "GK",
@@ -177,28 +177,28 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
+        "positionId": "LB",
+        "role": "LB",
+        "broadPosition": "DEF",
+        "xPercent": 16,
+        "yPercent": 71,
+        "playerName": "Ibrahim",
+        "playerTeamCode": "ANT",
+        "playerPosition": "DEF",
+        "playerPrice": 4,
+        "safety": "green"
+      },
+      {
         "positionId": "LCB",
         "role": "LCB",
         "broadPosition": "DEF",
         "xPercent": 36,
         "yPercent": 74,
-        "playerName": "Ibrahim",
-        "playerTeamCode": "ANT",
-        "playerPosition": "DEF",
-        "playerPrice": 4,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "CCB",
-        "role": "CCB",
-        "broadPosition": "DEF",
-        "xPercent": 50,
-        "yPercent": 76,
         "playerName": "Cortes",
         "playerTeamCode": "ANT",
         "playerPosition": "DEF",
         "playerPrice": 6,
-        "safety": "red"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RCB",
@@ -213,22 +213,46 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
+        "positionId": "RB",
+        "role": "RB",
+        "broadPosition": "DEF",
+        "xPercent": 84,
+        "yPercent": 71,
+        "playerName": "Renders",
+        "playerTeamCode": "ANT",
+        "playerPosition": "DEF",
+        "playerPrice": 5,
+        "safety": "darkgreen"
+      },
+      {
         "positionId": "LM",
         "role": "LM",
         "broadPosition": "MID",
         "xPercent": 16,
         "yPercent": 46,
-        "playerName": "Scott",
+        "playerName": "Salah",
         "playerTeamCode": "ANT",
         "playerPosition": "MID",
-        "playerPrice": 6.5,
-        "safety": "orange"
+        "playerPrice": 6,
+        "safety": "darkgreen"
       },
       {
         "positionId": "LCM",
         "role": "LCM",
         "broadPosition": "MID",
         "xPercent": 33,
+        "yPercent": 46,
+        "playerName": "Dierckx",
+        "playerTeamCode": "ANT",
+        "playerPosition": "MID",
+        "playerPrice": 5,
+        "safety": "red"
+      },
+      {
+        "positionId": "RCM",
+        "role": "RCM",
+        "broadPosition": "MID",
+        "xPercent": 67,
         "yPercent": 46,
         "playerName": "Deuff",
         "playerTeamCode": "ANT",
@@ -237,75 +261,51 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
-        "positionId": "RCM",
-        "role": "RCM",
-        "broadPosition": "MID",
-        "xPercent": 67,
-        "yPercent": 46,
-        "playerName": "Vermeeren",
-        "playerTeamCode": "ANT",
-        "playerPosition": "MID",
-        "playerPrice": 8,
-        "safety": "darkgreen"
-      },
-      {
         "positionId": "RM",
         "role": "RM",
         "broadPosition": "MID",
         "xPercent": 84,
         "yPercent": 46,
-        "playerName": "Renders",
-        "playerTeamCode": "ANT",
-        "playerPosition": "DEF",
-        "playerPrice": 5,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "LW",
-        "role": "LW",
-        "broadPosition": "FWD",
-        "xPercent": 16,
-        "yPercent": 21,
-        "playerName": "Salah",
-        "playerTeamCode": "ANT",
-        "playerPosition": "MID",
-        "playerPrice": 6,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "ST",
-        "role": "ST",
-        "broadPosition": "FWD",
-        "xPercent": 50,
-        "yPercent": 10,
-        "playerName": "Frey",
-        "playerTeamCode": "ANT",
-        "playerPosition": "FWD",
-        "playerPrice": 6.5,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "RW",
-        "role": "RW",
-        "broadPosition": "FWD",
-        "xPercent": 84,
-        "yPercent": 21,
         "playerName": "Mejia",
         "playerTeamCode": "ANT",
         "playerPosition": "MID",
         "playerPrice": 4,
         "safety": "red"
+      },
+      {
+        "positionId": "LST",
+        "role": "LST",
+        "broadPosition": "FWD",
+        "xPercent": 28,
+        "yPercent": 15,
+        "playerName": "Narh",
+        "playerTeamCode": "ANT",
+        "playerPosition": "FWD",
+        "playerPrice": 4,
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "RST",
+        "role": "RST",
+        "broadPosition": "FWD",
+        "xPercent": 72,
+        "yPercent": 15,
+        "playerName": "Porozo",
+        "playerTeamCode": "ANT",
+        "playerPosition": "FWD",
+        "playerPrice": 5,
+        "safety": "orange"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "bf3df5db-21ab-44e0-a332-b58e40253779",
+    "id": "ff4fd8b1-844b-41ed-b2c8-4fc5f38541e1",
     "clubCode": "BEV",
-    "opponentCode": "KVM",
+    "opponentCode": "LLV",
     "formationKey": "4-3-3",
     "slots": [
       {
@@ -342,7 +342,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "BEV",
         "playerPosition": "DEF",
         "playerPrice": 4.5,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "RCB",
@@ -354,7 +354,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "BEV",
         "playerPosition": "DEF",
         "playerPrice": 4.5,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "RB",
@@ -374,10 +374,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 33,
         "yPercent": 46,
-        "playerName": "Bruls",
+        "playerName": "Verschueren",
         "playerTeamCode": "BEV",
         "playerPosition": "MID",
-        "playerPrice": 6.5,
+        "playerPrice": 5.5,
         "safety": "darkgreen"
       },
       {
@@ -398,11 +398,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 67,
         "yPercent": 46,
-        "playerName": "Verschueren",
+        "playerName": "Bruls",
         "playerTeamCode": "BEV",
         "playerPosition": "MID",
-        "playerPrice": 5.5,
-        "safety": "darkgreen"
+        "playerPrice": 6.5,
+        "safety": "green"
       },
       {
         "positionId": "LW",
@@ -438,18 +438,18 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "BEV",
         "playerPosition": "MID",
         "playerPrice": 5,
-        "safety": "darkgreen"
+        "safety": "orange"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "32550ad9-d04d-4c77-9c4e-bf376963540d",
+    "id": "9dc42ae6-7000-4049-b9e6-3da1f63764dc",
     "clubCode": "CER",
-    "opponentCode": "ZWA",
+    "opponentCode": "KOR",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -486,7 +486,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "CER",
         "playerPosition": "DEF",
         "playerPrice": 4,
-        "safety": "orange"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RCB",
@@ -494,11 +494,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 64,
         "yPercent": 74,
-        "playerName": "Lincoln",
+        "playerName": "Kakou",
         "playerTeamCode": "CER",
         "playerPosition": "DEF",
-        "playerPrice": 4.5,
-        "safety": "darkgreen"
+        "playerPrice": 5.5,
+        "safety": "orange"
       },
       {
         "positionId": "RB",
@@ -534,7 +534,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "CER",
         "playerPosition": "MID",
         "playerPrice": 7,
-        "safety": "orange"
+        "safety": "darkgreen"
       },
       {
         "positionId": "LAM",
@@ -546,7 +546,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "CER",
         "playerPosition": "FWD",
         "playerPrice": 7,
-        "safety": "orange"
+        "safety": "red"
       },
       {
         "positionId": "CAM",
@@ -554,11 +554,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 50,
         "yPercent": 30,
-        "playerName": "Erick",
+        "playerName": "Ouattara",
         "playerTeamCode": "CER",
-        "playerPosition": "MID",
+        "playerPosition": "FWD",
         "playerPrice": 6,
-        "safety": "red"
+        "safety": "orange"
       },
       {
         "positionId": "RAM",
@@ -587,13 +587,13 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "b6ea8e74-5369-4e08-9d87-70f28b719304",
+    "id": "9c3ed9f4-493d-43c2-9d10-bdd961b0fc46",
     "clubCode": "CHA",
-    "opponentCode": "GNK",
+    "opponentCode": "CLU",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -614,11 +614,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 16,
         "yPercent": 71,
-        "playerName": "Nzita",
+        "playerName": "Rowe",
         "playerTeamCode": "CHA",
         "playerPosition": "DEF",
-        "playerPrice": 5.5,
-        "safety": "orange"
+        "playerPrice": 4.5,
+        "safety": "green"
       },
       {
         "positionId": "LCB",
@@ -662,9 +662,9 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 28,
         "yPercent": 57,
-        "playerName": "Boukamir A.",
+        "playerName": "Khalifi",
         "playerTeamCode": "CHA",
-        "playerPosition": "DEF",
+        "playerPosition": "MID",
         "playerPrice": 4.5,
         "safety": "darkgreen"
       },
@@ -674,11 +674,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 72,
         "yPercent": 57,
-        "playerName": "Khalifi",
+        "playerName": "Boukamir A.",
         "playerTeamCode": "CHA",
-        "playerPosition": "MID",
+        "playerPosition": "DEF",
         "playerPrice": 4.5,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "LAM",
@@ -714,7 +714,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "CHA",
         "playerPosition": "MID",
         "playerPrice": 7,
-        "safety": "darkgreen"
+        "safety": "orange"
       },
       {
         "positionId": "ST",
@@ -731,13 +731,13 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "1140af67-2a00-4426-8806-cc15951ec0cf",
+    "id": "9a021628-3c7f-4168-8f00-277c4a93476c",
     "clubCode": "CLU",
-    "opponentCode": "USG",
+    "opponentCode": "CHA",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -822,7 +822,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "CLU",
         "playerPosition": "MID",
         "playerPrice": 7,
-        "safety": "darkgreen"
+        "safety": "orange"
       },
       {
         "positionId": "LAM",
@@ -830,10 +830,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 28,
         "yPercent": 33,
-        "playerName": "Lemarechal",
+        "playerName": "Virgili",
         "playerTeamCode": "CLU",
         "playerPosition": "MID",
-        "playerPrice": 6.5,
+        "playerPrice": 5.5,
         "safety": "orange"
       },
       {
@@ -875,14 +875,14 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "c2c4cb5f-628e-4f3f-b7c2-410886193c55",
+    "id": "ae9c7a74-33ef-4b78-bb20-a58bfc43904f",
     "clubCode": "GNK",
-    "opponentCode": "CHA",
-    "formationKey": "3-4-3",
+    "opponentCode": "LOM",
+    "formationKey": "4-2-3-1",
     "slots": [
       {
         "positionId": "GK",
@@ -894,7 +894,19 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "GNK",
         "playerPosition": "GK",
         "playerPrice": 6,
-        "safety": "green"
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "LB",
+        "role": "LB",
+        "broadPosition": "DEF",
+        "xPercent": 16,
+        "yPercent": 71,
+        "playerName": "Kayembe",
+        "playerTeamCode": "GNK",
+        "playerPosition": "DEF",
+        "playerPrice": 7,
+        "safety": "orange"
       },
       {
         "positionId": "LCB",
@@ -906,18 +918,6 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "GNK",
         "playerPosition": "DEF",
         "playerPrice": 5,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "CCB",
-        "role": "CCB",
-        "broadPosition": "DEF",
-        "xPercent": 50,
-        "yPercent": 76,
-        "playerName": "Ravych",
-        "playerTeamCode": "GNK",
-        "playerPosition": "DEF",
-        "playerPrice": 6.5,
         "safety": "darkgreen"
       },
       {
@@ -933,47 +933,11 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
-        "positionId": "LM",
-        "role": "LM",
-        "broadPosition": "MID",
-        "xPercent": 16,
-        "yPercent": 46,
-        "playerName": "Adedeji-Sternberg",
-        "playerTeamCode": "GNK",
-        "playerPosition": "MID",
-        "playerPrice": 7.5,
-        "safety": "orange"
-      },
-      {
-        "positionId": "LCM",
-        "role": "LCM",
-        "broadPosition": "MID",
-        "xPercent": 33,
-        "yPercent": 46,
-        "playerName": "Heynen",
-        "playerTeamCode": "GNK",
-        "playerPosition": "MID",
-        "playerPrice": 8.5,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "RCM",
-        "role": "RCM",
-        "broadPosition": "MID",
-        "xPercent": 67,
-        "yPercent": 46,
-        "playerName": "Tahirovic",
-        "playerTeamCode": "GNK",
-        "playerPosition": "MID",
-        "playerPrice": 6,
-        "safety": "green"
-      },
-      {
-        "positionId": "RM",
-        "role": "RM",
-        "broadPosition": "MID",
+        "positionId": "RB",
+        "role": "RB",
+        "broadPosition": "DEF",
         "xPercent": 84,
-        "yPercent": 46,
+        "yPercent": 71,
         "playerName": "Amaro",
         "playerTeamCode": "GNK",
         "playerPosition": "DEF",
@@ -981,16 +945,64 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
-        "positionId": "LW",
-        "role": "LW",
-        "broadPosition": "FWD",
-        "xPercent": 16,
-        "yPercent": 21,
+        "positionId": "LDM",
+        "role": "LDM",
+        "broadPosition": "MID",
+        "xPercent": 28,
+        "yPercent": 57,
+        "playerName": "Tahirovic",
+        "playerTeamCode": "GNK",
+        "playerPosition": "MID",
+        "playerPrice": 6,
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "RDM",
+        "role": "RDM",
+        "broadPosition": "MID",
+        "xPercent": 72,
+        "yPercent": 57,
+        "playerName": "Heynen",
+        "playerTeamCode": "GNK",
+        "playerPosition": "MID",
+        "playerPrice": 8.5,
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "LAM",
+        "role": "LAM",
+        "broadPosition": "MID",
+        "xPercent": 28,
+        "yPercent": 33,
+        "playerName": "Adedeji-Sternberg",
+        "playerTeamCode": "GNK",
+        "playerPosition": "MID",
+        "playerPrice": 7.5,
+        "safety": "green"
+      },
+      {
+        "positionId": "CAM",
+        "role": "CAM",
+        "broadPosition": "MID",
+        "xPercent": 50,
+        "yPercent": 30,
         "playerName": "Heymans",
         "playerTeamCode": "GNK",
         "playerPosition": "MID",
         "playerPrice": 8.5,
-        "safety": "orange"
+        "safety": "green"
+      },
+      {
+        "positionId": "RAM",
+        "role": "RAM",
+        "broadPosition": "MID",
+        "xPercent": 72,
+        "yPercent": 33,
+        "playerName": "Ito",
+        "playerTeamCode": "GNK",
+        "playerPosition": "MID",
+        "playerPrice": 7.5,
+        "safety": "darkgreen"
       },
       {
         "positionId": "ST",
@@ -998,34 +1010,22 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "FWD",
         "xPercent": 50,
         "yPercent": 10,
-        "playerName": "Durosinmi",
+        "playerName": "Bibout",
         "playerTeamCode": "GNK",
         "playerPosition": "FWD",
-        "playerPrice": 6.5,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "RW",
-        "role": "RW",
-        "broadPosition": "FWD",
-        "xPercent": 84,
-        "yPercent": 21,
-        "playerName": "Ito",
-        "playerTeamCode": "GNK",
-        "playerPosition": "MID",
-        "playerPrice": 7.5,
-        "safety": "darkgreen"
+        "playerPrice": 6,
+        "safety": "orange"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "4ddd64a9-9b01-4327-8a94-e15fd4e3cd51",
+    "id": "695c74ed-55ae-40e4-b150-c7a2189ad9c5",
     "clubCode": "GNT",
-    "opponentCode": "WES",
+    "opponentCode": "ANT",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -1058,11 +1058,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 36,
         "yPercent": 74,
-        "playerName": "Paskotsi",
+        "playerName": "Van der Heyden",
         "playerTeamCode": "GNT",
         "playerPosition": "DEF",
         "playerPrice": 5.5,
-        "safety": "darkgreen"
+        "safety": "red"
       },
       {
         "positionId": "RCB",
@@ -1070,10 +1070,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 64,
         "yPercent": 74,
-        "playerName": "Volckaert",
+        "playerName": "Paskotsi",
         "playerTeamCode": "GNT",
         "playerPosition": "DEF",
-        "playerPrice": 5,
+        "playerPrice": 5.5,
         "safety": "darkgreen"
       },
       {
@@ -1098,7 +1098,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "GNT",
         "playerPosition": "MID",
         "playerPrice": 6.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RDM",
@@ -1110,7 +1110,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "GNT",
         "playerPosition": "MID",
         "playerPrice": 7,
-        "safety": "orange"
+        "safety": "darkgreen"
       },
       {
         "positionId": "LAM",
@@ -1122,7 +1122,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "GNT",
         "playerPosition": "MID",
         "playerPrice": 6.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "CAM",
@@ -1134,7 +1134,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "GNT",
         "playerPosition": "MID",
         "playerPrice": 5.5,
-        "safety": "red"
+        "safety": "orange"
       },
       {
         "positionId": "RAM",
@@ -1142,11 +1142,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 72,
         "yPercent": 33,
-        "playerName": "Goore",
+        "playerName": "Seck",
         "playerTeamCode": "GNT",
         "playerPosition": "FWD",
-        "playerPrice": 6.5,
-        "safety": "green"
+        "playerPrice": 4.5,
+        "safety": "red"
       },
       {
         "positionId": "ST",
@@ -1154,22 +1154,22 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "FWD",
         "xPercent": 50,
         "yPercent": 10,
-        "playerName": "Cisse",
+        "playerName": "Vergara",
         "playerTeamCode": "GNT",
         "playerPosition": "FWD",
         "playerPrice": 5.5,
-        "safety": "green"
+        "safety": "red"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "e6c1759b-d835-4cb1-80dc-4c62f6d923ac",
+    "id": "455975d9-7a57-482a-b077-88618e667546",
     "clubCode": "KOR",
-    "opponentCode": "STV",
+    "opponentCode": "CER",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -1182,7 +1182,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "KOR",
         "playerPosition": "GK",
         "playerPrice": 6,
-        "safety": "orange"
+        "safety": "darkgreen"
       },
       {
         "positionId": "LB",
@@ -1194,7 +1194,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "KOR",
         "playerPosition": "DEF",
         "playerPrice": 5,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "LCB",
@@ -1226,11 +1226,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 84,
         "yPercent": 71,
-        "playerName": "Fofana",
+        "playerName": "Kohon",
         "playerTeamCode": "KOR",
         "playerPosition": "DEF",
-        "playerPrice": 4,
-        "safety": "orange"
+        "playerPrice": 4.5,
+        "safety": "green"
       },
       {
         "positionId": "LDM",
@@ -1266,7 +1266,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "KOR",
         "playerPosition": "MID",
         "playerPrice": 5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "CAM",
@@ -1286,11 +1286,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 72,
         "yPercent": 33,
-        "playerName": "Ambrose",
+        "playerName": "Campbell",
         "playerTeamCode": "KOR",
-        "playerPosition": "FWD",
-        "playerPrice": 7,
-        "safety": "green"
+        "playerPosition": "MID",
+        "playerPrice": 6,
+        "safety": "red"
       },
       {
         "positionId": "ST",
@@ -1302,19 +1302,19 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "KOR",
         "playerPosition": "FWD",
         "playerPrice": 5.5,
-        "safety": "darkgreen"
+        "safety": "green"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "27239047-dcdb-4c99-82c5-5935ba56c842",
+    "id": "fa9eb85b-1819-4e5a-8c1f-b75aa28bace4",
     "clubCode": "KVM",
-    "opponentCode": "BEV",
-    "formationKey": "3-5-2",
+    "opponentCode": "ZWA",
+    "formationKey": "4-2-3-1",
     "slots": [
       {
         "positionId": "GK",
@@ -1326,7 +1326,19 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "KVM",
         "playerPosition": "GK",
         "playerPrice": 5,
-        "safety": "orange"
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "LB",
+        "role": "LB",
+        "broadPosition": "DEF",
+        "xPercent": 16,
+        "yPercent": 71,
+        "playerName": "Marsa",
+        "playerTeamCode": "KVM",
+        "playerPosition": "DEF",
+        "playerPrice": 5.5,
+        "safety": "darkgreen"
       },
       {
         "positionId": "LCB",
@@ -1334,23 +1346,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 36,
         "yPercent": 74,
-        "playerName": "Marsa",
+        "playerName": "Diouf",
         "playerTeamCode": "KVM",
         "playerPosition": "DEF",
-        "playerPrice": 5.5,
+        "playerPrice": 4.5,
         "safety": "green"
-      },
-      {
-        "positionId": "CCB",
-        "role": "CCB",
-        "broadPosition": "DEF",
-        "xPercent": 50,
-        "yPercent": 76,
-        "playerName": "Eerdhuijzen",
-        "playerTeamCode": "KVM",
-        "playerPosition": "DEF",
-        "playerPrice": 5,
-        "safety": "darkgreen"
       },
       {
         "positionId": "RCB",
@@ -1362,14 +1362,14 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "KVM",
         "playerPosition": "DEF",
         "playerPrice": 5,
-        "safety": "orange"
+        "safety": "green"
       },
       {
-        "positionId": "LWB",
-        "role": "LWB",
+        "positionId": "RB",
+        "role": "RB",
         "broadPosition": "DEF",
-        "xPercent": 16,
-        "yPercent": 61,
+        "xPercent": 84,
+        "yPercent": 71,
         "playerName": "Koudou",
         "playerTeamCode": "KVM",
         "playerPosition": "DEF",
@@ -1377,35 +1377,11 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
-        "positionId": "LCM",
-        "role": "LCM",
+        "positionId": "LDM",
+        "role": "LDM",
         "broadPosition": "MID",
-        "xPercent": 33,
-        "yPercent": 46,
-        "playerName": "Salifou",
-        "playerTeamCode": "KVM",
-        "playerPosition": "MID",
-        "playerPrice": 5,
-        "safety": "red"
-      },
-      {
-        "positionId": "CM",
-        "role": "CM",
-        "broadPosition": "MID",
-        "xPercent": 50,
-        "yPercent": 46,
-        "playerName": "Van Brederode",
-        "playerTeamCode": "KVM",
-        "playerPosition": "FWD",
-        "playerPrice": 7,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "RCM",
-        "role": "RCM",
-        "broadPosition": "MID",
-        "xPercent": 67,
-        "yPercent": 46,
+        "xPercent": 28,
+        "yPercent": 57,
         "playerName": "Hammar",
         "playerTeamCode": "KVM",
         "playerPosition": "MID",
@@ -1413,35 +1389,59 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
-        "positionId": "RWB",
-        "role": "RWB",
-        "broadPosition": "DEF",
-        "xPercent": 84,
-        "yPercent": 61,
-        "playerName": "Michez",
+        "positionId": "RDM",
+        "role": "RDM",
+        "broadPosition": "MID",
+        "xPercent": 72,
+        "yPercent": 57,
+        "playerName": "Praet",
         "playerTeamCode": "KVM",
         "playerPosition": "MID",
-        "playerPrice": 5,
+        "playerPrice": 7,
         "safety": "green"
       },
       {
-        "positionId": "LST",
-        "role": "LST",
-        "broadPosition": "FWD",
+        "positionId": "LAM",
+        "role": "LAM",
+        "broadPosition": "MID",
         "xPercent": 28,
-        "yPercent": 15,
+        "yPercent": 33,
         "playerName": "Van Meirvenne",
         "playerTeamCode": "KVM",
         "playerPosition": "MID",
         "playerPrice": 5,
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "CAM",
+        "role": "CAM",
+        "broadPosition": "MID",
+        "xPercent": 50,
+        "yPercent": 30,
+        "playerName": "Van Brederode",
+        "playerTeamCode": "KVM",
+        "playerPosition": "FWD",
+        "playerPrice": 7,
         "safety": "orange"
       },
       {
-        "positionId": "RST",
-        "role": "RST",
-        "broadPosition": "FWD",
+        "positionId": "RAM",
+        "role": "RAM",
+        "broadPosition": "MID",
         "xPercent": 72,
-        "yPercent": 15,
+        "yPercent": 33,
+        "playerName": "Michez",
+        "playerTeamCode": "KVM",
+        "playerPosition": "MID",
+        "playerPrice": 5,
+        "safety": "darkgreen"
+      },
+      {
+        "positionId": "ST",
+        "role": "ST",
+        "broadPosition": "FWD",
+        "xPercent": 50,
+        "yPercent": 10,
         "playerName": "Lohunanu-Mbasi",
         "playerTeamCode": "KVM",
         "playerPosition": "FWD",
@@ -1451,13 +1451,13 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "e98f0b57-80be-4fbc-a9dc-071a23fffc2a",
+    "id": "69307a5b-e09e-488c-84ff-2a5cf84a9351",
     "clubCode": "LLV",
-    "opponentCode": "LOM",
+    "opponentCode": "BEV",
     "formationKey": "3-5-2",
     "slots": [
       {
@@ -1482,7 +1482,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "LLV",
         "playerPosition": "DEF",
         "playerPrice": 5.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "CCB",
@@ -1514,11 +1514,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 16,
         "yPercent": 61,
-        "playerName": "Gillot",
+        "playerName": "Lutonda",
         "playerTeamCode": "LLV",
         "playerPosition": "DEF",
-        "playerPrice": 4.5,
-        "safety": "darkgreen"
+        "playerPrice": 5,
+        "safety": "red"
       },
       {
         "positionId": "LCM",
@@ -1530,7 +1530,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "LLV",
         "playerPosition": "MID",
         "playerPrice": 5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "CM",
@@ -1586,22 +1586,22 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "FWD",
         "xPercent": 72,
         "yPercent": 15,
-        "playerName": "Rousseau",
+        "playerName": "Filet",
         "playerTeamCode": "LLV",
-        "playerPosition": "MID",
-        "playerPrice": 6,
-        "safety": "green"
+        "playerPosition": "FWD",
+        "playerPrice": 5.5,
+        "safety": "red"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "3bf97720-01c4-491b-a1d9-f70a9cfbfbda",
+    "id": "3c49deda-58a5-4b43-b124-aeb64141cdbe",
     "clubCode": "LOM",
-    "opponentCode": "LLV",
+    "opponentCode": "GNK",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -1622,10 +1622,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 16,
         "yPercent": 71,
-        "playerName": "Adewoye",
+        "playerName": "Gooijer",
         "playerTeamCode": "LOM",
         "playerPosition": "DEF",
-        "playerPrice": 4.5,
+        "playerPrice": 5,
         "safety": "green"
       },
       {
@@ -1650,7 +1650,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "LOM",
         "playerPosition": "DEF",
         "playerPrice": 4.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RB",
@@ -1698,7 +1698,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "LOM",
         "playerPosition": "MID",
         "playerPrice": 4,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "CAM",
@@ -1718,11 +1718,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 72,
         "yPercent": 33,
-        "playerName": "Talvitie",
+        "playerName": "Reyners",
         "playerTeamCode": "LOM",
         "playerPosition": "MID",
-        "playerPrice": 4,
-        "safety": "green"
+        "playerPrice": 5.5,
+        "safety": "orange"
       },
       {
         "positionId": "ST",
@@ -1739,13 +1739,13 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "c9ef05b3-6cdd-49b2-b5b3-54624bfb24a0",
+    "id": "396ca74e-8be7-4cc6-9c6e-f53ed185498e",
     "clubCode": "OHL",
-    "opponentCode": "ANT",
+    "opponentCode": "WES",
     "formationKey": "3-4-3",
     "slots": [
       {
@@ -1778,11 +1778,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 50,
         "yPercent": 76,
-        "playerName": "Pletinckx",
+        "playerName": "Dussenne",
         "playerTeamCode": "OHL",
         "playerPosition": "DEF",
-        "playerPrice": 5.5,
-        "safety": "darkgreen"
+        "playerPrice": 5,
+        "safety": "orange"
       },
       {
         "positionId": "RCB",
@@ -1802,29 +1802,17 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 16,
         "yPercent": 46,
-        "playerName": "Ogiwara",
+        "playerName": "Opoku",
         "playerTeamCode": "OHL",
         "playerPosition": "DEF",
-        "playerPrice": 5,
-        "safety": "orange"
+        "playerPrice": 4.5,
+        "safety": "darkgreen"
       },
       {
         "positionId": "LCM",
         "role": "LCM",
         "broadPosition": "MID",
         "xPercent": 33,
-        "yPercent": 46,
-        "playerName": "Schrijvers",
-        "playerTeamCode": "OHL",
-        "playerPosition": "MID",
-        "playerPrice": 8,
-        "safety": "darkgreen"
-      },
-      {
-        "positionId": "RCM",
-        "role": "RCM",
-        "broadPosition": "MID",
-        "xPercent": 67,
         "yPercent": 46,
         "playerName": "George",
         "playerTeamCode": "OHL",
@@ -1833,16 +1821,28 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
+        "positionId": "RCM",
+        "role": "RCM",
+        "broadPosition": "MID",
+        "xPercent": 67,
+        "yPercent": 46,
+        "playerName": "Schrijvers",
+        "playerTeamCode": "OHL",
+        "playerPosition": "MID",
+        "playerPrice": 8,
+        "safety": "green"
+      },
+      {
         "positionId": "RM",
         "role": "RM",
         "broadPosition": "MID",
         "xPercent": 84,
         "yPercent": 46,
-        "playerName": "Opoku",
+        "playerName": "Gil",
         "playerTeamCode": "OHL",
         "playerPosition": "DEF",
-        "playerPrice": 4.5,
-        "safety": "darkgreen"
+        "playerPrice": 5.5,
+        "safety": "green"
       },
       {
         "positionId": "LW",
@@ -1850,10 +1850,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "FWD",
         "xPercent": 16,
         "yPercent": 21,
-        "playerName": "Balikwisha",
+        "playerName": "Addai",
         "playerTeamCode": "OHL",
         "playerPosition": "MID",
-        "playerPrice": 7,
+        "playerPrice": 5.5,
         "safety": "orange"
       },
       {
@@ -1874,22 +1874,22 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "FWD",
         "xPercent": 84,
         "yPercent": 21,
-        "playerName": "Addai",
+        "playerName": "Balikwisha",
         "playerTeamCode": "OHL",
         "playerPosition": "MID",
-        "playerPrice": 5.5,
+        "playerPrice": 7,
         "safety": "orange"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "7d775cc6-bfee-4f27-ae44-f42650a44b03",
+    "id": "eee57ce6-665c-46a2-a0cd-3c42c5d76859",
     "clubCode": "STA",
-    "opponentCode": "AND",
+    "opponentCode": "USG",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -1914,7 +1914,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STA",
         "playerPosition": "DEF",
         "playerPrice": 5,
-        "safety": "orange"
+        "safety": "green"
       },
       {
         "positionId": "LCB",
@@ -1926,7 +1926,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STA",
         "playerPosition": "DEF",
         "playerPrice": 6,
-        "safety": "orange"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RCB",
@@ -1938,7 +1938,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STA",
         "playerPosition": "MID",
         "playerPrice": 6.5,
-        "safety": "darkgreen"
+        "safety": "red"
       },
       {
         "positionId": "RB",
@@ -1958,10 +1958,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 28,
         "yPercent": 57,
-        "playerName": "Trouillet",
+        "playerName": "Fosso",
         "playerTeamCode": "STA",
         "playerPosition": "MID",
-        "playerPrice": 4.5,
+        "playerPrice": 5.5,
         "safety": "darkgreen"
       },
       {
@@ -1970,10 +1970,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 72,
         "yPercent": 57,
-        "playerName": "Fosso",
+        "playerName": "Trouillet",
         "playerTeamCode": "STA",
         "playerPosition": "MID",
-        "playerPrice": 5.5,
+        "playerPrice": 4.5,
         "safety": "darkgreen"
       },
       {
@@ -1998,7 +1998,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STA",
         "playerPosition": "MID",
         "playerPrice": 6,
-        "safety": "orange"
+        "safety": "red"
       },
       {
         "positionId": "RAM",
@@ -2010,7 +2010,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STA",
         "playerPosition": "FWD",
         "playerPrice": 5.5,
-        "safety": "orange"
+        "safety": "green"
       },
       {
         "positionId": "ST",
@@ -2018,22 +2018,22 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "FWD",
         "xPercent": 50,
         "yPercent": 10,
-        "playerName": "Zeqiri",
+        "playerName": "Nguene",
         "playerTeamCode": "STA",
         "playerPosition": "FWD",
-        "playerPrice": 6.5,
-        "safety": "orange"
+        "playerPrice": 5.5,
+        "safety": "red"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "5098dd7b-0813-4ff1-a450-466897fbd344",
+    "id": "5676532d-49f1-4f06-9b62-f2e12ef3df00",
     "clubCode": "STV",
-    "opponentCode": "KOR",
+    "opponentCode": "AND",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -2066,11 +2066,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 36,
         "yPercent": 74,
-        "playerName": "Taniguchi",
+        "playerName": "Musliu",
         "playerTeamCode": "STV",
         "playerPosition": "DEF",
         "playerPrice": 6,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "RCB",
@@ -2078,7 +2078,7 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 64,
         "yPercent": 74,
-        "playerName": "Takai",
+        "playerName": "Taniguchi",
         "playerTeamCode": "STV",
         "playerPosition": "DEF",
         "playerPrice": 6,
@@ -2106,7 +2106,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STV",
         "playerPosition": "MID",
         "playerPrice": 4.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RDM",
@@ -2154,7 +2154,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STV",
         "playerPosition": "MID",
         "playerPrice": 5.5,
-        "safety": "red"
+        "safety": "green"
       },
       {
         "positionId": "ST",
@@ -2166,18 +2166,18 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "STV",
         "playerPosition": "FWD",
         "playerPrice": 5.5,
-        "safety": "orange"
+        "safety": "darkgreen"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "ac9844e5-6f34-493a-a246-5ef925b1f7f2",
+    "id": "eaca23a6-9a74-48a5-a385-9737f2d0f597",
     "clubCode": "USG",
-    "opponentCode": "CLU",
+    "opponentCode": "STA",
     "formationKey": "3-5-2",
     "slots": [
       {
@@ -2202,7 +2202,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "USG",
         "playerPosition": "MID",
         "playerPrice": 5.5,
-        "safety": "red"
+        "safety": "green"
       },
       {
         "positionId": "CCB",
@@ -2246,11 +2246,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 33,
         "yPercent": 46,
-        "playerName": "Zorgane",
+        "playerName": "Van de Perre",
         "playerTeamCode": "USG",
         "playerPosition": "MID",
-        "playerPrice": 9.5,
-        "safety": "green"
+        "playerPrice": 7,
+        "safety": "darkgreen"
       },
       {
         "positionId": "CM",
@@ -2270,10 +2270,10 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 67,
         "yPercent": 46,
-        "playerName": "Van de Perre",
+        "playerName": "Zorgane",
         "playerTeamCode": "USG",
         "playerPosition": "MID",
-        "playerPrice": 7,
+        "playerPrice": 9.5,
         "safety": "darkgreen"
       },
       {
@@ -2298,7 +2298,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "USG",
         "playerPosition": "MID",
         "playerPrice": 7.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RST",
@@ -2310,18 +2310,18 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "USG",
         "playerPosition": "FWD",
         "playerPrice": 6.5,
-        "safety": "red"
+        "safety": "orange"
       }
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "b5b68ccd-d1b0-4f12-ad81-230447eaf600",
+    "id": "cb503ef9-3fdb-419b-a4a0-1ce92aea9bc4",
     "clubCode": "WES",
-    "opponentCode": "GNT",
+    "opponentCode": "OHL",
     "formationKey": "4-2-3-1",
     "slots": [
       {
@@ -2354,11 +2354,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "DEF",
         "xPercent": 36,
         "yPercent": 74,
-        "playerName": "Kimura",
+        "playerName": "Munz",
         "playerTeamCode": "WES",
         "playerPosition": "DEF",
-        "playerPrice": 5,
-        "safety": "darkgreen"
+        "playerPrice": 5.5,
+        "safety": "orange"
       },
       {
         "positionId": "RCB",
@@ -2382,25 +2382,13 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "WES",
         "playerPosition": "DEF",
         "playerPrice": 5,
-        "safety": "orange"
+        "safety": "green"
       },
       {
         "positionId": "LDM",
         "role": "LDM",
         "broadPosition": "MID",
         "xPercent": 28,
-        "yPercent": 57,
-        "playerName": "Sandra",
-        "playerTeamCode": "WES",
-        "playerPosition": "MID",
-        "playerPrice": 6,
-        "safety": "orange"
-      },
-      {
-        "positionId": "RDM",
-        "role": "RDM",
-        "broadPosition": "MID",
-        "xPercent": 72,
         "yPercent": 57,
         "playerName": "Haspolat",
         "playerTeamCode": "WES",
@@ -2409,16 +2397,28 @@ export const PREDICTED_LINEUPS = [
         "safety": "darkgreen"
       },
       {
+        "positionId": "RDM",
+        "role": "RDM",
+        "broadPosition": "MID",
+        "xPercent": 72,
+        "yPercent": 57,
+        "playerName": "Fofana",
+        "playerTeamCode": "WES",
+        "playerPosition": "MID",
+        "playerPrice": 5.5,
+        "safety": "green"
+      },
+      {
         "positionId": "LAM",
         "role": "LAM",
         "broadPosition": "MID",
         "xPercent": 28,
         "yPercent": 33,
-        "playerName": "Congreve",
+        "playerName": "Saito",
         "playerTeamCode": "WES",
         "playerPosition": "MID",
         "playerPrice": 5.5,
-        "safety": "red"
+        "safety": "darkgreen"
       },
       {
         "positionId": "CAM",
@@ -2430,7 +2430,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "WES",
         "playerPosition": "FWD",
         "playerPrice": 7,
-        "safety": "orange"
+        "safety": "green"
       },
       {
         "positionId": "RAM",
@@ -2438,11 +2438,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 72,
         "yPercent": 33,
-        "playerName": "Saito",
+        "playerName": "Congreve",
         "playerTeamCode": "WES",
         "playerPosition": "MID",
         "playerPrice": 5.5,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "ST",
@@ -2459,13 +2459,13 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   },
   {
-    "id": "2ea02462-d2ba-4473-8d03-a2d51146330f",
+    "id": "67212e9e-5dc4-4703-99d2-69bbe43f6709",
     "clubCode": "ZWA",
-    "opponentCode": "CER",
+    "opponentCode": "KVM",
     "formationKey": "4-4-2",
     "slots": [
       {
@@ -2490,7 +2490,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "ZWA",
         "playerPosition": "DEF",
         "playerPrice": 5,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "LCB",
@@ -2538,7 +2538,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "ZWA",
         "playerPosition": "MID",
         "playerPrice": 7,
-        "safety": "darkgreen"
+        "safety": "green"
       },
       {
         "positionId": "LCM",
@@ -2546,11 +2546,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 33,
         "yPercent": 46,
-        "playerName": "Claes",
+        "playerName": "Asare",
         "playerTeamCode": "ZWA",
         "playerPosition": "MID",
         "playerPrice": 5,
-        "safety": "darkgreen"
+        "safety": "red"
       },
       {
         "positionId": "RCM",
@@ -2558,11 +2558,11 @@ export const PREDICTED_LINEUPS = [
         "broadPosition": "MID",
         "xPercent": 67,
         "yPercent": 46,
-        "playerName": "Asare",
+        "playerName": "Claes",
         "playerTeamCode": "ZWA",
         "playerPosition": "MID",
         "playerPrice": 5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "RM",
@@ -2574,7 +2574,7 @@ export const PREDICTED_LINEUPS = [
         "playerTeamCode": "ZWA",
         "playerPosition": "MID",
         "playerPrice": 5.5,
-        "safety": "green"
+        "safety": "darkgreen"
       },
       {
         "positionId": "LST",
@@ -2603,7 +2603,7 @@ export const PREDICTED_LINEUPS = [
     ],
     "notes": "",
     "label": "",
-    "createdAt": 1797605992476,
-    "updatedAt": 1797605992476
+    "createdAt": 1798208144490,
+    "updatedAt": 1798208144490
   }
 ];
