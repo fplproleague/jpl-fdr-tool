@@ -24,8 +24,8 @@ describe('kerstthema', () => {
   });
 
   it('houdt de sneeuw licht op elk scherm', () => {
-    expect(flakeCount(375, 812)).toBe(24);
-    expect(flakeCount(2560, 1440)).toBe(70);
+    expect(flakeCount(375, 812)).toBe(18);
+    expect(flakeCount(2560, 1440)).toBe(52);
   });
 
   it('heeft elke tekst in de drie talen', () => {

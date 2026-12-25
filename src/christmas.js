@@ -23,5 +23,5 @@ export function saveChristmasOn(storage, on) {
 
 // Aantal vlokjes: minder op een klein scherm, nooit een sneeuwstorm.
 export function flakeCount(width, height) {
-  return Math.round(Math.min(70, Math.max(24, (width * height) / 14000)));
+  return Math.round(Math.min(52, Math.max(18, (width * height) / 18500)));
 }
