@@ -10,6 +10,7 @@ import { Grid2x2, Shirt, Users, UserSearch, Menu, Copy, Check, CircleHelp } from
 import { PRIMARY_ROUTES, SECONDARY_ROUTES } from '../routes';
 import Segmented from './Segmented';
 import BottomSheetMenu from './BottomSheetMenu';
+import { ChristmasBoundary, ChristmasLights, ChristmasScene, ChristmasToggle, SantaHat } from '../components/christmas/Christmas';
 import './AppShell.css';
 
 const PRIMARY_ICONS = { fdr: Grid2x2, predictedlineups: Shirt, teamplanner: Users, spelers: UserSearch };
@@ -76,7 +77,7 @@ function NavLink({ route, active, hrefFor, onNavigate, t, compact = false, marke
 export default function AppShell({
   t, language, languages, onChangeLanguage, activeTab, onNavigate, hrefFor,
   deadlineGw, deadlineRemaining, deadlinePassed = false, nextGw = null, minileagueCode, onCopyMinileague, minileagueCopied,
-  newMarkerTab, lastUpdated, onOpenTour, children,
+  newMarkerTab, lastUpdated, onOpenTour, christmas = null, children,
 }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const countdown = formatShellCountdown(deadlineRemaining, language);
@@ -135,6 +136,7 @@ export default function AppShell({
               onNavigate('fdr');
             }}
           >
+            {christmas?.on && <SantaHat />}
             <span className="ui-wordmark__name">FPL Pro League</span>
             <span className="ui-wordmark__sub">{t('shell.brandSub')}</span>
           </a>
@@ -161,6 +163,7 @@ export default function AppShell({
                 ariaLabel={t('header.languageToggleAria', { lang: language.toUpperCase() })}
               />
             </div>
+            {christmas && <ChristmasToggle t={t} christmas={christmas} />}
             {/* Rondleiding opnieuw bekijken (src/components/Tour.jsx): bewust klein en grijs. */}
             {onOpenTour && (
               <button
@@ -176,11 +179,14 @@ export default function AppShell({
             )}
           </div>
         </div>
+        {christmas?.on && <ChristmasLights />}
       </header>
 
       <main id="fdr-main" tabIndex={-1} className="ui-main">
         {children}
       </main>
+
+      {christmas?.on && <ChristmasBoundary><ChristmasScene t={t} /></ChristmasBoundary>}
 
       <footer className="ui-footer">
         <a href="https://x.com/fpl_proleague" target="_blank" rel="noopener noreferrer" className="ui-footer__link">@fpl_proleague</a>

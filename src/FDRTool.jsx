@@ -45,6 +45,7 @@ import useTeamPlanner from './useTeamPlanner';
 import AppShell from './ui/AppShell';
 import Sheet from './components/Sheet';
 import { TourOverlay, TourWelcome, useTour } from './components/Tour';
+import { ChristmasBoundary, ChristmasSky, useChristmas } from './components/christmas/Christmas';
 import './ui/Toast.css';
 
 // Enkel de FDR-tab (de standaardweergave) zit in de hoofdbundle. De andere tabs worden pas
@@ -622,6 +623,7 @@ export default function FDRTool() {
   // Rondleiding (src/components/Tour.jsx): het welkomstkader bij het eerste bezoek wacht tot een
   // gedeelde spelers- of clubkaart dicht is (en tot de eenmalige watchlist-melding weg is, anders liggen
   // ze op gsm over elkaar); het "?"-knopje in de topbalk start ze opnieuw.
+  const christmas = useChristmas();
   const tour = useTour({ activeTab, navigateToTab, blocked: Boolean(sheet || pendingPlayerSlug || showWatchlistMoved) });
 
   // Aangepast = er is minstens één eigen afwijking. Vroeger vergeleek dit objectreferenties, waardoor
@@ -1270,6 +1272,7 @@ export default function FDRTool() {
         newMarkerTab={PREDICTED_LINEUPS_GW === CURRENT_GW && deadlineRemaining ? 'predictedlineups' : null}
         lastUpdated={formatLastUpdatedLong(language)}
         onOpenTour={tour.start}
+        christmas={christmas}
       >
 
         {activeTab === 'fdr' && (
@@ -1570,6 +1573,12 @@ export default function FDRTool() {
             <X aria-hidden="true" strokeWidth={2} />
           </button>
         </div>
+      )}
+
+      {christmas?.on && (
+        <ChristmasBoundary>
+          <ChristmasSky t={t} gw={CURRENT_GW} blocked={Boolean(tour.mode || sheet)} />
+        </ChristmasBoundary>
       )}
 
       {tour.mode === 'welcome' && (
